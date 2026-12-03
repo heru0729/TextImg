@@ -10,8 +10,8 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TextImg">
 <meta property="og:title" content="クロマキーで画像の背景を透明にする方法 | TextImg">
-<meta property="og:description" content="TextImgのOutline・Shadow・Glitch・Gradient・Neon・Pixel機能を使い、文字の見た目を変える方法を解説します。">
-<meta property="og:url" content="https://textimg.net/guides/text-effects/">
+<meta property="og:description" content="TextImgのクロマキー機能とスポイトで、画像の背景色を透明化する方法を解説します。">
+<meta property="og:url" content="https://textimg.net/guides/chroma-key/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
@@ -62,10 +62,10 @@ body.is-en .lang-en{display:block}
 <h2>作成手順</h2><div class="steps">
 <div class="step"><div><h3>画像レイヤーを追加する</h3><p>Layersタブで「＋ Image」を選び、背景を取り除きたい画像をアップロードします。</p></div></div>
 <div class="step"><div><h3>Chroma Keyを有効にする</h3><p>画像レイヤーの設定にある「Chroma Key」を開き、「指定した色を透明にする」をオンにします。</p></div></div>
-<div class="step"><div><h3>透過する色を選ぶ</h3><p>「透過する色」のカラーピッカーで、画像から取り除きたい背景色を指定します。緑色の背景なら緑色を選びます。</p></div></div>
+<div class="step"><div><h3>透過する色を選ぶ</h3><p>「プレビューから色を取得」ボタンを押し、プレビュー上の背景色をクリックします。細かい色はカラーピッカーやHex入力でも指定できます。</p></div></div>
 <div class="step"><div><h3>許容範囲を調整する</h3><p>「色の許容範囲」を上げると、指定色に近い色も透明になります。被写体まで消える場合は値を下げます。</p></div></div>
 <div class="step"><div><h3>境界を整えて保存する</h3><p>「境界のなめらかさ」で色の境界を調整します。仕上がりを確認し、透明部分を保持するためPNG形式で保存します。</p></div></div></div>
-<h2>設定項目の意味</h2><ul><li><strong>透過する色：</strong>透明化の基準にする色です。スポイトではなくカラーピッカーで指定します。</li><li><strong>色の許容範囲：</strong>基準色とどの程度違う色まで透明化するかを決めます。値を大きくすると対象範囲が広がります。</li><li><strong>境界のなめらかさ：</strong>透明になる部分と残る部分の境界を滑らかにします。髪や輪郭の周囲を調整するときに使います。</li></ul>
+<h2>設定項目の意味</h2><ul><li><strong>透過する色：</strong>透明化の基準にする色です。プレビュー上のスポイト、カラーピッカー、Hex入力で指定できます。</li><li><strong>色の許容範囲：</strong>基準色とどの程度違う色まで透明化するかを決めます。値を大きくすると対象範囲が広がります。</li><li><strong>境界のなめらかさ：</strong>透明になる部分と残る部分の境界を滑らかにします。髪や輪郭の周囲を調整するときに使います。</li></ul>
 <h2>きれいに切り抜くコツ</h2><ul><li>被写体と背景の色がはっきり分かれている画像を使います。</li><li>最初は許容範囲を低めにして、背景が残る部分を少しずつ調整します。</li><li>被写体の一部まで透明になる場合は、許容範囲を下げるか、別の背景色を指定します。</li><li>クロマキーは色の近さで判定するため、背景と被写体に同じ色が含まれている画像では、その色も透明になることがあります。</li></ul>
 <p class="note">クロマキーは画像レイヤー単位で適用されます。透明部分を正しく書き出すには、ExportタブでPNGを選択してください。</p><p><a class="cta" href="/">TextImgで作成する →</a></p></main>
 <footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a></footer></div><div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header>
@@ -73,10 +73,10 @@ body.is-en .lang-en{display:block}
 <h2>Steps</h2><div class="steps">
 <div class="step"><div><h3>Add an image layer</h3><p>In the Layers tab, select “＋ Image” and upload the image whose background you want to remove.</p></div></div>
 <div class="step"><div><h3>Enable Chroma Key</h3><p>Open the “Chroma Key” section in the image layer settings and turn on “Remove selected color”.</p></div></div>
-<div class="step"><div><h3>Choose the key color</h3><p>Use the color picker under “Key color” to select the background color you want to remove. For a green screen, choose the matching green.</p></div></div>
+<div class="step"><div><h3>Choose the key color</h3><p>Click “Pick color from preview” and then click the background color in the preview. You can also use the color picker or enter a Hex value.</p></div></div>
 <div class="step"><div><h3>Adjust color tolerance</h3><p>Increase “Color tolerance” to remove a wider range of similar colors. Lower it if parts of the subject start disappearing.</p></div></div>
 <div class="step"><div><h3>Refine the edge and export</h3><p>Adjust “Edge softness” to smooth the transition around the subject. Check the preview and export as PNG to preserve transparency.</p></div></div></div>
-<h2>What the settings do</h2><ul><li><strong>Key color:</strong> The color used as the transparency target. Select it with the color picker.</li><li><strong>Color tolerance:</strong> Controls how different a pixel can be from the key color and still become transparent. Higher values affect a wider range.</li><li><strong>Edge softness:</strong> Smooths the transition between transparent and visible pixels. Use it to refine edges around hair and outlines.</li></ul>
+<h2>What the settings do</h2><ul><li><strong>Key color:</strong> The color used as the transparency target. Sample it from the preview, use the color picker, or enter a Hex value.</li><li><strong>Color tolerance:</strong> Controls how different a pixel can be from the key color and still become transparent. Higher values affect a wider range.</li><li><strong>Edge softness:</strong> Smooths the transition between transparent and visible pixels. Use it to refine edges around hair and outlines.</li></ul>
 <h2>Tips for cleaner results</h2><ul><li>Use images where the subject and background have clearly different colors.</li><li>Start with a low tolerance and increase it gradually to remove remaining background areas.</li><li>If parts of the subject become transparent, reduce the tolerance or choose a more suitable key color.</li><li>Chroma key works by color similarity. If the subject contains the same color as the background, those areas may also become transparent.</li></ul>
 <p class="note">Chroma Key is applied to each image layer independently. Choose PNG in the Export tab to retain transparent pixels.</p><p><a class="cta" href="/">Create with TextImg →</a></p></main>
 <footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a></footer></div><script>
