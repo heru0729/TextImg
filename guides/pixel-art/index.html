@@ -49,10 +49,16 @@ p,li{color:var(--muted)}
 .cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
 footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
 </style>
 </head>
-<body>
-<header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a></nav></header>
+<body><div class="lang-ja">
+<header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
 <main><div class="eyebrow">TEXTIMG GUIDE</div><h1>Dot Modeでドット絵を作る方法</h1><p class="lead">TextImgのDotレイヤーを使い、グリッドサイズ・ドット色・グリッド表示を設定してドット絵を描く手順を解説します。</p><h2>作成手順</h2><div class="steps">
 <div class="step"><div><h3>Dotレイヤーを追加</h3><p>Layersタブで「＋ Dot」を選びます。Dotレイヤーが追加されると、Dot Modeの設定が表示されます。</p></div></div>
 <div class="step"><div><h3>グリッドサイズを設定</h3><p>Grid sizeスライダーでマス目の大きさを設定します。値は4〜64pxで調整できます。小さい値ほど細かく、大きい値ほど大きなドットになります。</p></div></div>
@@ -65,4 +71,13 @@ footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:v
 <p><a class="cta" href="/">TextImgで作成する →</a></p>
 </main>
 <footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a></footer>
-</body></html>
+</div>
+<div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header><main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Create Pixel Art with Dot Mode</h1><p class="lead">Use a Dot layer to draw pixel art by choosing a grid size, dot color, and grid visibility.</p><h2>Steps</h2><div class="steps"><div class="step"><div><h3>Add a Dot layer</h3><p>In the Layers tab, select “＋ Dot”. The Dot Mode controls will appear for the new layer.</p></div></div><div class="step"><div><h3>Set the grid size</h3><p>Use the Grid size slider to choose cell dimensions from 4 to 64 pixels. Smaller values create finer details; larger values create bigger blocks.</p></div></div><div class="step"><div><h3>Choose a color</h3><p>Select a color using Dot color. Toggle Show grid to show or hide the grid lines.</p></div></div><div class="step"><div><h3>Draw on the canvas</h3><p>Click a cell in the preview to draw a dot. Click the same cell again to erase it.</p></div></div><div class="step"><div><h3>Save your image</h3><p>Open the Export tab, choose PNG, JPEG, or WebP, and click Save.</p></div></div></div><p class="note">To remove all dots from the selected layer, use “Clear dots” in Dot Mode.</p><h2>Tips for cleaner pixel art</h2><ul><li>Choose your canvas dimensions before you start drawing.</li><li>Draw the outline first, then fill the interior areas.</li><li>Use a smaller Grid size when you need fine details.</li></ul><p><a class="cta" href="/">Create with TextImg →</a></p></main><footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a></footer></div>
+<script>
+function toggleLanguage(){
+  const english=document.body.classList.toggle('is-en');
+  document.documentElement.lang=english?'en':'ja';
+  document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+  document.title=english?"How to Create Pixel Art | TextImg Guide":"Dot Modeでドット絵を作る方法 | TextImg ガイド";
+}
+</script></body></html>
