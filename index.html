@@ -99,10 +99,7 @@
     "PNG/JPEG/WebP export up to 4000px",
     "Gradient and transparent background",
     "Layer mask",
-    "Chroma key background removal with eyedropper color sampling",
-    "Platform-specific export size presets",
-    "Design templates",
-    "JSON project save and load including uploaded images",
+    "Chroma key background removal on image layers",
     "Undo/Redo (50 steps)",
     "Auto-save",
     "Mobile-friendly"
@@ -138,9 +135,7 @@
     {"@type":"Question","name":"Are there watermarks on exported images?","acceptedAnswer":{"@type":"Answer","text":"No, exported images contain no watermarks, logos, or credits."}},
     {"@type":"Question","name":"Can I draw pixel art?","acceptedAnswer":{"@type":"Answer","text":"Yes, add a Dot layer and set the grid size. Click to draw, click again to erase."}},
     {"@type":"Question","name":"Can I rotate or flip text?","acceptedAnswer":{"@type":"Answer","text":"Yes, rotation from -180 to 180 degrees, plus horizontal and vertical flip."}},
-    {"@type":"Question","name":"Can I remove a solid-color image background?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add an image layer, enable Chroma Key, choose the background color or sample a color from the preview with the eyedropper, and adjust Color tolerance and Edge softness. Export as PNG to preserve transparency."}},
-    {"@type":"Question","name":"Can I save and reopen an editable project?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use Save project JSON in the Export tab to save the canvas, layers, settings, uploaded images, and masks. Use Load project JSON to restore it later."}},
-    {"@type":"Question","name":"Does TextImg include platform templates and export sizes?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Canvas tab includes starter templates, and the Export tab includes size presets for YouTube, OGP, Instagram, Stories, TikTok, and X."}}
+    {"@type":"Question","name":"Can I remove a solid-color image background?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add an image layer, enable Chroma Key, choose the background color, and adjust Color tolerance and Edge softness. Export as PNG to preserve transparency."}}
   ]
 }
 </script>
@@ -464,8 +459,6 @@ body.light .faq-cs-a{background:var(--panel2)}
             <div id="chromaPanel" style="display:none;margin-top:8px">
               <label id="lChromaColor">Key color</label>
               <div class="cr"><div class="sw" id="chromaSw" style="background:#00ff00"><input type="color" id="chromaColor" value="#00ff00"></div><input type="text" class="chx" id="chromaHex" value="#00ff00" maxlength="7"></div>
-              <button class="smb" type="button" id="eyedropperBtn" onclick="toggleEyedropper()">＋ Pick color from preview / プレビューから色を取得</button>
-              <p id="eyedropperStatus" style="font-size:10px;color:var(--muted);margin:4px 0 0">Click the visible image color in the preview. / プレビュー上の色をクリック</p>
               <div style="margin-top:8px"><label><span id="lChromaTolerance">Color tolerance</span> <span id="chromaToleranceV">60</span></label><input type="range" id="chromaTolerance" min="0" max="255" value="60"></div>
               <div style="margin-top:6px"><label><span id="lChromaSoftness">Edge softness</span> <span id="chromaSoftnessV">35</span></label><input type="range" id="chromaSoftness" min="0" max="150" value="35"></div>
               <p id="lChromaHelp" style="font-size:10px;color:var(--muted);line-height:1.5;margin:7px 0 0">Choose the background color to make it transparent. Increase tolerance to remove more similar shades.</p>
@@ -535,18 +528,6 @@ body.light .faq-cs-a{background:var(--panel2)}
   <!-- CANVAS -->
   <div class="sb-panel" id="panCanvas">
     <div><div class="sec" id="sSz">Image size</div>
-      <div style="margin-bottom:10px">
-        <label for="templateSelect" id="lTemplates">Quick templates</label>
-        <select id="templateSelect">
-          <option value="">Choose a starting design</option>
-          <option value="youtube">YouTube thumbnail</option>
-          <option value="ogp">Blog &amp; OGP</option>
-          <option value="instagram">Instagram square</option>
-          <option value="story">Story &amp; TikTok</option>
-          <option value="xpost">X post</option>
-        </select>
-        <button class="smb" type="button" id="applyTemplateBtn" style="width:100%;margin-top:5px" onclick="applyTemplate()">Apply template</button>
-      </div>
       <div class="pg">
         <button class="pb" onclick="setPreset(800,600)">800×600<br><span style="color:var(--muted)" id="pGe">General</span></button>
         <button class="pb" onclick="setPreset(1200,630)">1200×630<br><span style="color:var(--muted)">OGP</span></button>
@@ -580,25 +561,7 @@ body.light .faq-cs-a{background:var(--panel2)}
       <label id="lFN">File name</label>
       <input type="text" id="dlName" value="textimg" style="margin-bottom:6px">
       <select id="dlFmt" style="margin-bottom:8px"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="webp">WebP</option></select>
-      <label for="exportPreset" id="lExportPreset">Export size presets</label>
-      <select id="exportPreset" style="margin-bottom:8px">
-        <option value="">Choose a platform</option>
-        <option value="youtube">YouTube thumbnail · 1280×720</option>
-        <option value="ogp">OGP · 1200×630</option>
-        <option value="instagram">Instagram square · 1080×1080</option>
-        <option value="portrait">Instagram portrait · 1080×1350</option>
-        <option value="story">Stories / TikTok · 1080×1920</option>
-        <option value="xpost">X post · 1600×900</option>
-      </select>
       <button class="dlb" onclick="doDownload()" id="bSave">⬇ Save</button>
-    </div>
-    <hr>
-    <div>
-      <div class="sec" id="sProjectFile">Project file</div>
-      <button class="smb" type="button" id="bProjectSave" style="width:100%;margin-bottom:5px" onclick="exportProject()">↓ Save project JSON</button>
-      <button class="smb" type="button" id="bProjectLoad" style="width:100%" onclick="document.getElementById('projectFile').click()">↑ Load project JSON</button>
-      <input type="file" id="projectFile" accept=".json,application/json" style="display:none">
-      <p id="projectHelp" style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5">Includes layers, settings, uploaded images and masks.</p>
     </div>
     <hr>
     <div><button class="rb" onclick="resetAll()" id="bRe">↺ Reset all</button><div class="asi" id="asi">Auto-save: idle</div></div>
@@ -737,10 +700,7 @@ body.light .faq-cs-a{background:var(--panel2)}
       <div class="cs-card"><h3>🎮 Dot Mode</h3><p>Draw pixel art on dot layers with per-layer adjustable grid sizes. Click to draw, click again to erase.</p></div>
       <div class="cs-card"><h3>😀 Emoji Layer</h3><p>Place emoji on the canvas with free positioning, rotation, and size adjustment.</p></div>
       <div class="cs-card"><h3>🖼️ Image Layer</h3><p>Upload images from your device as a layer. Supports cover, contain, stretch, and original size modes.</p></div>
-      <div class="cs-card"><h3>🟩 Chroma Key + Eyedropper</h3><p>Remove a selected color from an image layer and sample the key color directly from the preview.</p></div>
-      <div class="cs-card"><h3>🧩 Design Templates</h3><p>Start with ready-made layouts for thumbnails, OGP images, square posts, stories, and social graphics.</p></div>
-      <div class="cs-card"><h3>📐 Export Presets</h3><p>Switch canvas dimensions to common YouTube, Instagram, TikTok, OGP, and X image sizes.</p></div>
-      <div class="cs-card"><h3>💾 Project JSON</h3><p>Save and restore editable projects, including layer settings, uploaded images, and masks.</p></div>
+      <div class="cs-card"><h3>🟩 Chroma Key</h3><p>Make a selected color transparent on an image layer. Adjust color tolerance and edge softness for cleaner cutouts.</p></div>
       <div class="cs-card"><h3>🌈 Background Gradient</h3><p>Horizontal, vertical, diagonal, radial, and custom-angle gradients. Transparent background supported.</p></div>
       <div class="cs-card"><h3>↩️ Undo / Redo</h3><p>Up to 50 steps. Ctrl+Z to undo, Ctrl+Y to redo. Buttons in the Canvas tab too.</p></div>
     </div>
@@ -851,7 +811,7 @@ body.light .faq-cs-a{background:var(--panel2)}
   <div class="cs-inner">
     <h2 id="cs-hist-h">Changelog</h2>
     <div class="history-list" role="list" aria-label="Changelog">
-      <div class="history-item" role="listitem"><span class="history-date">2026-12-04</span><span class="history-desc">Added Chroma Key background removal, preview eyedropper, design templates, platform export presets, JSON project save/load, bilingual sample gallery, and workflow guides.</span></div>
+      <div class="history-item" role="listitem"><span class="history-date">2026-12-04</span><span class="history-desc">Added Chroma Key background removal for image layers, with key color, color tolerance, and edge softness controls. Added bilingual guides and gallery navigation.</span></div>
       <div class="history-item" role="listitem"><span class="history-date">2026-06-27</span><span class="history-desc">Restored full site content on the homepage (About, How to Use, Features, FAQ, Changelog, Site Info) alongside the editor. Added layer mask, letter spacing, text opacity, layer rename, center guide, custom angle gradient, and custom filename to the editor.</span></div>
       <div class="history-item" role="listitem"><span class="history-date">2026-05-24</span><span class="history-desc">Added layer mask (text &amp; image layers). Letter spacing slider. Text layer opacity. Double-click layer rename. Center line guide. Custom angle background gradient. Custom download filename.</span></div>
       <div class="history-item" role="listitem"><span class="history-date">2026-05-14</span><span class="history-desc">Major rewrite: multi-layer canvas (text, dot, emoji, image, 5000). Undo/Redo (50 steps). Background gradient &amp; transparency. Custom font upload.</span></div>
@@ -964,10 +924,7 @@ body.light .faq-cs-a{background:var(--panel2)}
       <div class="cs-card"><h3>🎮 ドットモード</h3><p>レイヤーごとにグリッドサイズを変えられるピクセルアート。クリックで描画、再クリックで消去。</p></div>
       <div class="cs-card"><h3>😀 絵文字レイヤー</h3><p>絵文字をキャンバスに自由配置。サイズ・回転・位置を調整できます。</p></div>
       <div class="cs-card"><h3>🖼️ 画像レイヤー</h3><p>デバイスの画像をレイヤーとして使用。カバー・フィット・ストレッチ・原寸モードに対応。</p></div>
-      <div class="cs-card"><h3>🟩 クロマキー・スポイト</h3><p>画像レイヤーの指定色を透明化。プレビューからクリックで色を取得できます。</p></div>
-      <div class="cs-card"><h3>🧩 デザインテンプレート</h3><p>サムネイル・OGP・正方形投稿・ストーリー向けの初期デザインから作成できます。</p></div>
-      <div class="cs-card"><h3>📐 書き出しプリセット</h3><p>YouTube・Instagram・TikTok・OGP・Xで使いやすい画像サイズに切り替えられます。</p></div>
-      <div class="cs-card"><h3>💾 プロジェクトJSON</h3><p>レイヤー設定・アップロード画像・マスクを含む編集データを保存・復元できます。</p></div>
+      <div class="cs-card"><h3>🟩 クロマキー</h3><p>画像レイヤーで指定した色を透明化。色の許容範囲と境界のなめらかさを調整して切り抜けます。</p></div>
       <div class="cs-card"><h3>🌈 背景グラデーション</h3><p>水平・垂直・斜め・放射状・角度自由指定。透過背景にも対応しています。</p></div>
       <div class="cs-card"><h3>↩️ Undo / Redo</h3><p>最大50ステップ。Ctrl+Zで元に戻す、Ctrl+Yでやり直し。キャンバスタブにもボタンがあります。</p></div>
     </div>
@@ -1249,23 +1206,6 @@ function moveLayer(dir){const i=doc.layers.findIndex(l=>l.id===selId);if(i<0)ret
 
 // i18n
 function tl(k){return L[lang][k]||L.en[k]||k;}
-function applyFeatureLabels(){
-  const ja=lang==='ja';
-  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
-  set('lTemplates',ja?'テンプレート':'Quick templates');
-  set('applyTemplateBtn',ja?'テンプレートを適用':'Apply template');
-  set('lExportPreset',ja?'書き出しサイズ':'Export size presets');
-  set('sProjectFile',ja?'プロジェクトファイル':'Project file');
-  set('bProjectSave',ja?'↓ プロジェクトJSONを保存':'↓ Save project JSON');
-  set('bProjectLoad',ja?'↑ プロジェクトJSONを読み込む':'↑ Load project JSON');
-  set('projectHelp',ja?'レイヤー・設定・アップロード画像・マスクを含みます。':'Includes layers, settings, uploaded images and masks.');
-  const templateTexts=ja?['開始デザインを選択','YouTubeサムネイル','ブログ・OGP','Instagram正方形','ストーリー・TikTok','X投稿']:['Choose a starting design','YouTube thumbnail','Blog & OGP','Instagram square','Story & TikTok','X post'];
-  const exportTexts=ja?['用途を選択','YouTubeサムネイル · 1280×720','OGP · 1200×630','Instagram正方形 · 1080×1080','Instagram縦長 · 1080×1350','Stories / TikTok · 1080×1920','X投稿 · 1600×900']:['Choose a platform','YouTube thumbnail · 1280×720','OGP · 1200×630','Instagram square · 1080×1080','Instagram portrait · 1080×1350','Stories / TikTok · 1080×1920','X post · 1600×900'];
-  document.querySelectorAll('#templateSelect option').forEach((o,i)=>{if(templateTexts[i])o.textContent=templateTexts[i];});
-  document.querySelectorAll('#exportPreset option').forEach((o,i)=>{if(exportTexts[i])o.textContent=exportTexts[i];});
-  const eye=document.getElementById('eyedropperBtn');if(eye)eye.textContent=ja?'＋ プレビューから色を取得':'＋ Pick color from preview';
-  const status=document.getElementById('eyedropperStatus');if(status)status.textContent=eyedropperActive?(ja?'プレビュー上の取得したい色をクリックしてください':'Click the color you want to sample in the preview'):(ja?'プレビュー上の色をクリックして取得できます':'Click a visible color in the preview to sample it');
-}
 function applyLang(){
   document.documentElement.lang=lang;
   Object.keys(L.en).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=tl(k);});
@@ -1281,7 +1221,6 @@ function applyLang(){
   Object.keys(customFonts).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;if(name===cur)o.selected=true;sel.appendChild(o);});
   const tw=lang==='ja'?'テキストから画像を無料で作成！ #TextImg':'Create images from text for free! #TextImg';
   document.getElementById('xBtn').href=`https://twitter.com/intent/tweet?text=${encodeURIComponent(tw)}&url=${encodeURIComponent('https://textimg.net')}`;
-  applyFeatureLabels();
 }
 function toggleLang(){lang=lang==='en'?'ja':'en';try{localStorage.setItem('ti_lang',lang);}catch(e){}applyLang();}
 function loadLang(){try{const l=localStorage.getItem('ti_lang');if(l)lang=l;}catch(e){}}
@@ -1329,35 +1268,10 @@ pvArea.addEventListener('wheel',e=>{e.preventDefault();const r=pvArea.getBoundin
 
 // pointer
 let dragMode=null,dsx=0,dsy=0,dpx=0,dpy=0,dtx=0,dty=0;
-let eyedropperActive=false;
-function toggleEyedropper(){
-  const l=selLayer();if(!l||l.type!=='image')return;
-  eyedropperActive=!eyedropperActive;
-  canvas.style.cursor=eyedropperActive?'crosshair':'';
-  const b=document.getElementById('eyedropperBtn');
-  b.classList.toggle('on',eyedropperActive);
-  document.getElementById('eyedropperStatus').textContent=eyedropperActive
-    ?(lang==='ja'?'プレビュー上の取得したい色をクリックしてください':'Click the color you want to sample in the preview')
-    :(lang==='ja'?'プレビュー上の色をクリックして取得できます':'Click a visible color in the preview to sample it');
-}
 function cvC(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/zoom,y:(e.clientY-r.top)/zoom};}
 canvas.addEventListener('mousedown',e=>{
   if(e.button!==0)return;
-  const c=cvC(e);
-  if(eyedropperActive){
-    const x=Math.max(0,Math.min(doc.width-1,Math.floor(c.x)));
-    const y=Math.max(0,Math.min(doc.height-1,Math.floor(c.y)));
-    const p=ctx.getImageData(x,y,1,1).data;
-    if(p[3]>0){
-      const hex='#'+[p[0],p[1],p[2]].map(v=>v.toString(16).padStart(2,'0')).join('');
-      setChromaColor(hex);
-    }
-    eyedropperActive=false;canvas.style.cursor='';
-    document.getElementById('eyedropperBtn').classList.remove('on');
-    document.getElementById('eyedropperStatus').textContent=lang==='ja'?'色を取得しました。':'Color sampled.';
-    e.preventDefault();e.stopPropagation();return;
-  }
-  const l=selLayer();
+  const c=cvC(e),l=selLayer();
   if(l?.type==='dot'&&l.visible){const gs=l.dotSz,gx=Math.floor(c.x/gs),gy=Math.floor(c.y/gs),k=`${gx},${gy}`;if(l.dots[k])delete l.dots[k];else l.dots[k]=l.dotCol;dotDrawing=true;render();e.stopPropagation();return;}
   if(l?.type==='text'&&l.customPos){dragMode='text';dtx=c.x-l.textX;dty=c.y-l.textY;return;}
   if(l?.type==='stamp'&&Math.abs(c.x-l.x)<l.size/2+10&&Math.abs(c.y-l.y)<l.size/2+10){dragMode='stamp';dtx=c.x-l.x;dty=c.y-l.y;return;}
@@ -1803,29 +1717,6 @@ document.getElementById('bgAng').addEventListener('input',e=>{doc.bgAng=+e.targe
 document.getElementById('imgW').addEventListener('change',e=>{doc.width=+e.target.value||800;doc.layers.forEach(l=>{l._maskEl=null;});re();});
 document.getElementById('imgH').addEventListener('change',e=>{doc.height=+e.target.value||600;doc.layers.forEach(l=>{l._maskEl=null;});re();});
 function setPreset(w,h){doc.width=w;doc.height=h;document.getElementById('imgW').value=w;document.getElementById('imgH').value=h;doc.layers.forEach(l=>{l._maskEl=null;});re();}
-function applyExportPreset(){
-  const presets={youtube:[1280,720],ogp:[1200,630],instagram:[1080,1080],portrait:[1080,1350],story:[1080,1920],xpost:[1600,900]};
-  const p=presets[document.getElementById('exportPreset').value];if(p)setPreset(p[0],p[1]);
-}
-document.getElementById('exportPreset').addEventListener('change',applyExportPreset);
-function applyTemplate(){
-  const key=document.getElementById('templateSelect').value;if(!key)return;
-  if(!confirm(lang==='ja'?'現在の編集内容を置き換えてテンプレートを適用しますか？':'Replace the current design with this template?'))return;
-  const configs={
-    youtube:{w:1280,h:720,bg:'#17112e',accent:'#ffe600',text:'YOUR TITLE',size:116},
-    ogp:{w:1200,h:630,bg:'#14283d',accent:'#65e6d4',text:'Your blog title',size:86},
-    instagram:{w:1080,h:1080,bg:'#49245f',accent:'#ffd1e8',text:'HELLO WORLD',size:100},
-    story:{w:1080,h:1920,bg:'#172d3c',accent:'#a6f4ff',text:'NEW STORY',size:120},
-    xpost:{w:1600,h:900,bg:'#142b20',accent:'#d4ff00',text:'YOUR MESSAGE',size:112}
-  };
-  const c=configs[key];if(!c)return;
-  pushUndo();
-  const layer=mkText();layer.text=c.text;layer.fontSize=c.size;layer.bold=true;layer.fgCol=c.accent;layer.align='center';layer.valign='middle';layer.padding=40;layer.textX=c.w/2;layer.textY=c.h/2;layer.customPos=false;layer.outline=true;layer.olW=3;layer.olCol='#111111';
-  doc={width:c.w,height:c.h,bgType:'solid',bgCol:c.bg,bg1:'#667eea',bg2:'#764ba2',bgGradDir:'v',bgAng:45,layers:[layer]};
-  selId=layer.id;document.getElementById('imgW').value=c.w;document.getElementById('imgH').value=c.h;
-  document.getElementById('bgCol').value=c.bg;document.getElementById('bgHex').value=c.bg;document.getElementById('bgSw').style.background=c.bg;
-  setBgType('solid');rebuildAll();switchTab('Layer');saveState();
-}
 
 // download
 function doDownload(){
@@ -1840,44 +1731,6 @@ function doDownload(){
   }catch(e){alert(lang==='ja'?'ダウンロードできません。スクリーンショットで保存してください。':'Cannot download. Please take a screenshot.');}
 }
 function resetAll(){if(!confirm(lang==='ja'?'リセットしますか？':'Reset all?'))return;try{localStorage.removeItem(SAVE_KEY);}catch(e){}location.reload();}
-function exportProject(){
-  try{
-    const projectDoc=JSON.parse(JSON.stringify(doc));
-    projectDoc.layers.forEach(l=>delete l._maskEl);
-    const payload={format:'TextImgProject',version:1,createdAt:new Date().toISOString(),doc:projectDoc};
-    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-    const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download=(document.getElementById('dlName').value.trim()||'textimg')+'.textimg.json';a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  }catch(e){alert(lang==='ja'?'プロジェクトを保存できませんでした。':'Could not save the project.');}
-}
-document.getElementById('projectFile').addEventListener('change',e=>{
-  const file=e.target.files&&e.target.files[0];if(!file)return;
-  if(file.size>100*1024*1024){alert(lang==='ja'?'ファイルは100MB以下にしてください。':'Project files must be 100 MB or smaller.');e.target.value='';return;}
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const payload=JSON.parse(reader.result);
-      const incoming=payload&&payload.format==='TextImgProject'?payload.doc:payload;
-      const validTypes=['text','dot','stamp','image','5000'];
-      if(!incoming||!Number.isInteger(incoming.width)||!Number.isInteger(incoming.height)||incoming.width<1||incoming.height<1||incoming.width>4000||incoming.height>4000||!Array.isArray(incoming.layers)||incoming.layers.length>100||!incoming.layers.every(l=>l&&validTypes.includes(l.type))){
-        throw new Error('Invalid project structure');
-      }
-      if(!confirm(lang==='ja'?'現在の編集内容を読み込んだプロジェクトで置き換えますか？':'Replace the current design with the imported project?'))return;
-      incoming.layers.forEach(l=>{delete l._maskEl;});
-      doc=incoming;selId=doc.layers.length?doc.layers[doc.layers.length-1].id:null;
-      imgCacheReset();
-      document.getElementById('imgW').value=doc.width;document.getElementById('imgH').value=doc.height;
-      const bgc=doc.bgCol||'#ffffff';document.getElementById('bgCol').value=bgc;document.getElementById('bgHex').value=bgc;document.getElementById('bgSw').style.background=bgc;
-      const bg1=doc.bg1||'#667eea';document.getElementById('bg1Col').value=bg1;document.getElementById('bg1Hex').value=bg1;document.getElementById('bg1Sw').style.background=bg1;
-      const bg2=doc.bg2||'#764ba2';document.getElementById('bg2Col').value=bg2;document.getElementById('bg2Hex').value=bg2;document.getElementById('bg2Sw').style.background=bg2;
-      document.getElementById('bgGradDir').value=doc.bgGradDir||'v';
-      setBgType(doc.bgType||'solid');undoStack=[];redoStack=[];rebuildAll();render();saveState();
-    }catch(err){alert(lang==='ja'?'プロジェクトファイルを読み込めません。形式または内容を確認してください。':'Could not read this project file. Check its format and contents.');}
-  };
-  reader.readAsText(file);e.target.value='';
-});
-function imgCacheReset(){Object.keys(imgCache).forEach(k=>delete imgCache[k]);}
 
 // autosave
 const SAVE_KEY='ti_v9';
