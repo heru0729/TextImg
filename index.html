@@ -215,6 +215,13 @@ hr{border:none;border-top:1px solid var(--border)}
 .layer-add-row{display:flex;gap:5px;flex-wrap:wrap}
 .layer-add-row button{flex:1;background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:6px 4px;border-radius:6px;cursor:pointer;font-size:11px;font-family:inherit;transition:all .15s;text-align:center;min-width:48px}
 .layer-add-row button:hover{border-color:var(--accent);color:var(--accent)}
+.special-5000{width:100%;display:flex;align-items:center;gap:12px;margin:2px 0 5px;padding:13px 14px;border:1px solid #8da900;border-radius:10px;background:linear-gradient(105deg,#303b08,#20270c 58%,var(--panel));color:var(--text);cursor:pointer;text-align:left;font-family:inherit;transition:transform .15s,border-color .15s,filter .15s}
+.special-5000:hover,.special-5000:focus{border-color:var(--accent);filter:brightness(1.12);transform:translateY(-1px);outline:2px solid var(--accent);outline-offset:2px}
+.special-5000-icon{font-size:25px;line-height:1}
+.special-5000-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.special-5000-copy strong{font-size:13px;color:var(--accent)}
+.special-5000-copy small{font-size:10px;color:var(--muted)}
+.special-5000-arrow{font-size:21px;font-weight:700;color:var(--accent)}
 /* mask */
 .mask-thumb{width:32px;height:22px;border-radius:3px;border:1px solid var(--border);background:#111;flex-shrink:0;overflow:hidden;position:relative}
 .mask-thumb canvas{width:100%;height:100%;display:block}
@@ -309,6 +316,7 @@ body.light .faq-cs-a{background:var(--panel2)}
       <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.912-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       <span id="xLbl">Share</span>
     </a>
+    <a class="lbtn" href="/gallery/" id="galleryNav">Gallery</a>
     <button class="lbtn" onclick="toggleAbout()" id="aboutBtn" aria-haspopup="dialog">About</button>
     <button class="lbtn" id="themeBtn" onclick="toggleTheme()" aria-label="テーマ切替">☀️</button>
     <button class="lbtn" id="langBtn" onclick="toggleLang()" aria-label="言語切替">日本語</button>
@@ -332,6 +340,11 @@ body.light .faq-cs-a{background:var(--panel2)}
       <button onclick="addLayer('stamp')" id="btnAddStamp">＋ Emoji</button>
       <button onclick="addLayer('image')" id="btnAddImg">＋ Image</button>
     </div>
+    <button class="special-5000" onclick="addLayer('5000')" id="bL5k">
+      <span class="special-5000-icon" aria-hidden="true">💴</span>
+      <span class="special-5000-copy"><strong id="l5kTitle">5000兆円ジェネレーター</strong><small id="l5kDesc">定番ミーム画像をすぐに作成</small></span>
+      <span class="special-5000-arrow" aria-hidden="true">＋</span>
+    </button>
     <div id="layerList" class="layer-list"></div>
     <div id="layerEditor" style="display:none;flex-direction:column;gap:12px">
       <hr>
@@ -471,7 +484,6 @@ body.light .faq-cs-a{background:var(--panel2)}
       <button class="smb" onclick="pushUndo();moveLayer(-1)" id="bLU">↑</button>
       <button class="smb" onclick="pushUndo();moveLayer(1)" id="bLD">↓</button>
       <button class="smb" onclick="duplicateLayer()" id="bLDup">⎘ Dup</button>
-      <button class="smb" onclick="addLayer('5000')" id="bL5k">+5000</button>
       <button class="smb" style="margin-left:auto;color:#f66;border-color:#f66" onclick="deleteLayer()" id="bLDel">✕</button>
     </div>
   </div>
@@ -597,6 +609,7 @@ body.light .faq-cs-a{background:var(--panel2)}
       <a href="#faq-section">FAQ</a>
       <a href="#update-history">Changelog</a>
       <a href="/guides/">Guides</a>
+      <a href="/gallery/">Gallery</a>
       <a href="/privacy.html">Privacy Policy</a>
       <a href="/terms.html">Terms of Use</a>
     </nav>
@@ -814,6 +827,7 @@ body.light .faq-cs-a{background:var(--panel2)}
       <a href="#faq-section">FAQ</a>
       <a href="#update-history">更新履歴</a>
       <a href="/guides/">作り方ガイド</a>
+      <a href="/gallery/">ギャラリー</a>
       <a href="/privacy.html">プライバシーポリシー</a>
       <a href="/terms.html">利用規約</a>
     </nav>
@@ -1026,6 +1040,7 @@ body.light .faq-cs-a{background:var(--panel2)}
   <p class="ftc">© 2026 TextImg</p>
   <div class="ftlinks">
     <a href="/guides/"><span id="ftUse">How to Use</span></a>
+    <a href="/gallery/">ギャラリー</a>
     <a href="/privacy.html"><span id="ftPrivacy">Privacy Policy</span></a>
     <a href="/terms.html"><span id="ftTerms">Terms of Use</span></a>
     <a href="mailto:textimgnet@gmail.com"><span id="ftContact">Contact</span></a>
@@ -1038,6 +1053,7 @@ const L={
     hSub:'Text Image Generator',aboutBtn:'About',xLbl:'Share',
     tabLayer:'Layers',tabBg:'Background',tabCanvas:'Canvas',tabExport:'Export',
     btnAddText:'＋ Text',btnAddDot:'＋ Dot',btnAddStamp:'＋ Emoji',btnAddImg:'＋ Image',
+    l5kTitle:'5000 Choyen Generator',l5kDesc:'Create the classic meme image instantly',
     sTxt:'Text',sFont:'Font',lCF:'Upload font (.ttf/.otf/.woff)',lFS:'Size',lLH:'Line height',lLS:'Letter spacing',lRot:'Rotation',lTOp:'Opacity',
     sAlign:'Alignment',lHA:'Horizontal',lVA:'Vertical',lPos:'Position (px)',lCP:'Enable drag',
     sCol:'Color',lFG:'Text color',lPC:'Per-character color',lGM:'Gaming Text 🌈',
@@ -1077,6 +1093,7 @@ const L={
     hSub:'テキスト画像ジェネレーター',aboutBtn:'About',xLbl:'シェア',
     tabLayer:'レイヤー',tabBg:'背景',tabCanvas:'キャンバス',tabExport:'書き出し',
     btnAddText:'＋ テキスト',btnAddDot:'＋ ドット',btnAddStamp:'＋ 絵文字',btnAddImg:'＋ 画像',
+    l5kTitle:'5000兆円ジェネレーター',l5kDesc:'定番ミーム画像をすぐに作成',
     sTxt:'テキスト',sFont:'フォント',lCF:'フォントをアップロード (.ttf/.otf/.woff)',lFS:'サイズ',lLH:'行間',lLS:'文字間隔',lRot:'回転',lTOp:'不透明度',
     sAlign:'配置',lHA:'水平',lVA:'垂直',lPos:'位置 (px)',lCP:'ドラッグで移動',
     sCol:'カラー',lFG:'文字色',lPC:'文字ごとに色指定',lGM:'Gaming Text 🌈',
