@@ -1791,7 +1791,7 @@ function applyTemplate(){
   };
   const c=configs[key];if(!c)return;
   pushUndo();
-  const layer=mkText();layer.text=c.text;layer.fontSize=c.size;layer.bold=true;layer.fgCol=c.accent;layer.align='center';layer.valign='middle';layer.padding=40;layer.textX=c.w/2;layer.textY=c.h/2;layer.customPos=true;layer.outline=true;layer.olW=3;layer.olCol='#111111';
+  const layer=mkText();layer.text=c.text;layer.fontSize=c.size;layer.bold=true;layer.fgCol=c.accent;layer.align='center';layer.valign='middle';layer.padding=40;layer.textX=c.w/2;layer.textY=c.h/2;layer.customPos=false;layer.outline=true;layer.olW=3;layer.olCol='#111111';
   doc={width:c.w,height:c.h,bgType:'solid',bgCol:c.bg,bg1:'#667eea',bg2:'#764ba2',bgGradDir:'v',bgAng:45,layers:[layer]};
   selId=layer.id;document.getElementById('imgW').value=c.w;document.getElementById('imgH').value=c.h;
   document.getElementById('bgCol').value=c.bg;document.getElementById('bgHex').value=c.bg;document.getElementById('bgSw').style.background=c.bg;
