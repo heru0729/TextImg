@@ -49,10 +49,16 @@ p,li{color:var(--muted)}
 .cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
 footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
 </style>
 </head>
-<body>
-<header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a></nav></header>
+<body><div class="lang-ja">
+<header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
 <main><div class="eyebrow">TEXTIMG GUIDE</div><h1>文字画像の基本的な作り方</h1><p class="lead">TextImgでテキストレイヤーを追加し、文字・フォント・サイズ・色・配置を調整してPNG画像として保存する基本手順を解説します。</p><nav class="toc"><a href="#steps">作成手順</a><a href="#adjust">文字の調整</a><a href="#export">保存方法</a><a href="#faq">よくある質問</a></nav>
 <h2 id="steps">作成手順</h2><div class="steps">
 <div class="step"><div><h3>TextImgを開く</h3><p><a href="/">TextImgエディター</a>を開きます。初期状態ではテキストレイヤーが用意されています。新しく追加する場合は、左側のLayersタブにある「＋ Text」をクリックします。</p></div></div>
@@ -77,4 +83,13 @@ footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:v
 <p><a class="cta" href="/">TextImgで作成する →</a></p>
 </main>
 <footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a></footer>
-</body></html>
+</div>
+<div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header><main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Create a Text Image</h1><p class="lead">This guide explains the basic workflow: add a text layer, edit its text, font, size, color and position, then export the result as an image.</p><nav class="toc"><a href="#steps">Steps</a><a href="#adjust">Text adjustments</a><a href="#export">Export formats</a><a href="#faq">FAQ</a></nav><h2 id="steps">Steps</h2><div class="steps"><div class="step"><div><h3>Open TextImg</h3><p>Open the <a href="/">TextImg editor</a>. A text layer is available in the initial workspace. To add another, select “＋ Text” in the Layers tab.</p></div></div><div class="step"><div><h3>Enter your text</h3><p>Select a text layer from the layer list and type in the Text field. Use line breaks to create multiple lines.</p></div></div><div class="step"><div><h3>Choose a font and size</h3><p>Select a font and adjust the Size slider. Line height controls the spacing between lines, while Letter spacing changes the spacing between characters.</p></div></div><div class="step"><div><h3>Style and position the text</h3><p>Choose a text color and adjust options such as bold, italic, rotation, and opacity. Check the preview as you position the text on the canvas.</p></div></div><div class="step"><div><h3>Export your image</h3><p>Open the Export tab, enter a file name, choose PNG, JPEG, or WebP, and click “Save”.</p></div></div></div><h2 id="adjust">Text adjustment tips</h2><ul><li>If the text is too long, reduce the font size or split it across multiple lines.</li><li>Add separate text layers when you need independently positioned text.</li><li>Bold, italic, rotation, horizontal flip, and vertical flip can be configured per text layer.</li><li>To use a custom font, upload a TTF, OTF, WOFF, or WOFF2 file. Check the font provider’s license before using it.</li></ul><h2 id="export">Choosing an export format</h2><ul><li><strong>PNG:</strong> Lossless image quality and transparency support.</li><li><strong>JPEG:</strong> Useful when you want a smaller file for images that do not need transparency.</li><li><strong>WebP:</strong> A modern format that can reduce file size while retaining good image quality.</li></ul><h2 id="faq">Frequently asked questions</h2><h3>Is my work saved automatically?</h3><p>Layer settings are saved in your browser’s local storage. Uploaded images and fonts are not included, so upload them again after reloading the page.</p><h3>Can I change the image dimensions?</h3><p>Yes. Set the width and height in the Canvas tab. The maximum canvas size is 4000 × 4000 pixels.</p><p><a class="cta" href="/">Create with TextImg →</a></p></main><footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a></footer></div>
+<script>
+function toggleLanguage(){
+  const english=document.body.classList.toggle('is-en');
+  document.documentElement.lang=english?'en':'ja';
+  document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+  document.title=english?"How to Create a Text Image | TextImg Guide":"文字画像の基本的な作り方 | TextImg ガイド";
+}
+</script></body></html>
