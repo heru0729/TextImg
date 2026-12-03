@@ -49,10 +49,16 @@ p,li{color:var(--muted)}
 .cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
 footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
 </style>
 </head>
-<body>
-<header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a></nav></header>
+<body><div class="lang-ja">
+<header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
 <main><div class="eyebrow">TEXTIMG GUIDE</div><h1>文字にエフェクトを付ける方法</h1><p class="lead">TextImgのOutline・Shadow・Glitch・Gradient・Neon・Pixel機能を使い、文字の見た目を変える方法を解説します。</p><p>TextImgでは、テキストレイヤーに複数のエフェクトを適用できます。Layersタブでテキストレイヤーを選び、Effects欄から使いたい効果を有効にします。</p>
 <h2>利用できるエフェクト</h2>
 <h3>Outline（縁取り）</h3><p>文字の輪郭に色と太さを設定します。背景と文字色が近い場合に、文字を見分けやすくできます。</p>
@@ -65,4 +71,13 @@ footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:v
 <p><a class="cta" href="/">TextImgで作成する →</a></p>
 </main>
 <footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a></footer>
-</body></html>
+</div>
+<div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header><main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Apply Text Effects</h1><p class="lead">Learn how to change the appearance of text with TextImg’s Outline, Shadow, Glitch, Gradient, Neon, and Pixel effects.</p><p>You can apply multiple effects to a text layer. Select a text layer in the Layers tab, then enable the effects you want in the Effects section.</p><h2>Available effects</h2><h3>Outline</h3><p>Add a colored border around characters and adjust its width. An outline can improve readability when the text and background have similar colors.</p><h3>Shadow</h3><p>Adjust the shadow color, blur, and horizontal and vertical offsets to make text stand out from the background.</p><h3>Glitch</h3><p>Add digital-style distortion to the text. Adjust the Glitch amount to change the intensity.</p><h3>Gradient</h3><p>Fill the text with a gradient between two colors. Choose both colors and the gradient direction.</p><h3>Neon</h3><p>Add a glowing effect around the text. You can adjust the glow color and blur size.</p><h3>Pixel</h3><p>Give the text a pixelated appearance. Adjust the pixel size to change the blockiness.</p><h2>Tips for combining effects</h2><ul><li>Enable effects one at a time and check the preview as you build the design.</li><li>Excessively strong outlines or shadows can make text harder to read.</li><li>Start with one effect, check the result, and then add other effects as needed.</li></ul><p><a class="cta" href="/">Create with TextImg →</a></p></main><footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a></footer></div>
+<script>
+function toggleLanguage(){
+  const english=document.body.classList.toggle('is-en');
+  document.documentElement.lang=english?'en':'ja';
+  document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+  document.title=english?"How to Apply Text Effects | TextImg Guide":"文字にエフェクトを付ける方法 | TextImg ガイド";
+}
+</script></body></html>
