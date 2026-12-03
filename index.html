@@ -99,6 +99,7 @@
     "PNG/JPEG/WebP export up to 4000px",
     "Gradient and transparent background",
     "Layer mask",
+    "Chroma key background removal on image layers",
     "Undo/Redo (50 steps)",
     "Auto-save",
     "Mobile-friendly"
@@ -133,7 +134,8 @@
     {"@type":"Question","name":"Which browsers are supported?","acceptedAnswer":{"@type":"Answer","text":"Chrome, Firefox, Safari, and Edge (latest versions)."}},
     {"@type":"Question","name":"Are there watermarks on exported images?","acceptedAnswer":{"@type":"Answer","text":"No, exported images contain no watermarks, logos, or credits."}},
     {"@type":"Question","name":"Can I draw pixel art?","acceptedAnswer":{"@type":"Answer","text":"Yes, add a Dot layer and set the grid size. Click to draw, click again to erase."}},
-    {"@type":"Question","name":"Can I rotate or flip text?","acceptedAnswer":{"@type":"Answer","text":"Yes, rotation from -180 to 180 degrees, plus horizontal and vertical flip."}}
+    {"@type":"Question","name":"Can I rotate or flip text?","acceptedAnswer":{"@type":"Answer","text":"Yes, rotation from -180 to 180 degrees, plus horizontal and vertical flip."}},
+    {"@type":"Question","name":"Can I remove a solid-color image background?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add an image layer, enable Chroma Key, choose the background color, and adjust Color tolerance and Edge softness. Export as PNG to preserve transparency."}}
   ]
 }
 </script>
@@ -796,6 +798,10 @@ body.light .faq-cs-a{background:var(--panel2)}
         <div class="faq-cs-q" onclick="toggleFaqCs(this)" aria-expanded="false" aria-controls="enfaq22" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')toggleFaqCs(this)">Can I rotate or flip text? <span class="arr" aria-hidden="true">▼</span></div>
         <div class="faq-cs-a" id="enfaq22" role="region">Yes. The Rotation slider goes from −180° to 180°, and there are horizontal and vertical flip buttons on text layers.</div>
       </div>
+      <div class="faq-cs-item" role="listitem">
+        <div class="faq-cs-q" onclick="toggleFaqCs(this)" aria-expanded="false" aria-controls="enfaq23" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')toggleFaqCs(this)">Can I remove a solid-color image background? <span class="arr" aria-hidden="true">▼</span></div>
+        <div class="faq-cs-a" id="enfaq23" role="region">Yes. Add an image layer, enable Chroma Key, choose the background color, and adjust Color tolerance and Edge softness. Export as PNG to preserve transparency.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -1013,6 +1019,10 @@ body.light .faq-cs-a{background:var(--panel2)}
       <div class="faq-cs-item" role="listitem">
         <div class="faq-cs-q" onclick="toggleFaqCs(this)" aria-expanded="false" aria-controls="jafaq22" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')toggleFaqCs(this)">文字の回転や反転はできますか？ <span class="arr" aria-hidden="true">▼</span></div>
         <div class="faq-cs-a" id="jafaq22" role="region">はい。回転スライダー（−180°〜180°）と、テキストレイヤーの水平・垂直反転ボタンが使えます。</div>
+      </div>
+      <div class="faq-cs-item" role="listitem">
+        <div class="faq-cs-q" onclick="toggleFaqCs(this)" aria-expanded="false" aria-controls="jafaq23" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')toggleFaqCs(this)">単色の画像背景を透明にできますか？ <span class="arr" aria-hidden="true">▼</span></div>
+        <div class="faq-cs-a" id="jafaq23" role="region">はい。画像レイヤーでクロマキーを有効にし、背景色を指定して「色の許容範囲」と「境界のなめらかさ」を調整します。透明部分を保持するにはPNGで書き出してください。</div>
       </div>
     </div>
   </div>
