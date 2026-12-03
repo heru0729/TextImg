@@ -46,6 +46,27 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.25;margin:10px 0 14px;font-weigh
 .gallery-empty h3{font-size:18px;margin:0 0 8px}
 .gallery-empty p{font-size:13px;color:var(--muted);margin:0 auto;max-width:500px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.samples{margin:54px 0 18px}
+.samples h2{font-size:23px;margin:0 0 8px}
+.samples-intro{font-size:13px;color:var(--muted);margin:0 0 18px}
+.sample-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.sample-card{overflow:hidden;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.sample-art{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;overflow:hidden}
+.sample-art strong{font-size:clamp(20px,3vw,34px);font-weight:900;line-height:1.15;letter-spacing:.02em}
+.sample-art span{font-size:10px;letter-spacing:.22em;margin-bottom:10px}
+.sample-art small{font-size:11px;margin-top:10px}
+.sample-thumb{background:radial-gradient(circle at 78% 25%,#ffb000 0 9%,transparent 10%),linear-gradient(135deg,#211344,#512a83 60%,#e33d74);color:#fff;text-shadow:2px 3px 0 #171026}
+.sample-thumb strong{color:#ffe94a;font-size:clamp(25px,4vw,42px)}
+.sample-ogp{background:linear-gradient(120deg,#0b2638,#176b73);color:#eafff8}
+.sample-ogp strong{color:#9fffe0}
+.sample-social{background:linear-gradient(145deg,#451b55,#a13c7a 58%,#ff9b75);color:#fff}
+.sample-social strong{color:#fff0cf}
+.sample-meta{padding:14px}
+.sample-meta h3{font-size:14px;margin:0 0 6px}
+.sample-meta p{font-size:12px;color:var(--muted);margin:0 0 8px}
+.sample-meta ul{margin:0;padding-left:18px;font-size:11px;color:var(--muted)}
+.sample-label{display:inline-block;margin-bottom:7px;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.1em}
+@media(max-width:650px){.sample-grid{grid-template-columns:1fr}.sample-art{aspect-ratio:16/9}}
 .step{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px}
 .step-num{font-size:11px;color:var(--accent);font-weight:900;letter-spacing:.12em}
 .step h3{font-size:14px;margin:7px 0 4px}
@@ -98,6 +119,16 @@ body.is-en .lang-en{display:block}
     </div>
   </section>
 
+  <section class="samples" aria-labelledby="sample-heading">
+    <h2 id="sample-heading">デモ作例・作り方</h2>
+    <p class="samples-intro">以下はTextImgの機能を紹介するためのサンプルデザインです。カード内の設定と手順を参考に、エディターで再現できます。</p>
+    <div class="sample-grid">
+      <article class="sample-card"><div class="sample-art sample-thumb"><span>VIDEO / CREATOR</span><strong>動画の見どころ<br>TOP 3</strong><small>THUMBNAIL DESIGN</small></div><div class="sample-meta"><span class="sample-label">DEMO · YOUTUBE</span><h3>YouTubeサムネイル</h3><p>強いコントラストと大きな文字で、動画のテーマを短く伝えるデザイン。</p><ul><li>サイズ：1280×720</li><li>機能：テキスト・縁取り・影</li><li>手順：テンプレートでYouTubeを選び、文字と色を変更</li></ul></div></article>
+      <article class="sample-card"><div class="sample-art sample-ogp"><span>JOURNAL / ARTICLE</span><strong>DESIGN<br>WITH WORDS</strong><small>IDEAS INTO IMAGES</small></div><div class="sample-meta"><span class="sample-label">DEMO · OGP</span><h3>ブログ・OGP画像</h3><p>記事タイトルを中心に配置した、横長のアイキャッチデザイン。</p><ul><li>サイズ：1200×630</li><li>機能：グラデーション背景・中央配置</li><li>手順：OGPテンプレートを選び、タイトルを入力</li></ul></div></article>
+      <article class="sample-card"><div class="sample-art sample-social"><span>DAILY MOMENT</span><strong>MAKE<br>IT COLORFUL</strong><small>YOUR STORY STARTS HERE</small></div><div class="sample-meta"><span class="sample-label">DEMO · SOCIAL</span><h3>SNS投稿画像</h3><p>正方形や縦長の投稿に使える、色と文字を組み合わせたデザイン。</p><ul><li>サイズ：1080×1080</li><li>機能：文字色・背景・テンプレート</li><li>手順：Instagramテンプレートを選び、文言を編集</li></ul></div></article>
+    </div>
+  </section>
+
   <section class="steps" aria-label="掲載依頼の流れ">
     <div class="step"><div class="step-num">STEP 01</div><h3>作品を作る</h3><p><a href="/">TextImgエディター</a>で画像を作成します。</p></div>
     <div class="step"><div class="step-num">STEP 02</div><h3>フォームから依頼</h3><p>掲載したい作品と必要事項をフォームから送信します。</p></div>
@@ -109,7 +140,12 @@ body.is-en .lang-en{display:block}
   <div style="margin-top:7px"><a href="/">エディター</a><a href="/guides/">使い方ガイド</a><a href="/privacy.html">プライバシーポリシー</a><a href="/terms.html">利用規約</a><a href="mailto:textimgnet@gmail.com">お問い合わせ</a></div>
 </footer>
 </div>
-<div class="lang-en"><header class="site-header"><div class="header-inner"><a class="brand" href="/">TextImg</a><nav class="nav" aria-label="Main navigation"><a href="/">Editor</a><a href="/guides/">Guides</a><a class="current" href="/gallery/" aria-current="page">Gallery</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></div></header><main><div class="eyebrow">TextImg creations</div><h1>Gallery</h1><p class="lead">Explore artwork created with TextImg, including typography, visual effects, and pixel art. We will feature community submissions on this page.</p><section class="submit-panel" aria-labelledby="submit-heading-en"><div><h2 id="submit-heading-en">Would you like to showcase your work?</h2><p>Send your artwork through the submission form if you would like it to be featured in the gallery.</p></div><a class="submit-link" href="https://forms.gle/T33dbLgX7BRfC1Px9" target="_blank" rel="noopener noreferrer">Submit your artwork <span aria-hidden="true">↗</span></a></section><section aria-labelledby="gallery-heading-en"><div class="section-heading"><h2 id="gallery-heading-en">Featured artwork</h2><p>Submissions are open</p></div><div class="gallery-empty"><div class="empty-icon" aria-hidden="true">🖼️</div><h3>We are currently accepting submissions</h3><p>We look forward to receiving your work. Approved submissions will be featured here as they become available.</p></div></section><section class="steps" aria-label="How to submit"><div class="step"><div class="step-num">STEP 01</div><h3>Create your artwork</h3><p>Make an image with the <a href="/">TextImg editor</a>.</p></div><div class="step"><div class="step-num">STEP 02</div><h3>Submit the form</h3><p>Send your artwork and the requested details using the submission form.</p></div><div class="step"><div class="step-num">STEP 03</div><h3>Get featured</h3><p>Selected submissions will be introduced in this gallery.</p></div></section></main><footer><div>© 2026 TextImg</div><div style="margin-top:7px"><a href="/">Editor</a><a href="/guides/">Guides</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="mailto:textimgnet@gmail.com">Contact</a></div></footer></div>
+<div class="lang-en"><header class="site-header"><div class="header-inner"><a class="brand" href="/">TextImg</a><nav class="nav" aria-label="Main navigation"><a href="/">Editor</a><a href="/guides/">Guides</a><a class="current" href="/gallery/" aria-current="page">Gallery</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></div></header><main><div class="eyebrow">TextImg creations</div><h1>Gallery</h1><p class="lead">Explore artwork created with TextImg, including typography, visual effects, and pixel art. We will feature community submissions on this page.</p><section class="submit-panel" aria-labelledby="submit-heading-en"><div><h2 id="submit-heading-en">Would you like to showcase your work?</h2><p>Send your artwork through the submission form if you would like it to be featured in the gallery.</p></div><a class="submit-link" href="https://forms.gle/T33dbLgX7BRfC1Px9" target="_blank" rel="noopener noreferrer">Submit your artwork <span aria-hidden="true">↗</span></a></section><section aria-labelledby="gallery-heading-en"><div class="section-heading"><h2 id="gallery-heading-en">Featured artwork</h2><p>Submissions are open</p></div><div class="gallery-empty"><div class="empty-icon" aria-hidden="true">🖼️</div><h3>We are currently accepting submissions</h3><p>We look forward to receiving your work. Approved submissions will be featured here as they become available.</p></div></section><section class="samples" aria-labelledby="sample-heading-en"><h2 id="sample-heading-en">Sample designs and how to recreate them</h2><p class="samples-intro">These are built-in demo designs created to explain TextImg features. Use the settings and steps in each card to recreate them in the editor.</p><div class="sample-grid">
+<article class="sample-card"><div class="sample-art sample-thumb"><span>VIDEO / CREATOR</span><strong>TOP 3<br>HIGHLIGHTS</strong><small>THUMBNAIL DESIGN</small></div><div class="sample-meta"><span class="sample-label">DEMO · YOUTUBE</span><h3>YouTube thumbnail</h3><p>A bold design that communicates a video's topic with strong contrast and large type.</p><ul><li>Size: 1280×720</li><li>Features: text, outline, shadow</li><li>Steps: choose the YouTube template, then edit the text and colors</li></ul></div></article>
+<article class="sample-card"><div class="sample-art sample-ogp"><span>JOURNAL / ARTICLE</span><strong>DESIGN<br>WITH WORDS</strong><small>IDEAS INTO IMAGES</small></div><div class="sample-meta"><span class="sample-label">DEMO · OGP</span><h3>Blog and OGP image</h3><p>A wide featured image with the article title as its main focus.</p><ul><li>Size: 1200×630</li><li>Features: gradient background, centered text</li><li>Steps: choose the OGP template and enter your title</li></ul></div></article>
+<article class="sample-card"><div class="sample-art sample-social"><span>DAILY MOMENT</span><strong>MAKE<br>IT COLORFUL</strong><small>YOUR STORY STARTS HERE</small></div><div class="sample-meta"><span class="sample-label">DEMO · SOCIAL</span><h3>Social media post</h3><p>A colorful text graphic for square or portrait social posts.</p><ul><li>Size: 1080×1080</li><li>Features: text color, background, templates</li><li>Steps: choose the Instagram template and edit the wording</li></ul></div></div></article>
+</div></section>
+<section class="steps" aria-label="How to submit"><div class="step"><div class="step-num">STEP 01</div><h3>Create your artwork</h3><p>Make an image with the <a href="/">TextImg editor</a>.</p></div><div class="step"><div class="step-num">STEP 02</div><h3>Submit the form</h3><p>Send your artwork and the requested details using the submission form.</p></div><div class="step"><div class="step-num">STEP 03</div><h3>Get featured</h3><p>Selected submissions will be introduced in this gallery.</p></div></section></main><footer><div>© 2026 TextImg</div><div style="margin-top:7px"><a href="/">Editor</a><a href="/guides/">Guides</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="mailto:textimgnet@gmail.com">Contact</a></div></footer></div>
 <script>
 function toggleLanguage(){
   const english=document.body.classList.toggle('is-en');
