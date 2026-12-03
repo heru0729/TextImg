@@ -450,6 +450,18 @@ body.light .faq-cs-a{background:var(--panel2)}
           <label id="lIF">Upload image</label><input type="file" id="imgFile" accept="image/*" style="font-size:11px;padding:4px">
           <div style="margin-top:8px"><label><span id="lIO">Opacity</span> <span id="imgOpV">100</span>%</label><input type="range" id="imgOp" min="0" max="100" value="100"></div>
           <div style="margin-top:6px"><label id="lIFit">Fit mode</label><select id="imgFit"><option value="cover" id="oFitCover">Cover</option><option value="contain" id="oFitContain">Contain</option><option value="stretch" id="oFitStretch">Stretch</option><option value="none" id="oFitNone">Original size</option></select></div>
+          <!-- CHROMA KEY -->
+          <div style="margin-top:10px;border:1px solid var(--border);border-radius:8px;padding:9px">
+            <div class="sec" id="sChroma">Chroma Key</div>
+            <label class="ck"><input type="checkbox" id="chromaCk"><span id="lChromaEnable">Remove selected color</span></label>
+            <div id="chromaPanel" style="display:none;margin-top:8px">
+              <label id="lChromaColor">Key color</label>
+              <div class="cr"><div class="sw" id="chromaSw" style="background:#00ff00"><input type="color" id="chromaColor" value="#00ff00"></div><input type="text" class="chx" id="chromaHex" value="#00ff00" maxlength="7"></div>
+              <div style="margin-top:8px"><label><span id="lChromaTolerance">Color tolerance</span> <span id="chromaToleranceV">60</span></label><input type="range" id="chromaTolerance" min="0" max="255" value="60"></div>
+              <div style="margin-top:6px"><label><span id="lChromaSoftness">Edge softness</span> <span id="chromaSoftnessV">35</span></label><input type="range" id="chromaSoftness" min="0" max="150" value="35"></div>
+              <p id="lChromaHelp" style="font-size:10px;color:var(--muted);line-height:1.5;margin:7px 0 0">Choose the background color to make it transparent. Increase tolerance to remove more similar shades.</p>
+            </div>
+          </div>
           <!-- MASK (image layer) -->
           <div style="margin-top:10px"><div class="sec" id="sMaskI">Mask</div>
             <label class="ck"><input type="checkbox" id="maskCkI"><span id="lMaskEnI">Enable mask</span></label>
@@ -1067,6 +1079,7 @@ const L={
     sDot:'Dot Mode',lDS:'Grid size',lGd:'Show grid',lDC:'Dot color',lDH:'Click=draw  Same cell=erase',bCD:'🗑 Clear dots',
     sStamp:'Emoji / Stamp',lSE:'Select emoji',lSZ:'Size',lSRot:'Rotation',lSPos:'Position (px)',
     sImg:'Image Layer',lIF:'Upload image',lIO:'Opacity',lIFit:'Fit mode',
+    sChroma:'Chroma Key',lChromaEnable:'Remove selected color',lChromaColor:'Key color',lChromaTolerance:'Color tolerance',lChromaSoftness:'Edge softness',lChromaHelp:'Choose the background color to make it transparent. Increase tolerance to remove more similar shades.',
     oFitCover:'Cover',oFitContain:'Contain',oFitStretch:'Stretch',oFitNone:'Original size',
     s5k:'5000 Choyen',l5T:'Top text',l5B:'Bottom text',l5R:'Rainbow',l5Sz:'Width',b5G:'🤑 Generate',
     bLU:'↑',bLD:'↓',bLDup:'⎘ Dup',bLDel:'✕',
@@ -1107,6 +1120,7 @@ const L={
     sDot:'ドットモード',lDS:'グリッドサイズ',lGd:'グリッド表示',lDC:'ドットの色',lDH:'クリック=描画  同じマス=消去',bCD:'🗑 クリア',
     sStamp:'絵文字・スタンプ',lSE:'絵文字を選択',lSZ:'サイズ',lSRot:'回転',lSPos:'位置 (px)',
     sImg:'画像レイヤー',lIF:'画像をアップロード',lIO:'不透明度',lIFit:'フィットモード',
+    sChroma:'クロマキー',lChromaEnable:'指定した色を透明にする',lChromaColor:'透過する色',lChromaTolerance:'色の許容範囲',lChromaSoftness:'境界のなめらかさ',lChromaHelp:'背景色を選ぶと、その色に近い部分を透明にします。許容範囲を上げると、より広い色域が対象になります。
     oFitCover:'カバー',oFitContain:'フィット',oFitStretch:'ストレッチ',oFitNone:'元のサイズ',
     s5k:'5000兆円',l5T:'上段',l5B:'下段',l5R:'虹色',l5Sz:'幅',b5G:'🤑 生成',
     bLU:'↑',bLD:'↓',bLDup:'⎘ 複製',bLDel:'✕',
@@ -1146,7 +1160,7 @@ let customFonts={};
 const mkText=()=>({id:Date.now()+Math.random(),type:'text',visible:true,name:'',text:'',font:FONTS[0].v,fontSize:64,lineH:1.4,letterSp:0,bold:false,italic:false,flipH:false,flipV:false,rotation:0,opacity:100,align:'left',valign:'top',customPos:false,textX:40,textY:40,fgCol:'#000000',perChar:false,gaming:false,charColors:{},padding:40,pixel:false,pixSz:8,outline:false,olW:3,olCol:'#ffffff',shadow:false,shBlur:10,shX:4,shY:4,shCol:'#000000',glitch:false,glAmt:8,grad:false,g1:'#ff0080',g2:'#0080ff',gradDir:'h',neon:false,neBlur:15,neCol:'#00ffff',mask:false,maskData:null});
 const mkDot=()=>({id:Date.now()+Math.random(),type:'dot',visible:true,name:'',dotSz:16,showGrid:true,dotCol:'#000000',dots:{}});
 const mkStamp=()=>({id:Date.now()+Math.random(),type:'stamp',visible:true,name:'',emoji:'😀',size:80,rotation:0,x:100,y:100});
-const mkImage=()=>({id:Date.now()+Math.random(),type:'image',visible:true,name:'',src:null,opacity:100,fit:'cover',mask:false,maskData:null});
+const mkImage=()=>({id:Date.now()+Math.random(),type:'image',visible:true,name:'',src:null,opacity:100,fit:'cover',chromaEnabled:false,chromaColor:'#00ff00',chromaTolerance:60,chromaSoftness:35,mask:false,maskData:null});
 const mk5k=()=>({id:Date.now()+Math.random(),type:'5000',visible:true,name:'',top:'5000兆円',bottom:'欲しい！',rainbow:false,width:400,src:null});
 
 let doc={width:800,height:600,bgType:'solid',bgCol:'#ffffff',bg1:'#667eea',bg2:'#764ba2',bgGradDir:'v',bgAng:45,layers:[]};
@@ -1380,8 +1394,32 @@ function renderImg(l,W,H){
   else if(l.fit==='contain'){const s=Math.min(W/img.width,H/img.height);oc.drawImage(img,(W-img.width*s)/2,(H-img.height*s)/2,img.width*s,img.height*s);}
   else if(l.fit==='stretch')oc.drawImage(img,0,0,W,H);
   else oc.drawImage(img,(W-img.width)/2,(H-img.height)/2);
+  if(l.chromaEnabled)applyChromaKey(oc,W,H,l);
   if(l.mask&&l._maskEl)applyMask(oc,l._maskEl,W,H);
   ctx.drawImage(off,0,0);
+}
+
+function applyChromaKey(targetCtx,W,H,l){
+  const imageData=targetCtx.getImageData(0,0,W,H);
+  const data=imageData.data;
+  const hex=(l.chromaColor||'#00ff00').replace('#','');
+  const keyR=parseInt(hex.slice(0,2),16),keyG=parseInt(hex.slice(2,4),16),keyB=parseInt(hex.slice(4,6),16);
+  const tolerance=Math.max(0,Math.min(255,Number(l.chromaTolerance??60)));
+  const softness=Math.max(0,Math.min(150,Number(l.chromaSoftness??35)));
+  for(let i=0;i<data.length;i+=4){
+    if(data[i+3]===0)continue;
+    const dr=data[i]-keyR,dg=data[i+1]-keyG,db=data[i+2]-keyB;
+    const distance=Math.sqrt((dr*dr+dg*dg+db*db)/3);
+    let factor;
+    if(distance<=tolerance)factor=0;
+    else if(softness===0||distance>=tolerance+softness)factor=1;
+    else{
+      const t=(distance-tolerance)/softness;
+      factor=t*t*(3-2*t);
+    }
+    data[i+3]=Math.round(data[i+3]*factor);
+  }
+  targetCtx.putImageData(imageData,0,0);
 }
 
 function renderText(l,W,H){
@@ -1505,6 +1543,15 @@ function buildLayerEditor(){
   if(l.type==='stamp'){document.getElementById('stampDisplay').textContent=l.emoji;document.getElementById('stSz').value=l.size;document.getElementById('stSzV').textContent=l.size;document.getElementById('stRot').value=l.rotation||0;document.getElementById('stRotV').textContent=l.rotation||0;document.getElementById('stX').value=l.x;document.getElementById('stY').value=l.y;}
   if(l.type==='image'){
     document.getElementById('imgOp').value=l.opacity;document.getElementById('imgOpV').textContent=l.opacity;document.getElementById('imgFit').value=l.fit||'cover';
+    document.getElementById('chromaCk').checked=!!l.chromaEnabled;
+    document.getElementById('chromaPanel').style.display=l.chromaEnabled?'block':'none';
+    document.getElementById('chromaColor').value=l.chromaColor||'#00ff00';
+    document.getElementById('chromaHex').value=l.chromaColor||'#00ff00';
+    document.getElementById('chromaSw').style.background=l.chromaColor||'#00ff00';
+    document.getElementById('chromaTolerance').value=l.chromaTolerance??60;
+    document.getElementById('chromaToleranceV').textContent=l.chromaTolerance??60;
+    document.getElementById('chromaSoftness').value=l.chromaSoftness??35;
+    document.getElementById('chromaSoftnessV').textContent=l.chromaSoftness??35;
     document.getElementById('maskCkI').checked=!!l.mask;
     document.getElementById('maskPanelI').style.display=l.mask?'block':'none';
     if(l.mask)buildMaskEditor(l,'maskCanvasI','maskSzI','maskSzVI','maskPanelI');
@@ -1591,6 +1638,27 @@ document.getElementById('imgFile').addEventListener('change',e=>{
 });
 document.getElementById('imgOp').addEventListener('input',e=>{reL({opacity:+e.target.value});document.getElementById('imgOpV').textContent=e.target.value;});
 document.getElementById('imgFit').addEventListener('change',e=>{reL({fit:e.target.value});});
+document.getElementById('chromaCk').addEventListener('change',e=>{
+  const l=selLayer();if(!l||l.type!=='image')return;
+  reL({chromaEnabled:e.target.checked});
+  document.getElementById('chromaPanel').style.display=e.target.checked?'block':'none';
+});
+function setChromaColor(value){
+  if(!/^#[0-9a-f]{6}$/i.test(value))return;
+  const l=selLayer();if(!l||l.type!=='image')return;
+  document.getElementById('chromaColor').value=value;
+  document.getElementById('chromaHex').value=value;
+  document.getElementById('chromaSw').style.background=value;
+  reL({chromaColor:value});
+}
+document.getElementById('chromaColor').addEventListener('input',e=>setChromaColor(e.target.value));
+document.getElementById('chromaHex').addEventListener('change',e=>setChromaColor(e.target.value));
+document.getElementById('chromaTolerance').addEventListener('input',e=>{
+  reL({chromaTolerance:+e.target.value});document.getElementById('chromaToleranceV').textContent=e.target.value;
+});
+document.getElementById('chromaSoftness').addEventListener('input',e=>{
+  reL({chromaSoftness:+e.target.value});document.getElementById('chromaSoftnessV').textContent=e.target.value;
+});
 
 // font upload
 document.getElementById('fontFile').addEventListener('change',e=>{
