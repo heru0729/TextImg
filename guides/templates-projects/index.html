@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テンプレート・プロジェクト保存・書き出し設定 | TextImg</title>
+<meta name="description" content="TextImgの用途別テンプレート、SNS向け書き出しサイズ、プロジェクトJSONの保存と読み込み方法を解説します。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://textimg.net/guides/templates-projects/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Templates, Project Files and Export Presets | TextImg">
+<meta property="og:url" content="https://textimg.net/guides/templates-projects/">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#1a1a1a;--border:#303030;--text:#ededed;--muted:#999;--accent:#d4ff00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;line-height:1.8}
+a{color:var(--accent)}.site-header{border-bottom:1px solid var(--border);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.brand{font-family:'Dela Gothic One',sans-serif;color:var(--accent);font-size:22px;text-decoration:none}.nav{display:flex;gap:14px;align-items:center}.nav a{font-size:12px;text-decoration:none;color:var(--muted)}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+main{max-width:850px;margin:auto;padding:48px 22px 72px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.16em;font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 14px}h2{font-size:22px;margin:38px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:16px;margin:20px 0 6px}p,li{color:var(--muted)}.lead{font-size:16px}.note{padding:14px 16px;background:var(--panel);border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
+.steps{display:grid;gap:12px}.step{padding:15px 18px;border:1px solid var(--border);border-radius:9px;background:var(--panel)}.step strong{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:10px;border-bottom:1px solid var(--border);text-align:left}th{color:var(--text)}td{color:var(--muted)}
+.cta{display:inline-block;margin-top:18px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:800}
+.lang-en{display:none}body.is-en .lang-ja{display:none}body.is-en .lang-en{display:block}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:34px 16px 56px}table{font-size:11px}td,th{padding:7px}}
+</style>
+</head>
+<body>
+<div class="lang-ja">
+<header class="site-header"><a class="brand" href="/">TextImg</a><nav class="nav"><a href="/">エディター</a><a href="/guides/">ガイド一覧</a><a href="/gallery/">ギャラリー</a><button class="lang-toggle" onclick="toggleLanguage()" type="button">English</button></nav></header>
+<main><div class="eyebrow">WORKFLOW GUIDE</div><h1>テンプレート・プロジェクト保存・書き出し設定</h1><p class="lead">用途に合ったデザインの開始方法、SNS向け画像サイズの設定、編集データの保存と復元を説明します。</p>
+<h2>1. テンプレートから作成する</h2><div class="steps">
+<div class="step"><strong>① Canvasタブを開く</strong><p>左側の「Canvas」タブを選択し、「Quick templates」から用途を選びます。</p></div>
+<div class="step"><strong>② テンプレートを適用</strong><p>「Apply template」を押すと、キャンバスサイズ・背景色・サンプル文字を含む初期デザインが設定されます。</p></div>
+<div class="step"><strong>③ 内容を編集</strong><p>Layerタブで文字・フォント・色・エフェクトを変更します。テンプレート適用時は現在の編集内容が置き換わるため、必要なら先にプロジェクトを保存してください。</p></div>
+</div>
+<h2>2. 書き出しサイズを選ぶ</h2><p>Exportタブの「Export size presets」から用途を選択すると、キャンバスの幅と高さが切り替わります。</p>
+<table><thead><tr><th>用途</th><th>サイズ</th></tr></thead><tbody>
+<tr><td>YouTubeサムネイル</td><td>1280 × 720 px</td></tr><tr><td>OGP</td><td>1200 × 630 px</td></tr><tr><td>Instagram正方形</td><td>1080 × 1080 px</td></tr><tr><td>Instagram縦長</td><td>1080 × 1350 px</td></tr><tr><td>Stories・TikTok</td><td>1080 × 1920 px</td></tr><tr><td>X投稿</td><td>1600 × 900 px</td></tr>
+</tbody></table>
+<p class="note">サイズ変更はキャンバスの幅と高さを変更する機能です。既存レイヤーの位置や文字サイズを、画像の比率に合わせて自動再配置する機能ではありません。変更後はプレビューを確認してください。</p>
+<h2>3. プロジェクトを保存する</h2><div class="steps">
+<div class="step"><strong>① Exportタブを開く</strong><p>「Save project JSON / プロジェクトを保存」を押します。</p></div>
+<div class="step"><strong>② JSONファイルを保管</strong><p>ダウンロードされた .textimg.json ファイルに、キャンバス・レイヤー・設定・アップロード画像・マスク情報が保存されます。</p></div>
+</div>
+<h2>4. プロジェクトを読み込む</h2><p>「Load project JSON / プロジェクトを読み込む」を押し、保存済みファイルを選択します。確認後、現在の編集内容が読み込んだプロジェクトに置き換わります。</p>
+<p class="note">プロジェクトファイルにはアップロードした画像データが含まれる場合があります。ファイルサイズが大きくなることがあるため、共有・保管先に注意してください。JSONファイルはテキスト形式なので、編集する場合は構造を壊さないようにしてください。</p>
+<p><a class="cta" href="/">TextImgエディターを開く →</a></p></main>
+<footer>© TextImg · <a href="/guides/">ガイド一覧</a> · <a href="/gallery/">ギャラリー</a></footer>
+</div>
+<div class="lang-en">
+<header class="site-header"><a class="brand" href="/">TextImg</a><nav class="nav"><a href="/">Editor</a><a href="/guides/">Guides</a><a href="/gallery/">Gallery</a><button class="lang-toggle" onclick="toggleLanguage()" type="button">日本語</button></nav></header>
+<main><div class="eyebrow">WORKFLOW GUIDE</div><h1>Templates, Project Files, and Export Presets</h1><p class="lead">Learn how to start with a design template, choose platform-specific image dimensions, and save or restore editable project data.</p>
+<h2>1. Start with a template</h2><div class="steps">
+<div class="step"><strong>1. Open the Canvas tab</strong><p>Choose a use case from the Quick templates selector.</p></div>
+<div class="step"><strong>2. Apply the template</strong><p>Click Apply template to set the canvas dimensions, background color, and starter text.</p></div>
+<div class="step"><strong>3. Customize the design</strong><p>Open the Layer tab to edit text, fonts, colors, and effects. Applying a template replaces the current design, so save your project first if you need to keep it.</p></div>
+</div>
+<h2>2. Choose an export size</h2><p>In the Export tab, select a platform from Export size presets to change the canvas width and height.</p>
+<table><thead><tr><th>Use case</th><th>Dimensions</th></tr></thead><tbody>
+<tr><td>YouTube thumbnail</td><td>1280 × 720 px</td></tr><tr><td>OGP</td><td>1200 × 630 px</td></tr><tr><td>Instagram square</td><td>1080 × 1080 px</td></tr><tr><td>Instagram portrait</td><td>1080 × 1350 px</td></tr><tr><td>Stories / TikTok</td><td>1080 × 1920 px</td></tr><tr><td>X post</td><td>1600 × 900 px</td></tr>
+</tbody></table>
+<p class="note">The preset changes the canvas dimensions. It does not automatically reposition or resize existing layers to fit the new aspect ratio. Check the preview after changing the size.</p>
+<h2>3. Save a project</h2><div class="steps">
+<div class="step"><strong>1. Open the Export tab</strong><p>Click Save project JSON.</p></div>
+<div class="step"><strong>2. Keep the JSON file</strong><p>The .textimg.json file contains the canvas, layers, settings, uploaded image data, and mask information.</p></div>
+</div>
+<h2>4. Load a project</h2><p>Click Load project JSON and choose a saved project file. After confirmation, the imported project replaces the current design.</p>
+<p class="note">Project files may include uploaded image data and can become large. Take care when sharing or storing them. The file is JSON text; avoid changing its structure unless you know the format.</p>
+<p><a class="cta" href="/">Open the TextImg editor →</a></p></main>
+<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/gallery/">Gallery</a></footer>
+</div>
+<script>
+function toggleLanguage(){
+  const english=document.body.classList.toggle('is-en');
+  document.documentElement.lang=english?'en':'ja';
+  document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+  document.title=english?'Templates, Project Files, and Export Presets | TextImg':'テンプレート・プロジェクト保存・書き出し設定 | TextImg';
+}
+</script>
+</body>
+</html>
