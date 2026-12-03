@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ギャラリー | TextImg</title>
+<meta name="description" content="TextImgで作成された作品を紹介するギャラリーです。あなたの作品も掲載依頼フォームから応募できます。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://textimg.net/gallery/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://textimg.net/gallery/">
+<meta property="og:title" content="ギャラリー | TextImg">
+<meta property="og:description" content="TextImgで作成された作品を紹介します。あなたの作品も掲載依頼できます。">
+<meta property="og:image" content="https://textimg.net/ogp.png">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#222;--border:#303030;--text:#ededed;--muted:#999;--accent:#d4ff00}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;line-height:1.7}
+a{color:inherit}
+.site-header{border-bottom:1px solid var(--border);background:#111}
+.header-inner{max-width:1100px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:'Dela Gothic One',sans-serif;color:var(--accent);font-size:22px;text-decoration:none;letter-spacing:.04em}
+.nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.nav a{font-size:12px;color:var(--muted);text-decoration:none;padding:6px 12px;border:1px solid var(--border);border-radius:20px}
+.nav a:hover,.nav a:focus{color:var(--accent);border-color:var(--accent);outline-offset:3px}
+.nav .current{color:var(--accent);border-color:var(--accent)}
+main{max-width:1000px;margin:auto;padding:58px 22px 80px}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.25;margin:10px 0 14px;font-weight:900}
+.lead{color:#b8b8b8;max-width:680px;margin:0;font-size:15px}
+.submit-panel{margin:32px 0 54px;padding:24px 26px;border:1px solid #657900;border-radius:14px;background:linear-gradient(120deg,#20280b,#191d12 60%,#1a1a1a);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.submit-panel h2{font-size:19px;margin:0 0 5px}
+.submit-panel p{font-size:13px;color:#c0c6ad;margin:0}
+.submit-link{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#111;text-decoration:none;font-weight:900;font-size:13px;padding:12px 18px;border-radius:9px}
+.submit-link:hover{filter:brightness(.92)}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.section-heading h2{font-size:23px;margin:0}
+.section-heading p{font-size:12px;color:var(--muted);margin:0}
+.gallery-empty{border:1px dashed #444;border-radius:14px;padding:58px 20px;text-align:center;background:var(--panel)}
+.empty-icon{font-size:36px;margin-bottom:12px}
+.gallery-empty h3{font-size:18px;margin:0 0 8px}
+.gallery-empty p{font-size:13px;color:var(--muted);margin:0 auto;max-width:500px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.step{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px}
+.step-num{font-size:11px;color:var(--accent);font-weight:900;letter-spacing:.12em}
+.step h3{font-size:14px;margin:7px 0 4px}
+.step p{font-size:12px;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:11px}
+footer a{color:var(--muted);text-decoration:none;margin:0 8px}
+footer a:hover{color:var(--accent)}
+@media(max-width:650px){.header-inner{align-items:flex-start;flex-direction:column;padding:12px 16px}.nav{gap:6px}.nav a{font-size:11px;padding:5px 9px}main{padding:42px 16px 60px}.submit-panel{align-items:flex-start;flex-direction:column;padding:20px}.submit-link{width:100%}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">TextImg</a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/">エディター</a>
+      <a href="/guides/">使い方ガイド</a>
+      <a class="current" href="/gallery/" aria-current="page">ギャラリー</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="eyebrow">TextImg creations</div>
+  <h1>ギャラリー</h1>
+  <p class="lead">TextImgを使って作成された作品を紹介するページです。テキストのデザイン、エフェクト、ピクセルアートなど、さまざまな作品を掲載していきます。</p>
+
+  <section class="submit-panel" aria-labelledby="submit-heading">
+    <div>
+      <h2 id="submit-heading">あなたの作品も掲載しませんか？</h2>
+      <p>作品の展示を希望する場合は、掲載依頼フォームから送信してください。</p>
+    </div>
+    <a class="submit-link" href="https://forms.gle/T33dbLgX7BRfC1Px9" target="_blank" rel="noopener noreferrer">作品の掲載を依頼する <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section aria-labelledby="gallery-heading">
+    <div class="section-heading">
+      <h2 id="gallery-heading">掲載作品</h2>
+      <p>作品を募集中</p>
+    </div>
+    <div class="gallery-empty">
+      <div class="empty-icon" aria-hidden="true">🖼️</div>
+      <h3>現在、掲載作品を募集しています</h3>
+      <p>ギャラリーへの掲載依頼をお待ちしています。掲載作品が集まり次第、このページで紹介します。</p>
+    </div>
+  </section>
+
+  <section class="steps" aria-label="掲載依頼の流れ">
+    <div class="step"><div class="step-num">STEP 01</div><h3>作品を作る</h3><p><a href="/">TextImgエディター</a>で画像を作成します。</p></div>
+    <div class="step"><div class="step-num">STEP 02</div><h3>フォームから依頼</h3><p>掲載したい作品と必要事項をフォームから送信します。</p></div>
+    <div class="step"><div class="step-num">STEP 03</div><h3>ギャラリーで紹介</h3><p>掲載が決まった作品を、このページで紹介します。</p></div>
+  </section>
+</main>
+<footer>
+  <div>© 2026 TextImg</div>
+  <div style="margin-top:7px"><a href="/">エディター</a><a href="/guides/">使い方ガイド</a><a href="/privacy.html">プライバシーポリシー</a><a href="/terms.html">利用規約</a><a href="mailto:textimgnet@gmail.com">お問い合わせ</a></div>
+</footer>
+</body>
+</html>
