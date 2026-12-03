@@ -99,7 +99,10 @@
     "PNG/JPEG/WebP export up to 4000px",
     "Gradient and transparent background",
     "Layer mask",
-    "Chroma key background removal on image layers",
+    "Chroma key background removal with eyedropper color sampling",
+    "Platform-specific export size presets",
+    "Design templates",
+    "JSON project save and load including uploaded images",
     "Undo/Redo (50 steps)",
     "Auto-save",
     "Mobile-friendly"
@@ -135,7 +138,9 @@
     {"@type":"Question","name":"Are there watermarks on exported images?","acceptedAnswer":{"@type":"Answer","text":"No, exported images contain no watermarks, logos, or credits."}},
     {"@type":"Question","name":"Can I draw pixel art?","acceptedAnswer":{"@type":"Answer","text":"Yes, add a Dot layer and set the grid size. Click to draw, click again to erase."}},
     {"@type":"Question","name":"Can I rotate or flip text?","acceptedAnswer":{"@type":"Answer","text":"Yes, rotation from -180 to 180 degrees, plus horizontal and vertical flip."}},
-    {"@type":"Question","name":"Can I remove a solid-color image background?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add an image layer, enable Chroma Key, choose the background color, and adjust Color tolerance and Edge softness. Export as PNG to preserve transparency."}}
+    {"@type":"Question","name":"Can I remove a solid-color image background?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add an image layer, enable Chroma Key, choose the background color or sample a color from the preview with the eyedropper, and adjust Color tolerance and Edge softness. Export as PNG to preserve transparency."}},
+    {"@type":"Question","name":"Can I save and reopen an editable project?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use Save project JSON in the Export tab to save the canvas, layers, settings, uploaded images, and masks. Use Load project JSON to restore it later."}},
+    {"@type":"Question","name":"Does TextImg include platform templates and export sizes?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Canvas tab includes starter templates, and the Export tab includes size presets for YouTube, OGP, Instagram, Stories, TikTok, and X."}}
   ]
 }
 </script>
@@ -732,7 +737,10 @@ body.light .faq-cs-a{background:var(--panel2)}
       <div class="cs-card"><h3>🎮 Dot Mode</h3><p>Draw pixel art on dot layers with per-layer adjustable grid sizes. Click to draw, click again to erase.</p></div>
       <div class="cs-card"><h3>😀 Emoji Layer</h3><p>Place emoji on the canvas with free positioning, rotation, and size adjustment.</p></div>
       <div class="cs-card"><h3>🖼️ Image Layer</h3><p>Upload images from your device as a layer. Supports cover, contain, stretch, and original size modes.</p></div>
-      <div class="cs-card"><h3>🟩 Chroma Key</h3><p>Make a selected color transparent on an image layer. Adjust color tolerance and edge softness for cleaner cutouts.</p></div>
+      <div class="cs-card"><h3>🟩 Chroma Key + Eyedropper</h3><p>Remove a selected color from an image layer and sample the key color directly from the preview.</p></div>
+      <div class="cs-card"><h3>🧩 Design Templates</h3><p>Start with ready-made layouts for thumbnails, OGP images, square posts, stories, and social graphics.</p></div>
+      <div class="cs-card"><h3>📐 Export Presets</h3><p>Switch canvas dimensions to common YouTube, Instagram, TikTok, OGP, and X image sizes.</p></div>
+      <div class="cs-card"><h3>💾 Project JSON</h3><p>Save and restore editable projects, including layer settings, uploaded images, and masks.</p></div>
       <div class="cs-card"><h3>🌈 Background Gradient</h3><p>Horizontal, vertical, diagonal, radial, and custom-angle gradients. Transparent background supported.</p></div>
       <div class="cs-card"><h3>↩️ Undo / Redo</h3><p>Up to 50 steps. Ctrl+Z to undo, Ctrl+Y to redo. Buttons in the Canvas tab too.</p></div>
     </div>
@@ -843,7 +851,7 @@ body.light .faq-cs-a{background:var(--panel2)}
   <div class="cs-inner">
     <h2 id="cs-hist-h">Changelog</h2>
     <div class="history-list" role="list" aria-label="Changelog">
-      <div class="history-item" role="listitem"><span class="history-date">2026-12-04</span><span class="history-desc">Added Chroma Key background removal for image layers, with key color, color tolerance, and edge softness controls. Added bilingual guides and gallery navigation.</span></div>
+      <div class="history-item" role="listitem"><span class="history-date">2026-12-04</span><span class="history-desc">Added Chroma Key background removal, preview eyedropper, design templates, platform export presets, JSON project save/load, bilingual sample gallery, and workflow guides.</span></div>
       <div class="history-item" role="listitem"><span class="history-date">2026-06-27</span><span class="history-desc">Restored full site content on the homepage (About, How to Use, Features, FAQ, Changelog, Site Info) alongside the editor. Added layer mask, letter spacing, text opacity, layer rename, center guide, custom angle gradient, and custom filename to the editor.</span></div>
       <div class="history-item" role="listitem"><span class="history-date">2026-05-24</span><span class="history-desc">Added layer mask (text &amp; image layers). Letter spacing slider. Text layer opacity. Double-click layer rename. Center line guide. Custom angle background gradient. Custom download filename.</span></div>
       <div class="history-item" role="listitem"><span class="history-date">2026-05-14</span><span class="history-desc">Major rewrite: multi-layer canvas (text, dot, emoji, image, 5000). Undo/Redo (50 steps). Background gradient &amp; transparency. Custom font upload.</span></div>
@@ -956,7 +964,10 @@ body.light .faq-cs-a{background:var(--panel2)}
       <div class="cs-card"><h3>🎮 ドットモード</h3><p>レイヤーごとにグリッドサイズを変えられるピクセルアート。クリックで描画、再クリックで消去。</p></div>
       <div class="cs-card"><h3>😀 絵文字レイヤー</h3><p>絵文字をキャンバスに自由配置。サイズ・回転・位置を調整できます。</p></div>
       <div class="cs-card"><h3>🖼️ 画像レイヤー</h3><p>デバイスの画像をレイヤーとして使用。カバー・フィット・ストレッチ・原寸モードに対応。</p></div>
-      <div class="cs-card"><h3>🟩 クロマキー</h3><p>画像レイヤーで指定した色を透明化。色の許容範囲と境界のなめらかさを調整して切り抜けます。</p></div>
+      <div class="cs-card"><h3>🟩 クロマキー・スポイト</h3><p>画像レイヤーの指定色を透明化。プレビューからクリックで色を取得できます。</p></div>
+      <div class="cs-card"><h3>🧩 デザインテンプレート</h3><p>サムネイル・OGP・正方形投稿・ストーリー向けの初期デザインから作成できます。</p></div>
+      <div class="cs-card"><h3>📐 書き出しプリセット</h3><p>YouTube・Instagram・TikTok・OGP・Xで使いやすい画像サイズに切り替えられます。</p></div>
+      <div class="cs-card"><h3>💾 プロジェクトJSON</h3><p>レイヤー設定・アップロード画像・マスクを含む編集データを保存・復元できます。</p></div>
       <div class="cs-card"><h3>🌈 背景グラデーション</h3><p>水平・垂直・斜め・放射状・角度自由指定。透過背景にも対応しています。</p></div>
       <div class="cs-card"><h3>↩️ Undo / Redo</h3><p>最大50ステップ。Ctrl+Zで元に戻す、Ctrl+Yでやり直し。キャンバスタブにもボタンがあります。</p></div>
     </div>
