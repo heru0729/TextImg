@@ -49,10 +49,16 @@ p,li{color:var(--muted)}
 .cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
 footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
 </style>
 </head>
-<body>
-<header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a></nav></header>
+<body><div class="lang-ja">
+<header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
 <main><div class="eyebrow">TEXTIMG TUTORIALS</div><h1>TextImg 作り方ガイド</h1><p class="lead">TextImgの機能を使った文字画像・エフェクト・ドット絵・透過PNGの作り方を、実際の操作手順に沿って解説します。</p><div class="cards">
 <a class="card" href="/guides/text-image/"><div class="meta">BASICS · 初心者向け</div><h2>文字画像の基本的な作り方</h2><p>テキストレイヤーの追加、フォント・サイズ・色の調整、画像の保存まで。</p></a>
 <a class="card" href="/guides/text-effects/"><div class="meta">DESIGN · エフェクト</div><h2>文字にエフェクトを付ける方法</h2><p>縁取り、影、グリッチ、グラデーション、ネオン、ピクセル化を使い分ける。</p></a>
@@ -64,4 +70,13 @@ footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:v
 <p><a class="cta" href="/">TextImgで作成する →</a></p>
 </main>
 <footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a></footer>
-</body></html>
+</div>
+<div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header><main><div class="eyebrow">TEXTIMG TUTORIALS</div><h1>TextImg Guides</h1><p class="lead">Learn how to create text graphics, apply effects, draw pixel art, and export transparent PNG images with TextImg. Each guide follows the actual controls in the editor.</p><div class="cards"><a class="card" href="/guides/text-image/"><div class="meta">BASICS · BEGINNER</div><h2>How to Create a Text Image</h2><p>Add a text layer, adjust fonts, size and color, then save your image.</p></a><a class="card" href="/guides/text-effects/"><div class="meta">DESIGN · EFFECTS</div><h2>How to Apply Text Effects</h2><p>Learn to use outlines, shadows, glitch, gradients, neon, and pixel effects.</p></a><a class="card" href="/guides/pixel-art/"><div class="meta">DOT MODE · DRAWING</div><h2>How to Create Pixel Art with Dot Mode</h2><p>Choose a grid size and color, then draw directly on the canvas.</p></a><a class="card" href="/guides/transparent-png/"><div class="meta">EXPORT · PNG</div><h2>How to Create a Transparent PNG</h2><p>Set the background to transparent and export your image as PNG.</p></a></div><h2>About these guides</h2><p>Each page uses the tab and button names shown in the TextImg editor. The layout may differ between desktop and mobile, but the core features work in both.</p><p class="note">TextImg runs in your browser. Layer settings are automatically saved in local storage. Uploaded images and fonts are not retained after a page reload and must be uploaded again.</p><p><a class="cta" href="/">Create with TextImg →</a></p></main><footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a></footer></div>
+<script>
+function toggleLanguage(){
+  const english=document.body.classList.toggle('is-en');
+  document.documentElement.lang=english?'en':'ja';
+  document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+  document.title=english?"TextImg Guides | TextImg":"TextImg 作り方ガイド | TextImg ガイド";
+}
+</script></body></html>
