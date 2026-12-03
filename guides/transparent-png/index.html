@@ -49,10 +49,16 @@ p,li{color:var(--muted)}
 .cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
 footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
 </style>
 </head>
-<body>
-<header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a></nav></header>
+<body><div class="lang-ja">
+<header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
 <main><div class="eyebrow">TEXTIMG GUIDE</div><h1>背景が透明なPNGを作る方法</h1><p class="lead">TextImgで背景を透明に設定し、PNG形式で書き出す方法を解説します。ロゴや文字素材など、背景を重ねて使う画像に便利です。</p><h2>作成手順</h2><div class="steps">
 <div class="step"><div><h3>画像を編集する</h3><p>TextImgで文字・画像・絵文字などのレイヤーを配置し、完成形を作ります。</p></div></div>
 <div class="step"><div><h3>Backgroundタブを開く</h3><p>左側のBackgroundタブを選択します。</p></div></div>
@@ -64,4 +70,13 @@ footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:v
 <p><a class="cta" href="/">TextImgで作成する →</a></p>
 </main>
 <footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a></footer>
-</body></html>
+</div>
+<div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header><main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Create a Transparent PNG</h1><p class="lead">This guide explains how to make the background transparent in TextImg and export the result as a PNG. This is useful for logos, text assets, and images that will be placed over other backgrounds.</p><h2>Steps</h2><div class="steps"><div class="step"><div><h3>Create your design</h3><p>Arrange text, image, and emoji layers in the TextImg editor.</p></div></div><div class="step"><div><h3>Open the Background tab</h3><p>Select the Background tab in the left panel.</p></div></div><div class="step"><div><h3>Set the background to transparent</h3><p>Under Background Type, select “None”. The checkerboard pattern in the preview indicates transparent areas.</p></div></div><div class="step"><div><h3>Export as PNG</h3><p>Open the Export tab, choose PNG, and click Save. JPEG does not preserve transparency, so make sure to choose PNG.</p></div></div></div><h2>If the background is not transparent</h2><ul><li>Confirm that Background Type is set to “None”.</li><li>Confirm that the export format is PNG.</li><li>JPEG does not retain transparent pixels.</li></ul><p class="note">Image viewers may display transparent areas as white, black, or a checkerboard. Try placing the image over another background to verify transparency.</p><p><a class="cta" href="/">Create with TextImg →</a></p></main><footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a></footer></div>
+<script>
+function toggleLanguage(){
+  const english=document.body.classList.toggle('is-en');
+  document.documentElement.lang=english?'en':'ja';
+  document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+  document.title=english?"How to Create a Transparent PNG | TextImg Guide":"背景が透明なPNGを作る方法 | TextImg ガイド";
+}
+</script></body></html>
