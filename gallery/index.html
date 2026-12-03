@@ -54,9 +54,15 @@ footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:v
 footer a{color:var(--muted);text-decoration:none;margin:0 8px}
 footer a:hover{color:var(--accent)}
 @media(max-width:650px){.header-inner{align-items:flex-start;flex-direction:column;padding:12px 16px}.nav{gap:6px}.nav a{font-size:11px;padding:5px 9px}main{padding:42px 16px 60px}.submit-panel{align-items:flex-start;flex-direction:column;padding:20px}.submit-link{width:100%}.steps{grid-template-columns:1fr}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
 </style>
 </head>
-<body>
+<body><div class="lang-ja">
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">TextImg</a>
@@ -64,7 +70,7 @@ footer a:hover{color:var(--accent)}
       <a href="/">エディター</a>
       <a href="/guides/">使い方ガイド</a>
       <a class="current" href="/gallery/" aria-current="page">ギャラリー</a>
-    </nav>
+    <button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav>
   </div>
 </header>
 <main>
@@ -102,5 +108,14 @@ footer a:hover{color:var(--accent)}
   <div>© 2026 TextImg</div>
   <div style="margin-top:7px"><a href="/">エディター</a><a href="/guides/">使い方ガイド</a><a href="/privacy.html">プライバシーポリシー</a><a href="/terms.html">利用規約</a><a href="mailto:textimgnet@gmail.com">お問い合わせ</a></div>
 </footer>
-</body>
+</div>
+<div class="lang-en"><header class="site-header"><div class="header-inner"><a class="brand" href="/">TextImg</a><nav class="nav" aria-label="Main navigation"><a href="/">Editor</a><a href="/guides/">Guides</a><a class="current" href="/gallery/" aria-current="page">Gallery</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></div></header><main><div class="eyebrow">TextImg creations</div><h1>Gallery</h1><p class="lead">Explore artwork created with TextImg, including typography, visual effects, and pixel art. We will feature community submissions on this page.</p><section class="submit-panel" aria-labelledby="submit-heading-en"><div><h2 id="submit-heading-en">Would you like to showcase your work?</h2><p>Send your artwork through the submission form if you would like it to be featured in the gallery.</p></div><a class="submit-link" href="https://forms.gle/T33dbLgX7BRfC1Px9" target="_blank" rel="noopener noreferrer">Submit your artwork <span aria-hidden="true">↗</span></a></section><section aria-labelledby="gallery-heading-en"><div class="section-heading"><h2 id="gallery-heading-en">Featured artwork</h2><p>Submissions are open</p></div><div class="gallery-empty"><div class="empty-icon" aria-hidden="true">🖼️</div><h3>We are currently accepting submissions</h3><p>We look forward to receiving your work. Approved submissions will be featured here as they become available.</p></div></section><section class="steps" aria-label="How to submit"><div class="step"><div class="step-num">STEP 01</div><h3>Create your artwork</h3><p>Make an image with the <a href="/">TextImg editor</a>.</p></div><div class="step"><div class="step-num">STEP 02</div><h3>Submit the form</h3><p>Send your artwork and the requested details using the submission form.</p></div><div class="step"><div class="step-num">STEP 03</div><h3>Get featured</h3><p>Selected submissions will be introduced in this gallery.</p></div></section></main><footer><div>© 2026 TextImg</div><div style="margin-top:7px"><a href="/">Editor</a><a href="/guides/">Guides</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="mailto:textimgnet@gmail.com">Contact</a></div></footer></div>
+<script>
+function toggleLanguage(){
+  const english=document.body.classList.toggle('is-en');
+  document.documentElement.lang=english?'en':'ja';
+  document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+  document.title=english?"Gallery | TextImg":"ギャラリー | TextImg";
+}
+</script></body>
 </html>
