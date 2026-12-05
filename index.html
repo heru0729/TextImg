@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
 
 <!-- Primary SEO -->
 <title>TextImg — Free Text Image Generator Online | Fonts, Effects & Layers</title>
@@ -143,7 +143,7 @@
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{height:100%}
+html{height:100%;scroll-padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 body{min-height:100%;font-family:'Noto Sans JP',sans-serif;font-size:13px;background:#0f0f0f;color:#e8e8e8}
 body.light{background:#f0f0f0;color:#111}
 body{--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#222;--border:#2e2e2e;--text:#e8e8e8;--muted:#888;--accent:#d4ff00;--r:8px;--ck1:#1c1c1c;--ck2:#181818;--sel:#2a3a00}
@@ -279,7 +279,7 @@ canvas{display:block}
 /* mask editor */
 .mask-editor{background:var(--panel2);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-top:6px}
 .mask-editor canvas{display:block;cursor:crosshair;width:100%}
-footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;padding:6px 14px calc(6px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
 .ftc{font-size:11px;color:var(--muted)}
 .ftlinks{display:flex;gap:10px;flex-wrap:wrap}
 .ftlinks a{font-size:11px;color:var(--muted);text-decoration:none}
@@ -287,7 +287,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
 
 
 /* ===== CONTENT SECTIONS (below editor, does not affect tool UI above) ===== */
-#content-sections{background:var(--bg);border-top:2px solid var(--border)}
+#content-sections{background:var(--bg);border-top:2px solid var(--border);padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .cs{padding:48px 24px;border-bottom:1px solid var(--border)}
 .cs-inner{max-width:900px;margin:0 auto}
 .cs h2{font-family:'Dela Gothic One',cursive;font-size:22px;color:var(--accent);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border)}
