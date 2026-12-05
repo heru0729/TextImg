@@ -2117,7 +2117,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     if(mod&&e.key.toLowerCase()==='c'){e.preventDefault();const ls=selectedLayers();copiedLayer=ls.map(l=>JSON.parse(JSON.stringify(l)));return;}
     if(mod&&e.key.toLowerCase()==='v'&&copiedLayer){e.preventDefault();pushUndo();const copies=copiedLayer.map(l=>{const n=JSON.parse(JSON.stringify(l));n.id=Date.now()+Math.random();if(n.type==='text'){n.textX+=20;n.textY+=20;}else if(n.x!=null){n.x+=20;n.y+=20;}return n;});doc.layers.push(...copies);selectedIds.clear();copies.forEach(l=>selectedIds.add(l.id));selId=copies[copies.length-1].id;rebuildAll();saveState();return;}
     if(mod&&e.key.toLowerCase()==='g'){e.preventDefault();if(e.shiftKey)ungroupSelected();else groupSelected();return;}
-    if(mod&&e.key.toLowerCase()==='s'){e.preventDefault();saveProjectFile();return;}
+    if(mod&&e.key.toLowerCase()==='s'){e.preventDefault();if(window.__tiSaveWorkspaceProject)window.__tiSaveWorkspaceProject();else saveProjectFile();return;}
     if(e.key==='Delete'||e.key==='Backspace'){if(!editing){e.preventDefault();deleteLayer();}return;}
     if(!editing&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
       const dx=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0,dy=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;
@@ -2317,15 +2317,15 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
 
   const previousSaveState=saveState;
   saveState=function(){previousSaveState();syncWorkspace();saveWorkspaceStorage();};
-  const previousSaveProject=saveProjectFile;
-  saveProjectFile=function(){
+  function exportWorkspaceProject(){
     try{
       syncWorkspace();
       const payload={format:'TextImgWorkspace',version:1,activeWorkspace,workspaces,savedAt:new Date().toISOString()};
       const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
       const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='textimg-workspace.textimg.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
     }catch(e){previousSaveProject();}
-  };
+  }
+  window.__tiSaveWorkspaceProject=exportWorkspaceProject;
   function loadWorkspaceFile(e){
     e.stopImmediatePropagation();
     const file=e.target.files?.[0];if(!file)return;
@@ -2355,7 +2355,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     document.head.appendChild(st);
   }
   installCanvasStyles();installWorkspaceUi();updateWorkspaceTabs();updateCurvePanel();
-  if($('tiProjectSave'))$('tiProjectSave').onclick=saveProjectFile;
+  if($('tiProjectSave'))$('tiProjectSave').onclick=exportWorkspaceProject;
   if($('tiProjectFile'))$('tiProjectFile').addEventListener('change',loadWorkspaceFile,true);
 })();
 </script>
