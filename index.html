@@ -1814,5 +1814,366 @@ if(!doc.layers.length){const l=mkText();doc.layers.push(l);selId=l.id;}
 rebuildAll();applyLang();render();
 setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.width-60)/doc.width,(r.height-60)/doc.height,1));applyTr();},100);
 </script>
+
+<script>
+// TEXTIMG_LOCAL_FEATURES_V1 — browser-only editing tools
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const tr = (ja,en) => lang === 'ja' ? ja : en;
+  const selectedIds = new Set();
+  let copiedLayer = null;
+  let contextTarget = null;
+  let groupCounter = 1;
+
+  function ensureSelection(){
+    if(!selectedIds.size && selId!=null) selectedIds.add(selId);
+    for(const id of [...selectedIds]) if(!doc.layers.some(l=>l.id===id)) selectedIds.delete(id);
+    if(selId!=null && !doc.layers.some(l=>l.id===selId)) selId=doc.layers.length?doc.layers[doc.layers.length-1].id:null;
+    if(!selectedIds.size && selId!=null) selectedIds.add(selId);
+  }
+  function selectedLayers(){ensureSelection();return doc.layers.filter(l=>selectedIds.has(l.id));}
+  function refreshSelection(){
+    ensureSelection();
+    document.querySelectorAll('#layerList .layer-item').forEach(item=>{
+      const l=doc.layers.find(x=>String(x.id)===item.dataset.layerId);
+      item.classList.toggle('sel',!!l&&selectedIds.has(l.id));
+      item.classList.toggle('locked',!!l?.locked);
+    });
+  }
+  function addStyles(){
+    if($('tiExtraStyles'))return;
+    const st=document.createElement('style');st.id='tiExtraStyles';
+    st.textContent='.layer-item.locked{opacity:.78}.layer-extra-btn{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:2px 4px;font-size:12px}.layer-extra-btn:hover{color:var(--accent)}.ti-extra-toolbar{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}.ti-extra-toolbar button,.ti-extra-panel button{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:6px 8px;font:inherit;font-size:11px;cursor:pointer}.ti-extra-toolbar button:hover,.ti-extra-panel button:hover{border-color:var(--accent);color:var(--accent)}.ti-extra-panel{display:flex;flex-direction:column;gap:7px;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--panel);margin-top:8px}.ti-extra-panel label{display:block}.ti-extra-panel input[type=text],.ti-extra-panel select{width:100%;min-width:0}.ti-context{position:fixed;z-index:99999;display:none;min-width:150px;padding:5px;background:var(--panel);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px #0008}.ti-context.open{display:flex;flex-direction:column;gap:3px}.ti-context button{background:transparent;color:var(--text);border:0;text-align:left;padding:8px;border-radius:5px;cursor:pointer;font:inherit;font-size:12px}.ti-context button:hover{background:var(--sel);color:var(--accent)}.ti-hint{font-size:10px;color:var(--muted);line-height:1.5}';
+    document.head.appendChild(st);
+  }
+  function addLayerTools(){
+    const list=$('layerList');
+    if(!list||$('tiLayerTools'))return;
+    const bar=document.createElement('div');bar.id='tiLayerTools';bar.className='ti-extra-toolbar';
+    bar.innerHTML='<button type="button" data-ti-action="group"></button><button type="button" data-ti-action="ungroup"></button><button type="button" data-ti-action="lock"></button><button type="button" data-ti-action="unlock"></button><button type="button" data-ti-action="align"></button>';
+    list.parentNode.insertBefore(bar,list);
+    bar.querySelector('[data-ti-action="group"]').onclick=groupSelected;
+    bar.querySelector('[data-ti-action="ungroup"]').onclick=ungroupSelected;
+    bar.querySelector('[data-ti-action="lock"]').onclick=()=>setSelectedLock(true);
+    bar.querySelector('[data-ti-action="unlock"]').onclick=()=>setSelectedLock(false);
+    bar.querySelector('[data-ti-action="align"]').onclick=alignSelectedCenter;
+    updateExtraLanguage();
+    const hint=document.createElement('div');hint.className='ti-hint';hint.id='tiLayerHint';
+    hint.textContent=tr('Ctrl/⌘を押しながらクリックで複数選択。右クリックで操作メニュー。','Ctrl/⌘-click to select multiple layers. Right-click for layer actions.');
+    bar.insertAdjacentElement('afterend',hint);
+  }
+  function updateExtraLanguage(){
+    const labels={
+      group:tr('グループ化','Group'),ungroup:tr('グループ解除','Ungroup'),
+      lock:tr('ロック','Lock'),unlock:tr('ロック解除','Unlock'),
+      align:tr('中央揃え','Center')
+    };
+    document.querySelectorAll('[data-ti-action]').forEach(b=>b.textContent=labels[b.dataset.tiAction]||'');
+    if($('tiLayerHint'))$('tiLayerHint').textContent=tr('Ctrl/⌘を押しながらクリックで複数選択。右クリックで操作メニュー。','Ctrl/⌘-click to select multiple layers. Right-click for layer actions.');
+    if($('tiShapeTitle'))$('tiShapeTitle').textContent=tr('図形・吹き出し','Shapes & speech bubbles');
+    if($('tiShapeAdd'))$('tiShapeAdd').textContent=tr('＋ 図形','＋ Shape');
+    if($('tiShapeKindLabel'))$('tiShapeKindLabel').textContent=tr('種類','Type');
+    if($('tiShapeTextLabel'))$('tiShapeTextLabel').textContent=tr('吹き出しの文字','Bubble text');
+    if($('tiShapeFillLabel'))$('tiShapeFillLabel').textContent=tr('塗り色','Fill');
+    if($('tiShapeStrokeLabel'))$('tiShapeStrokeLabel').textContent=tr('線の色','Stroke');
+    if($('tiShapeWidthLabel'))$('tiShapeWidthLabel').textContent=tr('線の太さ','Stroke width');
+    if($('tiImageFilterTitle'))$('tiImageFilterTitle').textContent=tr('画像フィルター','Image filters');
+    if($('tiBrightnessLabel'))$('tiBrightnessLabel').textContent=tr('明るさ','Brightness');
+    if($('tiContrastLabel'))$('tiContrastLabel').textContent=tr('コントラスト','Contrast');
+    if($('tiSaturationLabel'))$('tiSaturationLabel').textContent=tr('彩度','Saturation');
+    if($('tiBlurLabel'))$('tiBlurLabel').textContent=tr('ぼかし','Blur');
+    if($('tiProjectTitle'))$('tiProjectTitle').textContent=tr('プロジェクト','Project');
+    if($('tiProjectSave'))$('tiProjectSave').textContent=tr('プロジェクトを保存','Save project');
+    if($('tiProjectLoad'))$('tiProjectLoad').textContent=tr('プロジェクトを読み込む','Load project');
+    if($('tiSvgExport'))$('tiSvgExport').textContent=tr('SVGで書き出し','Export SVG');
+    if($('tiPdfExport'))$('tiPdfExport').textContent=tr('PDFとして印刷 / 保存','Print / Save as PDF');
+  }
+  const originalApplyLang=applyLang;
+  applyLang=function(){originalApplyLang();updateExtraLanguage();};
+
+  // Add shape controls and project controls without replacing the existing editor.
+  function installControls(){
+    const addRow=document.querySelector('.layer-add-row');
+    if(addRow&&!$('tiShapeAdd')){
+      const b=document.createElement('button');b.type='button';b.id='tiShapeAdd';b.textContent=tr('＋ 図形','＋ Shape');
+      b.onclick=()=>addLayer('shape');addRow.appendChild(b);
+    }
+    if($('layerEditor')&&!$('tiShapePanel')){
+      const panel=document.createElement('div');panel.id='tiShapePanel';panel.className='ti-extra-panel';panel.style.display='none';
+      panel.innerHTML='<strong id="tiShapeTitle"></strong><label id="tiShapeKindLabel"></label><select id="tiShapeKind"><option value="rect">Rectangle</option><option value="circle">Ellipse</option><option value="line">Line</option><option value="bubble">Speech bubble</option></select><label id="tiShapeTextLabel"></label><input id="tiShapeText" type="text" maxlength="120" placeholder="Text..."><label id="tiShapeFillLabel"></label><input id="tiShapeFill" type="color" value="#ffffff"><label id="tiShapeStrokeLabel"></label><input id="tiShapeStroke" type="color" value="#111111"><label id="tiShapeWidthLabel"></label><input id="tiShapeWidth" type="range" min="0" max="30" value="4"><div class="r2"><div><label>X</label><input id="tiShapeX" type="number"></div><div><label>Y</label><input id="tiShapeY" type="number"></div></div><div class="r2"><div><label>Width</label><input id="tiShapeW" type="number" min="1"></div><div><label>Height</label><input id="tiShapeH" type="number" min="1"></div></div>';
+      $('layerEditor').appendChild(panel);
+      ['tiShapeKind','tiShapeText','tiShapeFill','tiShapeStroke','tiShapeWidth','tiShapeX','tiShapeY','tiShapeW','tiShapeH'].forEach(id=>{
+        $(id).addEventListener(id==='tiShapeKind'?'change':'input',()=>{
+          const l=selLayer();if(!l||l.type!=='shape')return;
+          const prop={tiShapeKind:'shape',tiShapeText:'text',tiShapeFill:'fill',tiShapeStroke:'stroke',tiShapeWidth:'strokeWidth',tiShapeX:'x',tiShapeY:'y',tiShapeW:'w',tiShapeH:'h'}[id];
+          const v=$(id).type==='number'||$(id).type==='range'?Number($(id).value):$(id).value;
+          l[prop]=v;render();saveState();
+        });
+      });
+    }
+    const exp=$('panExport');
+    if(exp&&!$('tiProjectPanel')){
+      const p=document.createElement('div');p.id='tiProjectPanel';p.className='ti-extra-panel';
+      p.innerHTML='<strong id="tiProjectTitle"></strong><button type="button" id="tiProjectSave"></button><button type="button" id="tiProjectLoad"></button><input type="file" id="tiProjectFile" accept=".json,application/json" hidden><button type="button" id="tiSvgExport"></button><button type="button" id="tiPdfExport"></button><div class="ti-hint">'+tr('プロジェクトファイルは画像データを含めてこの端末内で保存・読み込みます。','Project files are saved and loaded locally, including embedded image data.')+'</div>';
+      exp.insertBefore(p,exp.lastElementChild);
+      $('tiProjectSave').onclick=saveProjectFile;
+      $('tiProjectLoad').onclick=()=>$('tiProjectFile').click();
+      $('tiProjectFile').addEventListener('change',loadProjectFile);
+      $('tiSvgExport').onclick=exportSvg;
+      $('tiPdfExport').onclick=exportPdf;
+    }
+    if(!$('tiLayerContext')){
+      const m=document.createElement('div');m.id='tiLayerContext';m.className='ti-context';
+      m.innerHTML='<button data-cmd="duplicate"></button><button data-cmd="group"></button><button data-cmd="lock"></button><button data-cmd="delete"></button>';
+      document.body.appendChild(m);
+      m.querySelector('[data-cmd="duplicate"]').onclick=()=>{duplicateLayer();closeContext();};
+      m.querySelector('[data-cmd="group"]').onclick=()=>{groupSelected();closeContext();};
+      m.querySelector('[data-cmd="lock"]').onclick=()=>{const l=doc.layers.find(x=>x.id===contextTarget);if(l){l.locked=!l.locked;rebuildAll();saveState();}closeContext();};
+      m.querySelector('[data-cmd="delete"]').onclick=()=>{deleteLayer();closeContext();};
+      document.addEventListener('click',closeContext);
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeContext();});
+    }
+    updateExtraLanguage();
+  }
+  function closeContext(){if($('tiLayerContext'))$('tiLayerContext').classList.remove('open');}
+  function openContext(e,l){
+    e.preventDefault();contextTarget=l.id;
+    if(!selectedIds.has(l.id)){selectedIds.clear();selectedIds.add(l.id);selId=l.id;rebuildAll();}
+    const m=$('tiLayerContext');const buttons=m.querySelectorAll('button');
+    buttons[0].textContent=tr('複製','Duplicate');buttons[1].textContent=tr('グループ化','Group');buttons[2].textContent=l.locked?tr('ロック解除','Unlock'):tr('ロック','Lock');buttons[3].textContent=tr('削除','Delete');
+    m.style.left=Math.min(e.clientX,window.innerWidth-180)+'px';m.style.top=Math.min(e.clientY,window.innerHeight-180)+'px';m.classList.add('open');
+  }
+  function groupSelected(){
+    const ls=selectedLayers();if(ls.length<2)return;
+    const id='grp_'+Date.now()+'_'+(groupCounter++);
+    ls.forEach(l=>l.groupId=id);rebuildAll();saveState();
+  }
+  function ungroupSelected(){selectedLayers().forEach(l=>delete l.groupId);rebuildAll();saveState();}
+  function setSelectedLock(value){selectedLayers().forEach(l=>l.locked=value);rebuildAll();saveState();}
+  function alignSelectedCenter(){
+    const ls=selectedLayers().filter(l=>l.type==='text'||l.type==='stamp');
+    if(!ls.length)return;pushUndo();
+    ls.forEach(l=>{if(l.type==='text'){l.customPos=true;l.textX=Math.round((doc.width-(l.text||'').length*l.fontSize*.55)/2);l.textY=Math.round(doc.height/2-l.fontSize/2);}else{l.x=Math.round(doc.width/2);l.y=Math.round(doc.height/2);}});
+    rebuildAll();saveState();
+  }
+  function updateLayerRows(){
+    const list=$('layerList');if(!list)return;
+    [...list.querySelectorAll('.layer-item')].forEach((item,index)=>{
+      const l=doc.layers.slice().reverse()[index];if(!l)return;
+      item.dataset.layerId=String(l.id);
+      if(!item.querySelector('.ti-lock-btn')){
+        const b=document.createElement('button');b.type='button';b.className='layer-extra-btn ti-lock-btn';b.title='Lock layer';
+        b.onclick=e=>{e.stopPropagation();l.locked=!l.locked;refreshSelection();rebuildAll();saveState();};
+        item.appendChild(b);
+      }
+      const b=item.querySelector('.ti-lock-btn');b.textContent=l.locked?'🔒':'';
+      b.title=l.locked?tr('ロック解除','Unlock layer'):tr('レイヤーをロック','Lock layer');
+      item.classList.toggle('locked',!!l.locked);
+      item.classList.toggle('sel',selectedIds.has(l.id));
+      item.oncontextmenu=e=>openContext(e,l);
+    });
+  }
+  const originalBuildLayerList=buildLayerList;
+  buildLayerList=function(){originalBuildLayerList();updateLayerRows();};
+  const originalRebuildAll=rebuildAll;
+  rebuildAll=function(){ensureSelection();originalRebuildAll();ensureSelection();refreshSelection();updateLayerRows();updateShapePanel();};
+  function updateShapePanel(){
+    const l=selLayer(),p=$('tiShapePanel');if(!p)return;
+    p.style.display=l?.type==='shape'?'flex':'none';
+    if(l?.type==='shape'){
+      $('tiShapeKind').value=l.shape||'rect';$('tiShapeText').value=l.text||'';
+      $('tiShapeFill').value=l.fill||'#ffffff';$('tiShapeStroke').value=l.stroke||'#111111';
+      $('tiShapeWidth').value=l.strokeWidth??4;$('tiShapeX').value=l.x??doc.width/2;
+      $('tiShapeY').value=l.y??doc.height/2;$('tiShapeW').value=l.w??300;$('tiShapeH').value=l.h??160;
+    }
+  }
+  const originalBuildLayerEditor=buildLayerEditor;
+  buildLayerEditor=function(){originalBuildLayerEditor();updateShapePanel();updateImageFilterPanel();};
+  function updateImageFilterPanel(){
+    const l=selLayer();if(l?.type!=='image')return;
+    if(!$('tiImageFilters')){
+      const p=document.createElement('div');p.id='tiImageFilters';p.className='ti-extra-panel';
+      p.innerHTML='<strong id="tiImageFilterTitle"></strong><label><span id="tiBrightnessLabel"></span> <span id="tiBrightV">100</span>%</label><input id="tiBright" type="range" min="0" max="200" value="100"><label><span id="tiContrastLabel"></span> <span id="tiContrastV">100</span>%</label><input id="tiContrast" type="range" min="0" max="200" value="100"><label><span id="tiSaturationLabel"></span> <span id="tiSaturationV">100</span>%</label><input id="tiSaturation" type="range" min="0" max="300" value="100"><label><span id="tiBlurLabel"></span> <span id="tiBlurV">0</span>px</label><input id="tiBlur" type="range" min="0" max="20" value="0">';
+      $('edImage').appendChild(p);
+      [['tiBright','brightness','tiBrightV','%'],['tiContrast','contrast','tiContrastV','%'],['tiSaturation','saturation','tiSaturationV','%'],['tiBlur','blur','tiBlurV','px']].forEach(([id,key,v,suffix])=>{
+        $(id).addEventListener('input',()=>{const x=selLayer();if(!x||x.type!=='image')return;x[key]=Number($(id).value);$(v).textContent=$(id).value;render();saveState();});
+      });
+    }
+    $('tiImageFilters').style.display='flex';
+    [['tiBright','brightness','tiBrightV',100],['tiContrast','contrast','tiContrastV',100],['tiSaturation','saturation','tiSaturationV',100],['tiBlur','blur','tiBlurV',0]].forEach(([id,key,v,def])=>{$(id).value=l[key]??def;$(v).textContent=l[key]??def;});
+    updateExtraLanguage();
+  }
+  const originalRenderImg=renderImg;
+  renderImg=function(l,W,H){
+    const b=l.brightness??100,c=l.contrast??100,s=l.saturation??100,bl=l.blur??0;
+    const img=l.src?getImg(l.src):null;if(!img)return;
+    const off=document.createElement('canvas');off.width=W;off.height=H;
+    const oc=off.getContext('2d');oc.globalAlpha=(l.opacity??100)/100;
+    oc.filter='brightness('+b+'%) contrast('+c+'%) saturate('+s+'%) blur('+bl+'px)';
+    if(l.fit==='cover'){const z=Math.max(W/img.width,H/img.height);oc.drawImage(img,(W-img.width*z)/2,(H-img.height*z)/2,img.width*z,img.height*z);}
+    else if(l.fit==='contain'){const z=Math.min(W/img.width,H/img.height);oc.drawImage(img,(W-img.width*z)/2,(H-img.height*z)/2,img.width*z,img.height*z);}
+    else if(l.fit==='stretch')oc.drawImage(img,0,0,W,H);
+    else oc.drawImage(img,(W-img.width)/2,(H-img.height)/2);
+    oc.filter='none';
+    if(l.chromaEnabled)applyChromaKey(oc,W,H,l);
+    if(l.mask&&l._maskEl)applyMask(oc,l._maskEl,W,H);
+    ctx.drawImage(off,0,0);
+  };
+
+  // Shape layer is rendered in a dedicated pass; all geometry is stored in the local project.
+  function drawShape(l){
+    const x=Number(l.x??doc.width/2),y=Number(l.y??doc.height/2),w=Number(l.w??300),h=Number(l.h??160);
+    ctx.save();ctx.lineWidth=Number(l.strokeWidth??4);ctx.strokeStyle=l.stroke||'#111';ctx.fillStyle=l.fill||'#fff';
+    ctx.beginPath();
+    if(l.shape==='circle')ctx.ellipse(x,y,Math.max(1,w/2),Math.max(1,h/2),0,0,Math.PI*2);
+    else if(l.shape==='line'){ctx.moveTo(x-w/2,y-h/2);ctx.lineTo(x+w/2,y+h/2);}
+    else if(l.shape==='bubble'){
+      const r=Math.min(22,w/5,h/5),left=x-w/2,top=y-h/2,right=x+w/2,bottom=y+h/2;
+      ctx.moveTo(left+r,top);ctx.lineTo(right-r,top);ctx.quadraticCurveTo(right,top,right,top+r);ctx.lineTo(right,bottom-r);ctx.quadraticCurveTo(right,bottom,right-r,bottom);ctx.lineTo(x+30,bottom);ctx.lineTo(x+8,bottom+Math.min(34,h*.25));ctx.lineTo(x-2,bottom);ctx.lineTo(left+r,bottom);ctx.quadraticCurveTo(left,bottom,left,bottom-r);ctx.lineTo(left,top+r);ctx.quadraticCurveTo(left,top,left+r,top);
+    }else{
+      const r=Math.min(18,w/6,h/6),left=x-w/2,top=y-h/2,right=x+w/2,bottom=y+h/2;
+      ctx.moveTo(left+r,top);ctx.lineTo(right-r,top);ctx.quadraticCurveTo(right,top,right,top+r);ctx.lineTo(right,bottom-r);ctx.quadraticCurveTo(right,bottom,right-r,bottom);ctx.lineTo(left+r,bottom);ctx.quadraticCurveTo(left,bottom,left,bottom-r);ctx.lineTo(left,top+r);ctx.quadraticCurveTo(left,top,left+r,top);
+    }
+    if(l.shape==='line')ctx.stroke();else{ctx.fill();if(ctx.lineWidth>0)ctx.stroke();}
+    if(l.text&&l.shape!=='line'){ctx.fillStyle=l.textColor||'#111';ctx.font='bold '+Math.max(14,Math.min(36,h*.22))+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(l.text,x,y,w-24);}
+    ctx.restore();
+  }
+  const originalRender=render;
+  render=function(){
+    originalRender();
+    for(const l of doc.layers)if(l.visible&&l.type==='shape')drawShape(l);
+  };
+
+  const originalAddLayer=addLayer;
+  addLayer=function(type){
+    if(type!=='shape'){originalAddLayer(type);ensureSelection();return;}
+    pushUndo();
+    const l={id:Date.now()+Math.random(),type:'shape',visible:true,locked:false,name:'Shape',shape:'rect',text:'',x:doc.width/2,y:doc.height/2,w:300,h:160,fill:'#ffffff',stroke:'#111111',strokeWidth:4};
+    doc.layers.push(l);selId=l.id;selectedIds.clear();selectedIds.add(l.id);rebuildAll();switchTab('Layer');saveState();
+  };
+
+  const originalDeleteLayer=deleteLayer;
+  deleteLayer=function(){
+    const ids=selectedLayers().map(l=>l.id);if(!ids.length){originalDeleteLayer();return;}
+    pushUndo();doc.layers=doc.layers.filter(l=>!ids.includes(l.id));selectedIds.clear();selId=doc.layers.length?doc.layers[doc.layers.length-1].id:null;if(selId!=null)selectedIds.add(selId);rebuildAll();saveState();
+  };
+  const originalDuplicateLayer=duplicateLayer;
+  duplicateLayer=function(){
+    const ls=selectedLayers();if(!ls.length){originalDuplicateLayer();return;}
+    pushUndo();const copies=ls.map(l=>{const n=JSON.parse(JSON.stringify(l));n.id=Date.now()+Math.random();n.name=(l.name||'')+' copy';if(n.type==='text'){n.textX=(n.textX||0)+20;n.textY=(n.textY||0)+20;}else if(n.type==='stamp'||n.type==='shape'){n.x=(n.x||0)+20;n.y=(n.y||0)+20;}return n;});
+    doc.layers.push(...copies);selectedIds.clear();copies.forEach(l=>selectedIds.add(l.id));selId=copies[copies.length-1].id;rebuildAll();saveState();
+  };
+
+  // Multi-selection and lock state.
+  const list=$('layerList');
+  if(list)list.addEventListener('click',e=>{
+    const item=e.target.closest('.layer-item');if(!item||e.target.closest('.ti-lock-btn'))return;
+    const id=doc.layers.find(l=>String(l.id)===item.dataset.layerId)?.id;if(id==null)return;
+    e.preventDefault();e.stopPropagation();
+    const layer=doc.layers.find(l=>l.id===id);
+    if(e.ctrlKey||e.metaKey){
+      if(selectedIds.has(id))selectedIds.delete(id);else selectedIds.add(id);
+      if(layer?.groupId)doc.layers.filter(l=>l.groupId===layer.groupId).forEach(l=>selectedIds.has(id)?selectedIds.add(l.id):selectedIds.delete(l.id));
+      if(!selectedIds.size)selectedIds.add(id);
+      if(!selectedIds.has(selId))selId=[...selectedIds][0];
+    }else{
+      selectedIds.clear();
+      if(layer?.groupId)doc.layers.filter(l=>l.groupId===layer.groupId).forEach(l=>selectedIds.add(l.id));else selectedIds.add(id);
+      selId=id;
+    }
+    rebuildAll();
+  },true);
+
+  // Dragging a selected group moves all movable members together. Locked layers never move.
+  let groupDrag=null;
+  canvas.addEventListener('mousedown',e=>{
+    if(e.button!==0)return;
+    const ls=selectedLayers();if(!ls.length||ls.some(l=>l.locked))return;
+    if(ls.length<2)return;
+    const movable=ls.filter(l=>l.type==='text'||l.type==='stamp'||l.type==='shape');if(!movable.length)return;
+    e.preventDefault();e.stopImmediatePropagation();pushUndo();
+    groupDrag={x:e.clientX,y:e.clientY,items:movable.map(l=>({l,x:l.type==='text'?l.textX:l.x,y:l.type==='text'?l.textY:l.y}))};
+  },true);
+  window.addEventListener('mousemove',e=>{
+    if(!groupDrag)return;
+    const dx=(e.clientX-groupDrag.x)/zoom,dy=(e.clientY-groupDrag.y)/zoom;
+    groupDrag.items.forEach(o=>{if(o.l.type==='text'){o.l.textX=Math.round(o.x+dx);o.l.textY=Math.round(o.y+dy);}else{o.l.x=Math.round(o.x+dx);o.l.y=Math.round(o.y+dy);}});
+    render();
+  },true);
+  window.addEventListener('mouseup',()=>{if(groupDrag){groupDrag=null;saveState();rebuildAll();}},true);
+  canvas.addEventListener('mousedown',e=>{
+    if(e.button!==0)return;const l=selLayer();if(l?.locked){e.preventDefault();e.stopImmediatePropagation();}
+  },true);
+
+  // Keyboard shortcuts. Text fields retain their native editing shortcuts.
+  document.addEventListener('keydown',e=>{
+    const tag=e.target?.tagName?.toLowerCase();
+    const editing=tag==='input'||tag==='textarea'||e.target?.isContentEditable;
+    if(editing&&!((e.ctrlKey||e.metaKey)&&['d','s','g'].includes(e.key.toLowerCase())))return;
+    const mod=e.ctrlKey||e.metaKey;
+    if(mod&&e.key.toLowerCase()==='d'){e.preventDefault();duplicateLayer();return;}
+    if(mod&&e.key.toLowerCase()==='c'){e.preventDefault();const ls=selectedLayers();copiedLayer=ls.map(l=>JSON.parse(JSON.stringify(l)));return;}
+    if(mod&&e.key.toLowerCase()==='v'&&copiedLayer){e.preventDefault();pushUndo();const copies=copiedLayer.map(l=>{const n=JSON.parse(JSON.stringify(l));n.id=Date.now()+Math.random();if(n.type==='text'){n.textX+=20;n.textY+=20;}else if(n.x!=null){n.x+=20;n.y+=20;}return n;});doc.layers.push(...copies);selectedIds.clear();copies.forEach(l=>selectedIds.add(l.id));selId=copies[copies.length-1].id;rebuildAll();saveState();return;}
+    if(mod&&e.key.toLowerCase()==='g'){e.preventDefault();if(e.shiftKey)ungroupSelected();else groupSelected();return;}
+    if(mod&&e.key.toLowerCase()==='s'){e.preventDefault();saveProjectFile();return;}
+    if(e.key==='Delete'||e.key==='Backspace'){if(!editing){e.preventDefault();deleteLayer();}return;}
+    if(!editing&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+      const dx=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0,dy=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;
+      const ls=selectedLayers().filter(l=>!l.locked&&(l.type==='text'||l.type==='stamp'||l.type==='shape'));if(!ls.length)return;
+      e.preventDefault();pushUndo();ls.forEach(l=>{if(l.type==='text'){l.textX+=dx;l.textY+=dy;}else{l.x+=dx;l.y+=dy;}});render();saveState();
+    }
+  },true);
+
+  // Project import/export embeds images and masks in a standalone JSON file.
+  function saveProjectFile(){
+    try{
+      const payload={format:'TextImgProject',version:1,doc:JSON.parse(JSON.stringify(doc)),savedAt:new Date().toISOString()};
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(( $('dlName')?.value||'textimg').replace(/[^\w-]/g,'_'))+'.textimg.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    }catch(err){alert(tr('プロジェクトを保存できませんでした。','Could not save the project.'));}
+  }
+  function loadProjectFile(e){
+    const file=e.target.files?.[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      try{
+        const data=JSON.parse(reader.result),next=data.doc||data;
+        if(!next||!Array.isArray(next.layers)||!Number.isFinite(Number(next.width))||!Number.isFinite(Number(next.height))||next.layers.length>500)throw new Error('Invalid project');
+        next.width=Math.max(1,Math.min(4000,Math.round(Number(next.width))));next.height=Math.max(1,Math.min(4000,Math.round(Number(next.height))));
+        for(const l of next.layers){if(!l||typeof l!=='object'||!['text','dot','stamp','image','5000','shape'].includes(l.type))throw new Error('Invalid layer');if(l.id==null)l.id=Date.now()+Math.random();if(l.visible==null)l.visible=true;}
+        pushUndo();doc=next;selId=doc.layers.length?doc.layers[doc.layers.length-1].id:null;selectedIds.clear();if(selId!=null)selectedIds.add(selId);
+        undoStack=[];redoStack=[];doc.layers.forEach(l=>{l._maskEl=null;});$('imgW').value=doc.width;$('imgH').value=doc.height;
+        rebuildAll();saveState();
+      }catch(err){alert(tr('このプロジェクトファイルは読み込めません。','This project file could not be loaded.'));}
+      e.target.value='';
+    };
+    reader.readAsText(file);
+  }
+  function exportSvg(){
+    try{
+      const png=canvas.toDataURL('image/png');
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+doc.width+'" height="'+doc.height+'" viewBox="0 0 '+doc.width+' '+doc.height+'"><image width="'+doc.width+'" height="'+doc.height+'" xlink:href="'+png+'"/></svg>';
+      const blob=new Blob([svg],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(($('dlName').value||'textimg').replace(/[^\w-]/g,'_'))+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    }catch(err){alert(tr('SVGを書き出せませんでした。','SVG export failed.'));}
+  }
+  function exportPdf(){
+    try{
+      const data=canvas.toDataURL('image/png'),w=window.open('','_blank');if(!w){alert(tr('ポップアップを許可してください。','Please allow pop-ups to print or save as PDF.'));return;}
+      w.document.write('<!doctype html><html><head><title>TextImg</title><style>@page{size:auto;margin:10mm}html,body{margin:0;padding:0}img{display:block;max-width:100%;max-height:95vh;margin:auto;object-fit:contain}</style></head><body><img src="'+data+'" onload="setTimeout(()=>window.print(),250)"></body></html>');w.document.close();
+    }catch(err){alert(tr('PDF出力を開始できませんでした。','Could not start PDF export.'));}
+  }
+
+  // Wrap initialization-sensitive hooks after all original functions exist.
+  const originalLoadState=loadState;
+  loadState=function(){originalLoadState();ensureSelection();};
+  const originalToggleLang=toggleLang;
+  toggleLang=function(){originalToggleLang();updateExtraLanguage();};
+  addStyles();addLayerTools();installControls();
+  ensureSelection();refreshSelection();updateLayerRows();updateShapePanel();updateImageFilterPanel();
+  window.addEventListener('resize',closeContext);
+})();
+</script>
+
 </body>
 </html>
