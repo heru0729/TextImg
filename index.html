@@ -1964,7 +1964,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
   function alignSelectedCenter(){
     const ls=selectedLayers().filter(l=>l.type==='text'||l.type==='stamp');
     if(!ls.length)return;pushUndo();
-    ls.forEach(l=>{if(l.type==='text'){l.customPos=true;l.textX=Math.round((doc.width-(l.text||'').length*l.fontSize*.55)/2);l.textY=Math.round(doc.height/2-l.fontSize/2);}else{l.x=Math.round(doc.width/2);l.y=Math.round(doc.height/2);}});
+    ls.forEach(l=>{if(l.type==='text'){l.customPos=false;l.align='center';l.valign='middle';}else{l.x=Math.round(doc.width/2);l.y=Math.round(doc.height/2);}});
     rebuildAll();saveState();
   }
   function updateLayerRows(){
