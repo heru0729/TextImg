@@ -2091,7 +2091,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
   canvas.addEventListener('mousedown',e=>{
     if(e.button!==0)return;
     const ls=selectedLayers();if(!ls.length||ls.some(l=>l.locked))return;
-    if(ls.length<2)return;
+    if(ls.length<2&&ls[0].type!=='shape')return;
     const movable=ls.filter(l=>l.type==='text'||l.type==='stamp'||l.type==='shape');if(!movable.length)return;
     e.preventDefault();e.stopImmediatePropagation();pushUndo();
     groupDrag={x:e.clientX,y:e.clientY,items:movable.map(l=>({l,x:l.type==='text'?l.textX:l.x,y:l.type==='text'?l.textY:l.y}))};
@@ -2181,6 +2181,20 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     const x=clone(d);x.layers.forEach(l=>{if(l.type==='image'||l.type==='5000')l.src=null;delete l._maskEl;});return x;
   }
   function syncWorkspace(){if(workspaces[activeWorkspace])workspaces[activeWorkspace].doc=doc;}
+  function syncDocControls(){
+    $('imgW').value=doc.width;$('imgH').value=doc.height;
+    const type=doc.bgType||'solid';
+    document.querySelectorAll('[data-bgtype]').forEach(b=>b.classList.toggle('on',b.dataset.bgtype===type));
+    $('bgSolidPanel').style.display=type==='solid'?'block':'none';
+    $('bgGradPanel').style.display=type==='gradient'?'flex':'none';
+    $('bgTransPanel').style.display=type==='transparent'?'block':'none';
+    [['bgCol','bgHex','bgSw','bgCol','#ffffff'],['bg1Col','bg1Hex','bg1Sw','bg1','#667eea'],['bg2Col','bg2Hex','bg2Sw','bg2','#764ba2']].forEach(([p,h,sw,key,def])=>{
+      const v=doc[key]||def;$(p).value=v;$(h).value=v;$(sw).style.background=v;
+    });
+    $('bgGradDir').value=doc.bgGradDir||'v';
+    $('bgAngleRow').style.display=doc.bgGradDir==='a'?'block':'none';
+    $('bgAng').value=doc.bgAng||45;$('bgAngV').textContent=doc.bgAng||45;
+  }
   function saveWorkspaceStorage(){
     clearTimeout(workspaceSaveTimer);
     workspaceSaveTimer=setTimeout(()=>{
@@ -2274,30 +2288,31 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     selId=doc.layers.length?doc.layers[doc.layers.length-1].id:null;
     window.__tiResetSelection?.();
     doc.layers.forEach(l=>{l._maskEl=null;});
-    $('imgW').value=doc.width;$('imgH').value=doc.height;
-    rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
+    syncDocControls();rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
   }
   function createWorkspace(){
+    if(workspaces.length>=30)return;
     syncWorkspace();
     const next=clone(doc);next.layers=[];
     const id='canvas_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
     workspaces.push({id,name:tr('キャンバス','Canvas')+' '+(workspaces.length+1),doc:next});
     activeWorkspace=workspaces.length-1;doc=clone(next);selId=null;window.__tiResetSelection?.();
     const layer=mkText();doc.layers.push(layer);selId=layer.id;window.__tiResetSelection?.();
-    rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
+    syncDocControls();rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
   }
   function duplicateWorkspace(){
+    if(workspaces.length>=30)return;
     syncWorkspace();const copy=clone(doc);
     workspaces.push({id:'canvas_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:workspaces[activeWorkspace].name+' '+tr('コピー','Copy'),doc:copy});
     activeWorkspace=workspaces.length-1;doc=clone(copy);selId=doc.layers.length?doc.layers[doc.layers.length-1].id:null;window.__tiResetSelection?.();
-    rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
+    syncDocControls();rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
   }
   function deleteWorkspace(){
     if(workspaces.length<=1)return;
     if(!confirm(tr('このキャンバスを削除しますか？','Delete this canvas?')))return;
     workspaces.splice(activeWorkspace,1);activeWorkspace=Math.max(0,activeWorkspace-1);
     doc=clone(workspaces[activeWorkspace].doc);selId=doc.layers.length?doc.layers[doc.layers.length-1].id:null;window.__tiResetSelection?.();
-    rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
+    syncDocControls();rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
   }
 
   // Restore local canvases after the original single-document autosave has loaded.
@@ -2313,7 +2328,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     }
   }catch(e){}
   if(!workspaces.length)workspaces=[{id:'canvas_1',name:tr('キャンバス 1','Canvas 1'),doc:doc}];
-  syncWorkspace();
+  syncWorkspace();syncDocControls();
 
   const previousSaveState=saveState;
   saveState=function(){previousSaveState();syncWorkspace();saveWorkspaceStorage();};
@@ -2342,7 +2357,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
         }else throw new Error('Invalid workspace');
         selId=doc.layers.length?doc.layers[doc.layers.length-1].id:null;window.__tiResetSelection?.();
         doc.layers.forEach(l=>{l._maskEl=null;});undoStack=[];redoStack=[];
-        $('imgW').value=doc.width;$('imgH').value=doc.height;rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
+        syncDocControls();rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
       }catch(err){alert(tr('プロジェクトファイルを読み込めません。','Could not load this project file.'));}
       e.target.value='';
     };
