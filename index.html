@@ -1833,6 +1833,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     if(!selectedIds.size && selId!=null) selectedIds.add(selId);
   }
   function selectedLayers(){ensureSelection();return doc.layers.filter(l=>selectedIds.has(l.id));}
+  window.__tiResetSelection=function(){selectedIds.clear();if(selId!=null)selectedIds.add(selId);};
   function refreshSelection(){
     ensureSelection();
     document.querySelectorAll('#layerList .layer-item').forEach(item=>{
@@ -2160,7 +2161,206 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
   function exportPdf(){
     try{
       const data=canvas.toDataURL('image/png'),w=window.open('','_blank');if(!w){alert(tr('ポップアップを許可してください。','Please allow pop-ups to print or save as PDF.'));return;}
-      w.document.write('<!doctype html><html><head><title>TextImg</title><style>@page{size:auto;margin:10mm}html,body{margin:0;padding:0}img{display:block;max-width:100%;max-height:95vh;margin:auto;object-fit:contain}</style></head><body><img src="'+data+'" onload="setTimeout(()=>window.print(),250)"></body></html>');w.document.close();
+      w.document.write('<!doctype html><html><head><title>TextImg</title><style>@page{size:auto;margin:10mm}html,body{margin:0;padding:0}img{display:block;max-width:100%;max-height:95vh;margin:auto;object-fit:contain}</style></head><body><img src="'+data+'" onload="setTimeout(()=>window.print(),250)">
+<script>
+// TEXTIMG_CURVED_TEXT_AND_CANVASES_V1 — local-only features
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const tr=(ja,en)=>lang==='ja'?ja:en;
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  const WORKSPACE_KEY='ti_workspaces_v1';
+  let workspaces=[];
+  let activeWorkspace=0;
+  let workspaceSaveTimer=null;
+
+  function validDoc(d){
+    return !!d&&Array.isArray(d.layers)&&Number.isFinite(Number(d.width))&&Number.isFinite(Number(d.height))&&d.layers.length<=500;
+  }
+  function sanitizeForStorage(d){
+    const x=clone(d);x.layers.forEach(l=>{if(l.type==='image'||l.type==='5000')l.src=null;delete l._maskEl;});return x;
+  }
+  function syncWorkspace(){if(workspaces[activeWorkspace])workspaces[activeWorkspace].doc=doc;}
+  function saveWorkspaceStorage(){
+    clearTimeout(workspaceSaveTimer);
+    workspaceSaveTimer=setTimeout(()=>{
+      try{
+        const data={activeWorkspace,workspaces:workspaces.map(w=>({id:w.id,name:w.name,doc:sanitizeForStorage(w.doc)}))};
+        localStorage.setItem(WORKSPACE_KEY,JSON.stringify(data));
+      }catch(e){}
+    },500);
+  }
+  function updateWorkspaceTabs(){
+    const host=$('tiCanvasTabs');if(!host)return;host.innerHTML='';
+    workspaces.forEach((w,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='ti-canvas-tab'+(i===activeWorkspace?' active':'');b.textContent=w.name;b.title=w.name;b.onclick=()=>switchWorkspace(i);host.appendChild(b);
+    });
+    const add=document.createElement('button');add.type='button';add.className='ti-canvas-tab ti-canvas-add';add.textContent='＋';add.title=tr('新しいキャンバス','New canvas');add.onclick=createWorkspace;host.appendChild(add);
+    const dup=document.createElement('button');dup.type='button';dup.className='ti-canvas-tab';dup.textContent='⧉';dup.title=tr('キャンバスを複製','Duplicate canvas');dup.onclick=duplicateWorkspace;host.appendChild(dup);
+    const del=document.createElement('button');del.type='button';del.className='ti-canvas-tab ti-canvas-delete';del.textContent='×';del.title=tr('現在のキャンバスを削除','Delete current canvas');del.disabled=workspaces.length<=1;del.onclick=deleteWorkspace;host.appendChild(del);
+  }
+  function installWorkspaceUi(){
+    if(!$('tiCanvasTabs')){
+      const row=document.createElement('div');row.id='tiCanvasTabs';row.className='ti-canvas-tabs';
+      const addRow=document.querySelector('.layer-add-row');if(addRow)addRow.parentNode.insertBefore(row,addRow);
+    }
+    updateWorkspaceTabs();
+    if(!$('tiCurvePanel')){
+      const panel=document.createElement('div');panel.id='tiCurvePanel';panel.className='ti-extra-panel';
+      panel.innerHTML='<strong id="tiCurveTitle"></strong><label class="ck"><input type="checkbox" id="tiCurveEnabled"><span id="tiCurveEnableLabel"></span></label><label><span id="tiCurveRadiusLabel"></span> <span id="tiCurveRadiusValue">240</span>px</label><input id="tiCurveRadius" type="range" min="60" max="1200" step="10" value="240"><div class="ti-hint" id="tiCurveHint"></div>';
+      $('edText').appendChild(panel);
+      $('tiCurveEnabled').addEventListener('change',e=>{const l=selLayer();if(!l||l.type!=='text')return;pushUndo();l.curved=e.target.checked;if(!l.curveRadius)l.curveRadius=Math.max(80,Math.min(doc.width,doc.height)*.4);render();saveState();});
+      $('tiCurveRadius').addEventListener('input',e=>{const l=selLayer();if(!l||l.type!=='text')return;l.curveRadius=Number(e.target.value);$('tiCurveRadiusValue').textContent=e.target.value;render();saveState();});
+    }
+    updateCurveLanguage();
+  }
+  function updateCurveLanguage(){
+    if($('tiCurveTitle'))$('tiCurveTitle').textContent=tr('カーブ文字','Curved text');
+    if($('tiCurveEnableLabel'))$('tiCurveEnableLabel').textContent=tr('文字を円弧に沿わせる','Bend text along an arc');
+    if($('tiCurveRadiusLabel'))$('tiCurveRadiusLabel').textContent=tr('カーブ半径','Curve radius');
+    if($('tiCurveHint'))$('tiCurveHint').textContent=tr('1行テキスト向け。文字の中央を基準に上向きの円弧で配置します。','Designed for one line. Text follows an upward arc centered on the canvas.');
+  }
+  function updateCurvePanel(){
+    const l=selLayer();if(!$('tiCurvePanel'))return;
+    $('tiCurvePanel').style.display=l?.type==='text'?'flex':'none';
+    if(l?.type==='text'){
+      $('tiCurveEnabled').checked=!!l.curved;
+      $('tiCurveRadius').value=l.curveRadius||Math.max(80,Math.min(doc.width,doc.height)*.4);
+      $('tiCurveRadiusValue').textContent=$('tiCurveRadius').value;
+    }
+    updateCurveLanguage();
+  }
+  function drawCurvedText(l,W,H){
+    if(!l.text)return;
+    const value=String(l.text).replace(/\n/g,' '),chars=[...value];if(!chars.length)return;
+    const radius=Math.max(30,Number(l.curveRadius||Math.min(W,H)*.4));
+    const cx=Number(l.curveX??W/2),cy=Number(l.curveY??(H/2+radius*.42));
+    ctx.save();ctx.globalAlpha=(l.opacity??100)/100;
+    ctx.font=`${l.italic?'italic ':''}${l.bold?'bold ':''}${l.fontSize}px ${l.font}`;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    const widths=chars.map(ch=>ctx.measureText(ch).width),total=widths.reduce((a,b)=>a+b,0);
+    const span=Math.min(Math.PI*1.8,total/radius);let used=0;
+    for(let i=0;i<chars.length;i++){
+      const theta=-span/2+(used+widths[i]/2)/radius+(Number(l.rotation||0)*Math.PI/180);
+      const x=cx+radius*Math.sin(theta),y=cy-radius*Math.cos(theta);
+      ctx.save();ctx.translate(x,y);ctx.rotate(theta);
+      if(l.shadow){ctx.shadowColor=l.shCol;ctx.shadowBlur=l.shBlur;ctx.shadowOffsetX=l.shX;ctx.shadowOffsetY=l.shY;}
+      if(l.outline){ctx.lineWidth=l.olW*2;ctx.lineJoin='round';ctx.strokeStyle=l.olCol;ctx.strokeText(chars[i],0,0);}
+      ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
+      ctx.fillStyle=l.grad?l.g1:(l.neon?l.neCol:(l.fgCol||'#000'));
+      if(l.neon){ctx.shadowColor=l.neCol;ctx.shadowBlur=l.neBlur;}
+      ctx.fillText(chars[i],0,0);ctx.restore();used+=widths[i];
+    }
+    ctx.restore();
+  }
+
+  // Keep the existing straight-text renderer for normal layers; curved layers are drawn in a separate pass.
+  const previousRenderText=renderText;
+  renderText=function(l,W,H){if(l.curved)return;previousRenderText(l,W,H);};
+  const previousRender=render;
+  render=function(){
+    syncWorkspace();
+    previousRender();
+    for(const l of doc.layers)if(l.visible&&l.type==='text'&&l.curved)drawCurvedText(l,doc.width,doc.height);
+  };
+  const previousBuildEditor=buildLayerEditor;
+  buildLayerEditor=function(){previousBuildEditor();updateCurvePanel();};
+  const previousApplyLang=applyLang;
+  applyLang=function(){previousApplyLang();updateCurveLanguage();};
+
+  function switchWorkspace(index){
+    if(index<0||index>=workspaces.length||index===activeWorkspace)return;
+    syncWorkspace();activeWorkspace=index;doc=clone(workspaces[index].doc);
+    selId=doc.layers.length?doc.layers[doc.layers.length-1].id:null;
+    window.__tiResetSelection?.();
+    doc.layers.forEach(l=>{l._maskEl=null;});
+    $('imgW').value=doc.width;$('imgH').value=doc.height;
+    rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
+  }
+  function createWorkspace(){
+    syncWorkspace();
+    const next=clone(doc);next.layers=[];
+    const id='canvas_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+    workspaces.push({id,name:tr('キャンバス','Canvas')+' '+(workspaces.length+1),doc:next});
+    activeWorkspace=workspaces.length-1;doc=clone(next);selId=null;window.__tiResetSelection?.();
+    const layer=mkText();doc.layers.push(layer);selId=layer.id;window.__tiResetSelection?.();
+    rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
+  }
+  function duplicateWorkspace(){
+    syncWorkspace();const copy=clone(doc);
+    workspaces.push({id:'canvas_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:workspaces[activeWorkspace].name+' '+tr('コピー','Copy'),doc:copy});
+    activeWorkspace=workspaces.length-1;doc=clone(copy);selId=doc.layers.length?doc.layers[doc.layers.length-1].id:null;window.__tiResetSelection?.();
+    rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
+  }
+  function deleteWorkspace(){
+    if(workspaces.length<=1)return;
+    if(!confirm(tr('このキャンバスを削除しますか？','Delete this canvas?')))return;
+    workspaces.splice(activeWorkspace,1);activeWorkspace=Math.max(0,activeWorkspace-1);
+    doc=clone(workspaces[activeWorkspace].doc);selId=doc.layers.length?doc.layers[doc.layers.length-1].id:null;window.__tiResetSelection?.();
+    rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
+  }
+
+  // Restore local canvases after the original single-document autosave has loaded.
+  try{
+    const raw=localStorage.getItem(WORKSPACE_KEY);
+    if(raw){
+      const saved=JSON.parse(raw);
+      if(Array.isArray(saved.workspaces)&&saved.workspaces.length&&saved.workspaces.length<=30&&saved.workspaces.every(w=>validDoc(w.doc))){
+        workspaces=saved.workspaces.map((w,i)=>({id:w.id||'canvas_'+i,name:String(w.name||('Canvas '+(i+1))).slice(0,40),doc:w.doc}));
+        activeWorkspace=Math.max(0,Math.min(workspaces.length-1,Number(saved.activeWorkspace)||0));
+        doc=clone(workspaces[activeWorkspace].doc);
+      }
+    }
+  }catch(e){}
+  if(!workspaces.length)workspaces=[{id:'canvas_1',name:tr('キャンバス 1','Canvas 1'),doc:doc}];
+  syncWorkspace();
+
+  const previousSaveState=saveState;
+  saveState=function(){previousSaveState();syncWorkspace();saveWorkspaceStorage();};
+  const previousSaveProject=saveProjectFile;
+  saveProjectFile=function(){
+    try{
+      syncWorkspace();
+      const payload={format:'TextImgWorkspace',version:1,activeWorkspace,workspaces,savedAt:new Date().toISOString()};
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='textimg-workspace.textimg.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    }catch(e){previousSaveProject();}
+  };
+  function loadWorkspaceFile(e){
+    e.stopImmediatePropagation();
+    const file=e.target.files?.[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      try{
+        const data=JSON.parse(reader.result);
+        if(Array.isArray(data.workspaces)&&data.workspaces.length&&data.workspaces.length<=30&&data.workspaces.every(w=>validDoc(w.doc))){
+          workspaces=data.workspaces.map((w,i)=>({id:w.id||'canvas_'+i,name:String(w.name||('Canvas '+(i+1))).slice(0,40),doc:w.doc}));
+          activeWorkspace=Math.max(0,Math.min(workspaces.length-1,Number(data.activeWorkspace)||0));
+          doc=clone(workspaces[activeWorkspace].doc);
+        }else if(validDoc(data.doc||data)){
+          const d=data.doc||data;workspaces=[{id:'canvas_imported',name:tr('読み込み','Imported'),doc:d}];activeWorkspace=0;doc=clone(d);
+        }else throw new Error('Invalid workspace');
+        selId=doc.layers.length?doc.layers[doc.layers.length-1].id:null;window.__tiResetSelection?.();
+        doc.layers.forEach(l=>{l._maskEl=null;});undoStack=[];redoStack=[];
+        $('imgW').value=doc.width;$('imgH').value=doc.height;rebuildAll();saveState();updateWorkspaceTabs();saveWorkspaceStorage();
+      }catch(err){alert(tr('プロジェクトファイルを読み込めません。','Could not load this project file.'));}
+      e.target.value='';
+    };
+    reader.readAsText(file);
+  }
+  function installCanvasStyles(){
+    if($('tiCanvasStyles'))return;
+    const st=document.createElement('style');st.id='tiCanvasStyles';
+    st.textContent='.ti-canvas-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 8px;padding:5px 0;border-bottom:1px solid var(--border)}.ti-canvas-tab{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--panel);border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:5px 8px;font:inherit;font-size:10px;cursor:pointer}.ti-canvas-tab.active{color:var(--accent);border-color:var(--accent);background:var(--sel)}.ti-canvas-tab:disabled{opacity:.35;cursor:not-allowed}.ti-canvas-delete{margin-left:auto;color:#f77}';
+    document.head.appendChild(st);
+  }
+  installCanvasStyles();installWorkspaceUi();updateWorkspaceTabs();updateCurvePanel();
+  if($('tiProjectSave'))$('tiProjectSave').onclick=saveProjectFile;
+  if($('tiProjectFile'))$('tiProjectFile').addEventListener('change',loadWorkspaceFile,true);
+})();
+</script>
+
+</body></html>');w.document.close();
     }catch(err){alert(tr('PDF出力を開始できませんでした。','Could not start PDF export.'));}
   }
 
