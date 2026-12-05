@@ -2355,7 +2355,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
       const payload={format:'TextImgWorkspace',version:1,activeWorkspace,workspaces,savedAt:new Date().toISOString()};
       const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
       const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='textimg-workspace.textimg.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
-    }catch(e){previousSaveProject();}
+    }catch(e){alert(tr('プロジェクトを書き出せませんでした。','Could not export the workspace.'));}
   }
   window.__tiSaveWorkspaceProject=exportWorkspaceProject;
   function loadWorkspaceFile(e){
