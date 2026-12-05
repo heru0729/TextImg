@@ -1833,6 +1833,15 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     if(!selectedIds.size && selId!=null) selectedIds.add(selId);
   }
   function selectedLayers(){ensureSelection();return doc.layers.filter(l=>selectedIds.has(l.id));}
+  function textAnchor(l){
+    const measure=document.createElement('canvas').getContext('2d');
+    measure.font=`${l.italic?'italic ':''}${l.bold?'bold ':''}${l.fontSize}px ${l.font}`;
+    if(l.letterSp)measure.letterSpacing=l.letterSp+'px';
+    const lines=String(l.text||'').split('\\n'),first=lines[0]||'',width=measure.measureText(first).width,totalHeight=lines.length*l.fontSize*l.lineH;
+    const x=l.customPos?l.textX:l.align==='left'?l.padding:l.align==='center'?(doc.width-width)/2:doc.width-l.padding-width;
+    const y=l.customPos?l.textY:l.valign==='top'?l.padding:l.valign==='middle'?(doc.height-totalHeight)/2:doc.height-l.padding-totalHeight;
+    return {x,y};
+  }
   window.__tiResetSelection=function(){selectedIds.clear();if(selId!=null)selectedIds.add(selId);};
   function refreshSelection(){
     ensureSelection();
@@ -2094,7 +2103,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     if(ls.length<2&&ls[0].type!=='shape')return;
     const movable=ls.filter(l=>l.type==='text'||l.type==='stamp'||l.type==='shape');if(!movable.length)return;
     e.preventDefault();e.stopImmediatePropagation();pushUndo();
-    groupDrag={x:e.clientX,y:e.clientY,items:movable.map(l=>({l,x:l.type==='text'?l.textX:l.x,y:l.type==='text'?l.textY:l.y}))};
+    groupDrag={x:e.clientX,y:e.clientY,items:movable.map(l=>{if(l.type==='text'){const p=textAnchor(l);l.customPos=true;return {l,x:p.x,y:p.y};}return {l,x:l.x,y:l.y};})};
   },true);
   window.addEventListener('mousemove',e=>{
     if(!groupDrag)return;
@@ -2115,14 +2124,14 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     const mod=e.ctrlKey||e.metaKey;
     if(mod&&e.key.toLowerCase()==='d'){e.preventDefault();duplicateLayer();return;}
     if(mod&&e.key.toLowerCase()==='c'){e.preventDefault();const ls=selectedLayers();copiedLayer=ls.map(l=>JSON.parse(JSON.stringify(l)));return;}
-    if(mod&&e.key.toLowerCase()==='v'&&copiedLayer){e.preventDefault();pushUndo();const copies=copiedLayer.map(l=>{const n=JSON.parse(JSON.stringify(l));n.id=Date.now()+Math.random();if(n.type==='text'){n.textX+=20;n.textY+=20;}else if(n.x!=null){n.x+=20;n.y+=20;}return n;});doc.layers.push(...copies);selectedIds.clear();copies.forEach(l=>selectedIds.add(l.id));selId=copies[copies.length-1].id;rebuildAll();saveState();return;}
+    if(mod&&e.key.toLowerCase()==='v'&&copiedLayer){e.preventDefault();pushUndo();const copies=copiedLayer.map(l=>{const n=JSON.parse(JSON.stringify(l));n.id=Date.now()+Math.random();if(n.type==='text'){const p=textAnchor(l);n.customPos=true;n.textX=p.x+20;n.textY=p.y+20;}else if(n.x!=null){n.x+=20;n.y+=20;}return n;});doc.layers.push(...copies);selectedIds.clear();copies.forEach(l=>selectedIds.add(l.id));selId=copies[copies.length-1].id;rebuildAll();saveState();return;}
     if(mod&&e.key.toLowerCase()==='g'){e.preventDefault();if(e.shiftKey)ungroupSelected();else groupSelected();return;}
     if(mod&&e.key.toLowerCase()==='s'){e.preventDefault();if(window.__tiSaveWorkspaceProject)window.__tiSaveWorkspaceProject();else saveProjectFile();return;}
     if(e.key==='Delete'||e.key==='Backspace'){if(!editing){e.preventDefault();deleteLayer();}return;}
     if(!editing&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
       const dx=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0,dy=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;
       const ls=selectedLayers().filter(l=>!l.locked&&(l.type==='text'||l.type==='stamp'||l.type==='shape'));if(!ls.length)return;
-      e.preventDefault();pushUndo();ls.forEach(l=>{if(l.type==='text'){l.textX+=dx;l.textY+=dy;}else{l.x+=dx;l.y+=dy;}});render();saveState();
+      e.preventDefault();pushUndo();ls.forEach(l=>{if(l.type==='text'){const p=textAnchor(l);l.customPos=true;l.textX=p.x+dx;l.textY=p.y+dy;}else{l.x+=dx;l.y+=dy;}});render();saveState();
     }
   },true);
 
