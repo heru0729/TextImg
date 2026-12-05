@@ -1945,12 +1945,12 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     m.style.left=Math.min(e.clientX,window.innerWidth-180)+'px';m.style.top=Math.min(e.clientY,window.innerHeight-180)+'px';m.classList.add('open');
   }
   function groupSelected(){
-    const ls=selectedLayers();if(ls.length<2)return;
+    const ls=selectedLayers();if(ls.length<2)return;pushUndo();
     const id='grp_'+Date.now()+'_'+(groupCounter++);
     ls.forEach(l=>l.groupId=id);rebuildAll();saveState();
   }
-  function ungroupSelected(){selectedLayers().forEach(l=>delete l.groupId);rebuildAll();saveState();}
-  function setSelectedLock(value){selectedLayers().forEach(l=>l.locked=value);rebuildAll();saveState();}
+  function ungroupSelected(){const ls=selectedLayers().filter(l=>l.groupId);if(!ls.length)return;pushUndo();ls.forEach(l=>delete l.groupId);rebuildAll();saveState();}
+  function setSelectedLock(value){const ls=selectedLayers();if(!ls.length)return;pushUndo();ls.forEach(l=>l.locked=value);rebuildAll();saveState();}
   function alignSelectedCenter(){
     const ls=selectedLayers().filter(l=>l.type==='text'||l.type==='stamp');
     if(!ls.length)return;pushUndo();
@@ -2047,7 +2047,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
 
   const originalAddLayer=addLayer;
   addLayer=function(type){
-    if(type!=='shape'){originalAddLayer(type);ensureSelection();return;}
+    if(type!=='shape'){selectedIds.clear();originalAddLayer(type);if(selId!=null)selectedIds.add(selId);refreshSelection();return;}
     pushUndo();
     const l={id:Date.now()+Math.random(),type:'shape',visible:true,locked:false,name:'Shape',shape:'rect',text:'',x:doc.width/2,y:doc.height/2,w:300,h:160,fill:'#ffffff',stroke:'#111111',strokeWidth:4};
     doc.layers.push(l);selId=l.id;selectedIds.clear();selectedIds.add(l.id);rebuildAll();switchTab('Layer');saveState();
@@ -2103,14 +2103,14 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
   },true);
   window.addEventListener('mouseup',()=>{if(groupDrag){groupDrag=null;saveState();rebuildAll();}},true);
   canvas.addEventListener('mousedown',e=>{
-    if(e.button!==0)return;const l=selLayer();if(l?.locked){e.preventDefault();e.stopImmediatePropagation();}
+    if(e.button!==0)return;const ls=selectedLayers();if(ls.some(l=>l.locked)){e.preventDefault();e.stopImmediatePropagation();}
   },true);
 
   // Keyboard shortcuts. Text fields retain their native editing shortcuts.
   document.addEventListener('keydown',e=>{
     const tag=e.target?.tagName?.toLowerCase();
     const editing=tag==='input'||tag==='textarea'||e.target?.isContentEditable;
-    if(editing&&!((e.ctrlKey||e.metaKey)&&['d','s','g'].includes(e.key.toLowerCase())))return;
+    if(editing)return;
     const mod=e.ctrlKey||e.metaKey;
     if(mod&&e.key.toLowerCase()==='d'){e.preventDefault();duplicateLayer();return;}
     if(mod&&e.key.toLowerCase()==='c'){e.preventDefault();const ls=selectedLayers();copiedLayer=ls.map(l=>JSON.parse(JSON.stringify(l)));return;}
