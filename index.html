@@ -1321,7 +1321,7 @@ window.addEventListener('mousemove',e=>{
 window.addEventListener('mouseup',()=>{if(dotDrawing)saveState();dotDrawing=false;dragMode=null;pvArea.style.cursor='';});
 let lt=null;
 pvArea.addEventListener('touchstart',e=>{e.preventDefault();lt=[...e.touches];},{passive:false});
-pvArea.addEventListener('touchmove',e=>{e.preventDefault();const ts=[...e.touches],r=pvArea.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;if(ts.length===1&&lt?.length===1){panX+=ts[0].clientX-lt[0].clientX;panY+=ts[0].clientY-lt[0].clientY;}else if(ts.length===2&&lt?.length===2){const pd=Math.hypot(lt[1].clientX-lt[0].clientX,lt[1].clientY-lt[0].clientY);const cd=Math.hypot(ts[1].clientX-ts[0].clientX,ts[1].clientY-ts[0].clientY);const mx=(ts[0].clientX+ts[1].clientX)/2-r.left-cx,my=(ts[0].clientY+ts[1].clientY)/2-r.top-cy;const nz=clZ(zoom*cd/pd),sc=nz/zoom;panX=mx+(panX-mx)*sc;panY=my+(panY-my)*sc;zoom=nz;panX+=(ts[0].clientX+ts[1].clientX)/2-(lt[0].clientX+lt[1].clientX)/2;panY+=(ts[0].clientY+ts[1].clientY)/2-(lt[0].clientY+lt[1].clientY)/2;}lt=ts;applyTr();},{passive:false});
+pvArea.addEventListener('touchmove',e=>{e.preventDefault();const ts=[...e.touches],r=pvArea.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;if(ts.length===1&&lt?.length===1&&!window.__tiTouch5kDragging){panX+=ts[0].clientX-lt[0].clientX;panY+=ts[0].clientY-lt[0].clientY;}else if(ts.length===2&&lt?.length===2){const pd=Math.hypot(lt[1].clientX-lt[0].clientX,lt[1].clientY-lt[0].clientY);const cd=Math.hypot(ts[1].clientX-ts[0].clientX,ts[1].clientY-ts[0].clientY);const mx=(ts[0].clientX+ts[1].clientX)/2-r.left-cx,my=(ts[0].clientY+ts[1].clientY)/2-r.top-cy;const nz=clZ(zoom*cd/pd),sc=nz/zoom;panX=mx+(panX-mx)*sc;panY=my+(panY-my)*sc;zoom=nz;panX+=(ts[0].clientX+ts[1].clientX)/2-(lt[0].clientX+lt[1].clientX)/2;panY+=(ts[0].clientY+ts[1].clientY)/2-(lt[0].clientY+lt[1].clientY)/2;}lt=ts;applyTr();},{passive:false});
 pvArea.addEventListener('touchend',e=>{lt=[...e.touches];},{passive:false});
 
 // ===== MASK =====
@@ -2122,6 +2122,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     const l=selLayer();
     if(l?.type==='5000'&&l.visible&&!l.locked)touch5kDrag={id:l.id,x:e.touches[0].clientX,y:e.touches[0].clientY,layerX:Number(l.x)||0,layerY:Number(l.y)||0};
     else touch5kDrag=null;
+    window.__tiTouch5kDragging=!!touch5kDrag;
   },{passive:true});
   pvArea.addEventListener('touchmove',e=>{
     if(!touch5kDrag||e.touches.length!==1)return;
@@ -2131,7 +2132,8 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     $('c5X').value=l.x;$('c5Y').value=l.y;render();
   },{passive:true});
   pvArea.addEventListener('touchend',e=>{
-    if(touch5kDrag&&e.touches.length===0){touch5kDrag=null;saveState();}
+    if(touch5kDrag&&e.touches.length===0){touch5kDrag=null;window.__tiTouch5kDragging=false;saveState();}
+    else if(e.touches.length!==1){touch5kDrag=null;window.__tiTouch5kDragging=false;}
   },{passive:true});
 
   // Dragging a selected group moves all movable members together. Locked layers never move.
