@@ -158,10 +158,27 @@ header span{color:var(--muted);font-size:11px;white-space:nowrap}
 .lbtn{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:4px 9px;border-radius:20px;font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;white-space:nowrap}
 .lbtn:hover{border-color:var(--accent);color:var(--accent)}
 .xbtn{display:flex;align-items:center;gap:4px;background:var(--text);color:var(--bg);border:1px solid var(--border);padding:4px 10px;border-radius:20px;font-size:11px;text-decoration:none;white-space:nowrap}
+.mobile-menu-btn{display:none}
 .main{display:flex;flex:1;overflow:hidden;min-height:0}
 .sb{width:290px;flex-shrink:0;border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column;background:var(--bg)}
 .pv{flex:1;overflow:hidden;position:relative;background:repeating-conic-gradient(var(--ck1) 0% 25%,var(--ck2) 0% 50%) 0 0/20px 20px;user-select:none;touch-action:none}
-@media(max-width:640px){.app-shell{height:100dvh;overflow:hidden}.main{flex-direction:column;flex:1;overflow:hidden;min-height:0}.pv{order:-1;flex:0 0 38svh;border-bottom:1px solid var(--border)}.sb{order:1;width:100%;flex:1;border-right:none;overflow-y:auto;min-height:0}}
+@media(max-width:640px){
+  .app-shell{height:100dvh;overflow:hidden}
+  header{position:relative;z-index:1100;padding:9px 12px}
+  .hl{gap:0}
+  .hl #hSub{display:none}
+  .mobile-menu-btn{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;width:38px;height:36px;padding:7px;background:var(--panel);border:1px solid var(--border);border-radius:8px;cursor:pointer;flex-shrink:0}
+  .mobile-menu-btn span{display:block;width:19px;height:2px;border-radius:2px;background:var(--text);transition:transform .18s,opacity .18s}
+  .mobile-menu-btn[aria-expanded="true"] span:first-child{transform:translateY(6px) rotate(45deg)}
+  .mobile-menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .mobile-menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-6px) rotate(-45deg)}
+  .hr{display:none;position:absolute;top:calc(100% + 5px);right:10px;min-width:160px;flex-direction:column;align-items:stretch;gap:7px;padding:10px;background:var(--panel);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:1200}
+  .hr.mobile-menu-open{display:flex}
+  .hr .lbtn,.hr .xbtn{width:100%;min-height:36px;justify-content:center;border-radius:7px;font-size:12px}
+  .main{flex-direction:column;flex:1;overflow:hidden;min-height:0}
+  .pv{order:-1;flex:0 0 38svh;border-bottom:1px solid var(--border)}
+  .sb{order:1;width:100%;flex:1;border-right:none;overflow-y:auto;min-height:0}
+}
 .sb-tabs{display:flex;border-bottom:1px solid var(--border);flex-shrink:0}
 .sb-tab{flex:1;padding:8px 4px;font-size:11px;color:var(--muted);cursor:pointer;text-align:center;border:none;background:none;font-family:inherit;transition:all .15s;border-bottom:2px solid transparent}
 .sb-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
@@ -313,15 +330,18 @@ body.light .faq-cs-a{background:var(--panel2)}
 <div class="app-shell">
 <header role="banner">
   <div class="hl"><h1>TextImg</h1><span id="hSub" aria-label="テキスト画像ジェネレーター">Text Image Generator</span></div>
-  <div class="hr" role="navigation" aria-label="メインナビゲーション">
+  <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="メニューを開く" aria-expanded="false" aria-controls="headerMenu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="hr" id="headerMenu" role="navigation" aria-label="メインナビゲーション">
     <a id="xBtn" href="https://twitter.com/intent/tweet?text=Create%20images%20from%20text%20for%20free!%20%23TextImg&url=https%3A%2F%2Ftextimg.net" target="_blank" rel="noopener noreferrer" class="xbtn" aria-label="TextImgをXでシェア">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.912-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       <span id="xLbl">Share</span>
     </a>
     <a class="lbtn" href="/gallery/" id="galleryNav">Gallery</a>
-    <button class="lbtn" onclick="toggleAbout()" id="aboutBtn" aria-haspopup="dialog">About</button>
-    <button class="lbtn" id="themeBtn" onclick="toggleTheme()" aria-label="テーマ切替">☀️</button>
-    <button class="lbtn" id="langBtn" onclick="toggleLang()" aria-label="言語切替">日本語</button>
+    <button class="lbtn" onclick="toggleAbout();closeMobileMenu()" id="aboutBtn" aria-haspopup="dialog">About</button>
+    <button class="lbtn" id="themeBtn" onclick="toggleTheme();closeMobileMenu()" aria-label="テーマ切替">☀️</button>
+    <button class="lbtn" id="langBtn" onclick="toggleLang();closeMobileMenu()" aria-label="言語切替">日本語</button>
   </div>
 </header>
 
@@ -1238,6 +1258,20 @@ function switchTab(id){
   document.getElementById('pan'+id).classList.add('on');
 }
 function toggleAbout(){document.getElementById('abM').classList.toggle('on');}
+function toggleMobileMenu(){
+  const menu=document.getElementById('headerMenu');
+  const button=document.getElementById('mobileMenuBtn');
+  const isOpen=menu.classList.toggle('mobile-menu-open');
+  button.setAttribute('aria-expanded',String(isOpen));
+  button.setAttribute('aria-label',isOpen?'メニューを閉じる':'メニューを開く');
+}
+function closeMobileMenu(){
+  const menu=document.getElementById('headerMenu');
+  const button=document.getElementById('mobileMenuBtn');
+  menu.classList.remove('mobile-menu-open');
+  button.setAttribute('aria-expanded','false');
+  button.setAttribute('aria-label','メニューを開く');
+}
 
 // guide
 function toggleGuide(){showGuide=document.getElementById('guideCk').checked;drawGuide();}
