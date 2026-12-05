@@ -508,7 +508,7 @@ body.light .faq-cs-a{background:var(--panel2)}
           <label id="l5T">Top text</label><input type="text" id="c5T" value="5000兆円">
           <label id="l5B" style="margin-top:6px">Bottom text</label><input type="text" id="c5B" value="欲しい！">
           <div style="margin-top:6px"><label class="ck"><input type="checkbox" id="c5R"><span id="l5R">Rainbow</span></label></div>
-          <div style="margin-top:6px"><label><span id="l5Sz">Width</span> <span id="c5SzV">400</span>px</label><input type="range" id="c5Sz" min="100" max="2000" value="400" step="50"></div>
+          <div style="margin-top:6px"><label><span id="l5Sz">Width</span> <span id="c5SzV">400</span>px</label><input type="range" id="c5Sz" min="100" max="2000" value="400" step="50"></div><div class="r2" style="margin-top:6px"><div><label>X</label><input type="number" id="c5X" value="0"></div><div><label>Y</label><input type="number" id="c5Y" value="0"></div></div><div class="ti-hint" id="c5MoveHint">キャンバス上でドラッグして移動できます。</div>
           <button class="dlb" onclick="gen5k()" id="b5G" style="margin-top:8px">🤑 Generate</button>
           <div id="c5Pr" style="display:none;margin-top:6px"><img id="c5Img" src="" style="width:100%;border-radius:5px;border:1px solid var(--border)"></div>
         </div>
@@ -1195,7 +1195,7 @@ const mkText=()=>({id:Date.now()+Math.random(),type:'text',visible:true,name:'',
 const mkDot=()=>({id:Date.now()+Math.random(),type:'dot',visible:true,name:'',dotSz:16,showGrid:true,dotCol:'#000000',dots:{}});
 const mkStamp=()=>({id:Date.now()+Math.random(),type:'stamp',visible:true,name:'',emoji:'😀',size:80,rotation:0,x:100,y:100});
 const mkImage=()=>({id:Date.now()+Math.random(),type:'image',visible:true,name:'',src:null,opacity:100,fit:'cover',chromaEnabled:false,chromaColor:'#00ff00',chromaTolerance:60,chromaSoftness:35,mask:false,maskData:null});
-const mk5k=()=>({id:Date.now()+Math.random(),type:'5000',visible:true,name:'',top:'5000兆円',bottom:'欲しい！',rainbow:false,width:400,src:null});
+const mk5k=()=>({id:Date.now()+Math.random(),type:'5000',visible:true,name:'',top:'5000兆円',bottom:'欲しい！',rainbow:false,width:400,x:0,y:0,src:null});
 
 let doc={width:800,height:600,bgType:'solid',bgCol:'#ffffff',bg1:'#667eea',bg2:'#764ba2',bgGradDir:'v',bgAng:45,layers:[]};
 let selId=null,undoStack=[],redoStack=[];
@@ -1512,7 +1512,7 @@ function renderDot(l,W,H){
   Object.entries(l.dots).forEach(([k,col])=>{const[gx,gy]=k.split(',').map(Number);ctx.fillStyle=col;ctx.fillRect(gx*gs,gy*gs,gs,gs);});
 }
 function renderStamp(l,W,H){ctx.save();ctx.translate(l.x,l.y);if(l.rotation)ctx.rotate(l.rotation*Math.PI/180);ctx.font=`${l.size}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(l.emoji,0,0);ctx.restore();}
-function render5k(l,W,H){if(!l.src)return;const img=getImg(l.src);if(!img)return;try{ctx.drawImage(img,0,0,l.width,Math.round(img.naturalHeight*(l.width/img.naturalWidth)));}catch(e){}}
+function render5k(l,W,H){if(!l.src)return;const img=getImg(l.src);if(!img)return;try{ctx.drawImage(img,Number(l.x)||0,Number(l.y)||0,l.width,Math.round(img.naturalHeight*(l.width/img.naturalWidth)));}catch(e){}}
 
 // ===== LAYER LIST =====
 function rebuildAll(){buildLayerList();buildLayerEditor();render();}
@@ -1604,7 +1604,7 @@ function buildLayerEditor(){
     document.getElementById('maskPanelI').style.display=l.mask?'block':'none';
     if(l.mask)buildMaskEditor(l,'maskCanvasI','maskSzI','maskSzVI','maskPanelI');
   }
-  if(l.type==='5000'){document.getElementById('c5T').value=l.top;document.getElementById('c5B').value=l.bottom;document.getElementById('c5R').checked=!!l.rainbow;document.getElementById('c5Sz').value=l.width;document.getElementById('c5SzV').textContent=l.width;document.getElementById('c5Pr').style.display=l.src?'block':'none';if(l.src)document.getElementById('c5Img').src=l.src;}
+  if(l.type==='5000'){document.getElementById('c5T').value=l.top;document.getElementById('c5B').value=l.bottom;document.getElementById('c5R').checked=!!l.rainbow;document.getElementById('c5Sz').value=l.width;document.getElementById('c5SzV').textContent=l.width;document.getElementById('c5X').value=l.x??0;document.getElementById('c5Y').value=l.y??0;document.getElementById('c5Pr').style.display=l.src?'block':'none';if(l.src)document.getElementById('c5Img').src=l.src;document.getElementById('c5MoveHint').textContent=lang==='ja'?'キャンバス上でドラッグして移動できます。':'Drag on the canvas to move this layer.';}
 }
 
 // inputs
@@ -1719,6 +1719,8 @@ document.getElementById('fontFile').addEventListener('change',e=>{
 
 // 5000
 document.getElementById('c5Sz').addEventListener('input',e=>{reL({width:+e.target.value});document.getElementById('c5SzV').textContent=e.target.value;});
+document.getElementById('c5X').addEventListener('input',e=>reL({x:+e.target.value}));
+document.getElementById('c5Y').addEventListener('input',e=>reL({y:+e.target.value}));
 function gen5k(){
   const l=selLayer();if(!l||l.type!=='5000')return;
   l.top=document.getElementById('c5T').value;l.bottom=document.getElementById('c5B').value;l.rainbow=document.getElementById('c5R').checked;
@@ -2095,20 +2097,57 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     rebuildAll();
   },true);
 
+
+  // Dragging a selected 5000 Choyen layer moves its generated image independently.
+  canvas.addEventListener('mousedown',e=>{
+    if(e.button!==0)return;
+    const l=selLayer();
+    if(!l||l.type!=='5000'||!l.visible||l.locked)return;
+    const c=cvC(e);
+    e.preventDefault();e.stopImmediatePropagation();
+    pushUndo();dragMode='5000';dtx=c.x-(Number(l.x)||0);dty=c.y-(Number(l.y)||0);
+  },true);
+  window.addEventListener('mousemove',e=>{
+    if(dragMode!=='5000')return;
+    const l=selLayer();if(!l||l.type!=='5000')return;
+    const c=cvC(e);l.x=Math.round(c.x-dtx);l.y=Math.round(c.y-dty);
+    $('c5X').value=l.x;$('c5Y').value=l.y;render();
+  },true);
+  window.addEventListener('mouseup',()=>{
+    if(dragMode==='5000')saveState();
+  },true);
+  let touch5kDrag=null;
+  pvArea.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1)return;
+    const l=selLayer();
+    if(l?.type==='5000'&&l.visible&&!l.locked)touch5kDrag={id:l.id,x:e.touches[0].clientX,y:e.touches[0].clientY,layerX:Number(l.x)||0,layerY:Number(l.y)||0};
+    else touch5kDrag=null;
+  },{passive:true});
+  pvArea.addEventListener('touchmove',e=>{
+    if(!touch5kDrag||e.touches.length!==1)return;
+    const l=doc.layers.find(x=>x.id===touch5kDrag.id);
+    if(!l||l.type!=='5000'){touch5kDrag=null;return;}
+    const t=e.touches[0];l.x=Math.round(touch5kDrag.layerX+(t.clientX-touch5kDrag.x)/zoom);l.y=Math.round(touch5kDrag.layerY+(t.clientY-touch5kDrag.y)/zoom);
+    $('c5X').value=l.x;$('c5Y').value=l.y;render();
+  },{passive:true});
+  pvArea.addEventListener('touchend',e=>{
+    if(touch5kDrag&&e.touches.length===0){touch5kDrag=null;saveState();}
+  },{passive:true});
+
   // Dragging a selected group moves all movable members together. Locked layers never move.
   let groupDrag=null;
   canvas.addEventListener('mousedown',e=>{
     if(e.button!==0)return;
     const ls=selectedLayers();if(!ls.length||ls.some(l=>l.locked))return;
     if(ls.length<2&&ls[0].type!=='shape')return;
-    const movable=ls.filter(l=>l.type==='text'||l.type==='stamp'||l.type==='shape');if(!movable.length)return;
+    const movable=ls.filter(l=>l.type==='text'||l.type==='stamp'||l.type==='shape'||l.type==='5000');if(!movable.length)return;
     e.preventDefault();e.stopImmediatePropagation();pushUndo();
-    groupDrag={x:e.clientX,y:e.clientY,items:movable.map(l=>{if(l.type==='text'){const p=textAnchor(l);l.customPos=true;return {l,x:p.x,y:p.y};}return {l,x:l.x,y:l.y};})};
+    groupDrag={x:e.clientX,y:e.clientY,items:movable.map(l=>{if(l.type==='text'){const p=textAnchor(l);l.customPos=true;return {l,x:p.x,y:p.y};}return {l,x:Number(l.x)||0,y:Number(l.y)||0};})};
   },true);
   window.addEventListener('mousemove',e=>{
     if(!groupDrag)return;
     const dx=(e.clientX-groupDrag.x)/zoom,dy=(e.clientY-groupDrag.y)/zoom;
-    groupDrag.items.forEach(o=>{if(o.l.type==='text'){o.l.textX=Math.round(o.x+dx);o.l.textY=Math.round(o.y+dy);}else{o.l.x=Math.round(o.x+dx);o.l.y=Math.round(o.y+dy);}});
+    groupDrag.items.forEach(o=>{if(o.l.type==='text'){o.l.textX=Math.round(o.x+dx);o.l.textY=Math.round(o.y+dy);}else{o.l.x=Math.round(o.x+dx);o.l.y=Math.round(o.y+dy);if(o.l.type==='5000'){$('c5X').value=o.l.x;$('c5Y').value=o.l.y;}}});
     render();
   },true);
   window.addEventListener('mouseup',()=>{if(groupDrag){groupDrag=null;saveState();rebuildAll();}},true);
@@ -2130,8 +2169,8 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     if(e.key==='Delete'||e.key==='Backspace'){if(!editing){e.preventDefault();deleteLayer();}return;}
     if(!editing&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
       const dx=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0,dy=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;
-      const ls=selectedLayers().filter(l=>!l.locked&&(l.type==='text'||l.type==='stamp'||l.type==='shape'));if(!ls.length)return;
-      e.preventDefault();pushUndo();ls.forEach(l=>{if(l.type==='text'){const p=textAnchor(l);l.customPos=true;l.textX=p.x+dx;l.textY=p.y+dy;}else{l.x+=dx;l.y+=dy;}});render();saveState();
+      const ls=selectedLayers().filter(l=>!l.locked&&(l.type==='text'||l.type==='stamp'||l.type==='shape'||l.type==='5000'));if(!ls.length)return;
+      e.preventDefault();pushUndo();ls.forEach(l=>{if(l.type==='text'){const p=textAnchor(l);l.customPos=true;l.textX=p.x+dx;l.textY=p.y+dy;}else{l.x+=dx;l.y+=dy;if(l.type==='5000'){$('c5X').value=l.x;$('c5Y').value=l.y;}}});render();saveState();
     }
   },true);
 
