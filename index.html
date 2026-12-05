@@ -2162,6 +2162,23 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     try{
       const data=canvas.toDataURL('image/png'),w=window.open('','_blank');if(!w){alert(tr('ポップアップを許可してください。','Please allow pop-ups to print or save as PDF.'));return;}
       w.document.write('<!doctype html><html><head><title>TextImg</title><style>@page{size:auto;margin:10mm}html,body{margin:0;padding:0}img{display:block;max-width:100%;max-height:95vh;margin:auto;object-fit:contain}</style></head><body><img src="'+data+'" onload="setTimeout(()=>window.print(),250)">
+
+
+</body></html>');w.document.close();
+    }catch(err){alert(tr('PDF出力を開始できませんでした。','Could not start PDF export.'));}
+  }
+
+  // Wrap initialization-sensitive hooks after all original functions exist.
+  const originalLoadState=loadState;
+  loadState=function(){originalLoadState();ensureSelection();};
+  const originalToggleLang=toggleLang;
+  toggleLang=function(){originalToggleLang();updateExtraLanguage();};
+  addStyles();addLayerTools();installControls();
+  ensureSelection();refreshSelection();updateLayerRows();updateShapePanel();updateImageFilterPanel();
+  window.addEventListener('resize',closeContext);
+})();
+</script>
+
 <script>
 // TEXTIMG_CURVED_TEXT_AND_CANVASES_V1 — local-only features
 (function(){
@@ -2372,21 +2389,6 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
   installCanvasStyles();installWorkspaceUi();updateWorkspaceTabs();updateCurvePanel();
   if($('tiProjectSave'))$('tiProjectSave').onclick=exportWorkspaceProject;
   if($('tiProjectFile'))$('tiProjectFile').addEventListener('change',loadWorkspaceFile,true);
-})();
-</script>
-
-</body></html>');w.document.close();
-    }catch(err){alert(tr('PDF出力を開始できませんでした。','Could not start PDF export.'));}
-  }
-
-  // Wrap initialization-sensitive hooks after all original functions exist.
-  const originalLoadState=loadState;
-  loadState=function(){originalLoadState();ensureSelection();};
-  const originalToggleLang=toggleLang;
-  toggleLang=function(){originalToggleLang();updateExtraLanguage();};
-  addStyles();addLayerTools();installControls();
-  ensureSelection();refreshSelection();updateLayerRows();updateShapePanel();updateImageFilterPanel();
-  window.addEventListener('resize',closeContext);
 })();
 </script>
 
