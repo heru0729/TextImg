@@ -621,7 +621,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
 
 
 <div class="admax-slot" style="text-align:center;margin:24px auto;">
-<div class="admax-fallback" style="display:none;max-width:728px;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</div>
+<div class="admax-fallback" style="display:none;max-width:728px;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
 <!-- admax -->
 <script src="https://adm.shinobi.jp/o/5ee2e58627d3328bfdf01b560030535d"></script>
 <!-- admax -->
@@ -1082,7 +1082,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
 
 
 <div class="admax-slot" style="text-align:center;margin:24px auto;">
-<div class="admax-fallback" style="display:none;max-width:728px;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</div>
+<div class="admax-fallback" style="display:none;max-width:728px;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
 <!-- admax -->
 <script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
 <!-- admax -->
@@ -2455,6 +2455,11 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
 })();
 </script>
 
+<style>
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
 <script>
 (function () {
   function hasAd(slot) {
