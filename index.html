@@ -287,10 +287,10 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
 #content-sections{background:var(--bg);border-top:2px solid var(--border);padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .cs{padding:48px 24px;border-bottom:1px solid var(--border)}
 .cs-inner{max-width:900px;margin:0 auto}
-.cs h2{font-family:'Dela Gothic One',cursive;font-size:22px;color:var(--accent);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-.cs h3{font-size:15px;font-weight:700;color:var(--text);margin:20px 0 8px}
-.cs p{font-size:14px;color:#aaa;line-height:1.9;margin-bottom:12px}
-.cs ul,.cs ol{font-size:14px;color:#aaa;line-height:1.9;padding-left:22px;margin-bottom:12px}
+.cs h2{font-family:'Noto Sans JP',sans-serif;font-size:21px;font-weight:600;letter-spacing:0;color:var(--accent);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.cs h3{font-size:15px;font-weight:500;color:var(--text);margin:20px 0 8px}
+.cs p{font-size:14px;font-weight:400;color:#aaa;line-height:1.95;margin-bottom:12px}
+.cs ul,.cs ol{font-size:14px;font-weight:400;color:#aaa;line-height:1.95;padding-left:22px;margin-bottom:12px}
 .cs li{margin-bottom:5px}
 .cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:20px}
 .cs-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:16px}
@@ -303,22 +303,19 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
 .cs-step-body p{margin-bottom:0}
 .faq-cs{display:flex;flex-direction:column;gap:6px}
 .faq-cs-item{border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
-.faq-cs-q{padding:12px 16px;cursor:pointer;font-size:14px;color:var(--text);display:flex;justify-content:space-between;align-items:center;background:var(--panel);user-select:none}
+.faq-cs-q{padding:12px 16px;cursor:pointer;font-size:14px;font-weight:500;color:var(--text);display:flex;justify-content:space-between;align-items:center;background:var(--panel);user-select:none}
 .faq-cs-q:hover{background:var(--panel2)}
 .faq-cs-q .arr{color:var(--muted);transition:transform .2s;flex-shrink:0}
 .faq-cs-q[aria-expanded="true"] .arr{transform:rotate(180deg)}
-.faq-cs-a{display:none;padding:12px 16px;font-size:13px;color:#aaa;line-height:1.9;background:var(--bg)}
+.faq-cs-a{display:none;padding:12px 16px;font-size:13px;font-weight:400;color:#aaa;line-height:1.95;background:var(--bg)}
 .faq-cs-a.open{display:block}
 .history-list{display:flex;flex-direction:column;gap:10px}
 .history-item{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--border)}
 .history-date{font-size:12px;color:var(--muted);white-space:nowrap;min-width:90px;font-family:'Courier New',monospace}
 .history-desc{font-size:13px;color:#aaa;line-height:1.7}
 .cs-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.cs-nav a{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:5px 14px;border-radius:20px;font-size:12px;text-decoration:none;transition:all .15s}
+.cs-nav a{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:400;text-decoration:none;transition:all .15s}
 .cs-nav a:hover,.cs-nav a:focus{border-color:var(--accent);color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
-body.light .cs p,body.light .cs ul,body.light .faq-cs-a,body.light .history-desc{color:#444}
-body.light .cs-card{background:var(--panel2)}
-body.light .faq-cs-a{background:var(--panel2)}
 @media(max-width:640px){.cs{padding:32px 16px}.cs-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -337,7 +334,6 @@ body.light .faq-cs-a{background:var(--panel2)}
     </a>
     <a class="lbtn" href="/gallery/" id="galleryNav">Gallery</a>
     <button class="lbtn" onclick="toggleAbout();closeMobileMenu()" id="aboutBtn" aria-haspopup="dialog">About</button>
-    <button class="lbtn" id="themeBtn" onclick="toggleTheme();closeMobileMenu()" aria-label="テーマ切替">☀️</button>
     <button class="lbtn" id="langBtn" onclick="toggleLang();closeMobileMenu()" aria-label="言語切替">日本語</button>
   </div>
 </header>
@@ -1198,7 +1194,7 @@ const FONTS=[
 const EMOJIS=['😀','😂','🥹','😍','🤩','😎','🥳','😭','😱','🤔','👍','👎','❤️','🔥','✨','⭐','🎉','🎊','🎁','🎨','🎮','🎵','🎶','🏆','💯','💪','🙌','👀','💡','📸','🌈','🌸','🍕','🍔','🍜','☕','🍺','🌍','🚀','💻','📱','⚡','💎','🦄','🐱','🐶','🌺','🍀'];
 
 // state
-let lang='en',theme='dark';
+let lang='en';
 let customFonts={};
 const mkText=()=>({id:Date.now()+Math.random(),type:'text',visible:true,name:'',text:'',font:FONTS[0].v,fontSize:64,lineH:1.4,letterSp:0,bold:false,italic:false,flipH:false,flipV:false,rotation:0,opacity:100,align:'left',valign:'top',customPos:false,textX:40,textY:40,fgCol:'#000000',perChar:false,gaming:false,charColors:{},padding:40,pixel:false,pixSz:8,outline:false,olW:3,olCol:'#ffffff',shadow:false,shBlur:10,shX:4,shY:4,shCol:'#000000',glitch:false,glAmt:8,grad:false,g1:'#ff0080',g2:'#0080ff',gradDir:'h',neon:false,neBlur:15,neCol:'#00ffff',mask:false,maskData:null});
 const mkDot=()=>({id:Date.now()+Math.random(),type:'dot',visible:true,name:'',dotSz:16,showGrid:true,dotCol:'#000000',dots:{}});
@@ -1253,11 +1249,6 @@ function applyLang(){
 }
 function toggleLang(){lang=lang==='en'?'ja':'en';try{localStorage.setItem('ti_lang',lang);}catch(e){}applyLang();}
 function loadLang(){try{const l=localStorage.getItem('ti_lang');if(l)lang=l;}catch(e){}}
-
-// theme
-function applyTheme(){document.body.className=theme==='light'?'light':'';document.getElementById('themeBtn').textContent=theme==='dark'?'☀️':'🌙';try{localStorage.setItem('ti_theme',theme);}catch(e){}}
-function toggleTheme(){theme=theme==='dark'?'light':'dark';applyTheme();}
-function loadTheme(){try{const t=localStorage.getItem('ti_theme');if(t)theme=t;}catch(e){}applyTheme();}
 
 // tabs
 function switchTab(id){
@@ -1860,7 +1851,7 @@ function toggleFaqCs(el){
 }
 
 // init
-loadTheme();loadLang();loadState();buildEmojiGrid();
+loadLang();loadState();buildEmojiGrid();
 if(!doc.layers.length){const l=mkText();doc.layers.push(l);selId=l.id;}
 rebuildAll();applyLang();render();
 setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.width-60)/doc.width,(r.height-60)/doc.height,1));applyTr();},100);
