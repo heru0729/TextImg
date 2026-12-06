@@ -1476,36 +1476,76 @@ function renderText(l,W,H){
   const oc=off.getContext('2d');
   const fstr=`${l.italic?'italic':''} ${l.bold?'bold':''} ${l.fontSize}px ${l.font}`.trim();
   oc.font=fstr;oc.textBaseline='top';
-  if(l.letterSp)oc.letterSpacing=(l.letterSp||0)+'px';
-  const lines=l.text.split('\n'),lh=l.fontSize*l.lineH,pad=l.padding,th=lines.length*lh;
+  const letterSpacing=Number(l.letterSp)||0;
+  if('letterSpacing' in oc)oc.letterSpacing=letterSpacing+'px';
+  const lines=l.text.split('\\n'),lh=l.fontSize*l.lineH,pad=l.padding,th=lines.length*lh;
   const sy=l.customPos?l.textY:l.valign==='top'?pad:l.valign==='middle'?(H-th)/2:H-pad-th;
   let gi=0;
   lines.forEach((line,li)=>{
     const lw=oc.measureText(line).width;
     const lx=l.customPos?l.textX:l.align==='left'?pad:l.align==='center'?(W-lw)/2:W-pad-lw;
     const y=sy+li*lh;
-    let fill=l.fgCol;
-    if(l.grad&&!l.perChar&&!l.gaming){let g;if(l.gradDir==='h')g=oc.createLinearGradient(lx,y,lx+lw,y);else if(l.gradDir==='v')g=oc.createLinearGradient(lx,y,lx,y+th);else g=oc.createLinearGradient(lx,y,lx+lw,y+th);g.addColorStop(0,l.g1);g.addColorStop(1,l.g2);fill=g;}
-    if(l.neon){oc.save();oc.shadowColor=l.neCol;oc.shadowBlur=l.neBlur;oc.fillStyle=l.neCol;oc.fillText(line,lx,y);oc.shadowBlur=l.neBlur*.5;oc.fillText(line,lx,y);oc.restore();}
-    if(l.shadow){oc.shadowColor=l.shCol;oc.shadowBlur=l.shBlur;oc.shadowOffsetX=l.shX;oc.shadowOffsetY=l.shY;}
-    else{oc.shadowColor='transparent';oc.shadowBlur=0;oc.shadowOffsetX=0;oc.shadowOffsetY=0;}
-    if(l.outline){oc.strokeStyle=l.olCol;oc.lineWidth=l.olW*2;oc.lineJoin='round';oc.strokeText(line,lx,y);}
-    oc.shadowColor='transparent';oc.shadowBlur=0;oc.shadowOffsetX=0;oc.shadowOffsetY=0;
-    if(!l.perChar&&!l.gaming){oc.fillStyle=fill;oc.fillText(line,lx,y);gi+=[...line].length;}
-    else if(l.gaming){const g=oc.createLinearGradient(lx,y,lx+lw,y);['0,100%,55%','60,100%,55%','120,100%,55%','180,100%,55%','240,100%,55%','300,100%,55%','360,100%,55%'].forEach((c,i)=>g.addColorStop(i/6,`hsl(${c})`));oc.fillStyle=g;oc.fillText(line,lx,y);gi+=[...line].length;}
-    else{let cx2=lx;[...line].forEach(ch=>{const cw2=oc.measureText(ch).width;oc.fillStyle=l.charColors[gi]||l.fgCol;oc.fillText(ch,cx2,y);cx2+=cw2;gi++;});}
+    if(l.curved&&line.length){
+      const chars=[...line];
+      if('letterSpacing' in oc)oc.letterSpacing='0px';
+      const widths=chars.map(ch=>oc.measureText(ch).width);
+      const spacing=letterSpacing;
+      const total=Math.max(0,widths.reduce((a,b)=>a+b,0)+spacing*Math.max(0,chars.length-1));
+      const startX=l.customPos?l.textX:l.align==='left'?pad:l.align==='center'?(W-total)/2:W-pad-total;
+      const radius=Math.max(30,Math.min(5000,Number(l.curveRadius)||Math.min(W,H)*.4));
+      const centerX=startX+total/2,centerY=y+l.fontSize/2+radius;
+      const span=Math.min(Math.PI*1.8,total/radius);
+      let curveFill=l.fgCol||'#000';
+      if(l.grad&&!l.perChar&&!l.gaming){
+        let g;
+        if(l.gradDir==='v')g=oc.createLinearGradient(startX,y,startX,y+lh);
+        else if(l.gradDir==='d')g=oc.createLinearGradient(startX,y,startX+total,y+lh);
+        else g=oc.createLinearGradient(startX,y,startX+total,y);
+        g.addColorStop(0,l.g1);g.addColorStop(1,l.g2);curveFill=g;
+      }else if(l.gaming){
+        const g=oc.createLinearGradient(startX,y,startX+total,y);
+        ['0,100%,55%','60,100%,55%','120,100%,55%','180,100%,55%','240,100%,55%','300,100%,55%','360,100%,55%'].forEach((c,i)=>g.addColorStop(i/6,`hsl(${c})`));
+        curveFill=g;
+      }
+      oc.textAlign='center';oc.textBaseline='middle';
+      let used=0;
+      chars.forEach((ch,ci)=>{
+        const advance=widths[ci]+(ci<chars.length-1?spacing:0);
+        const theta=-span/2+(used+widths[ci]/2)/Math.max(radius,1);
+        const px=centerX+radius*Math.sin(theta),py=centerY-radius*Math.cos(theta);
+        oc.save();oc.translate(px,py);oc.rotate(theta);
+        if(l.shadow){oc.shadowColor=l.shCol;oc.shadowBlur=l.shBlur;oc.shadowOffsetX=l.shX;oc.shadowOffsetY=l.shY;}
+        if(l.outline){oc.strokeStyle=l.olCol;oc.lineWidth=l.olW*2;oc.lineJoin='round';oc.strokeText(ch,0,0);}
+        if(l.neon){oc.shadowColor=l.neCol;oc.shadowBlur=l.neBlur;oc.fillStyle=l.neCol;oc.fillText(ch,0,0);oc.shadowBlur=l.neBlur*.5;oc.fillText(ch,0,0);}
+        oc.shadowColor='transparent';oc.shadowBlur=0;oc.shadowOffsetX=0;oc.shadowOffsetY=0;
+        oc.fillStyle=l.perChar?(l.charColors?.[gi]||l.fgCol):curveFill;
+        oc.fillText(ch,0,0);oc.restore();
+        used+=advance;gi++;
+      });
+      if('letterSpacing' in oc)oc.letterSpacing=letterSpacing+'px';
+      oc.textAlign='start';oc.textBaseline='top';
+    }else{
+      let fill=l.fgCol;
+      if(l.grad&&!l.perChar&&!l.gaming){let g;if(l.gradDir==='h')g=oc.createLinearGradient(lx,y,lx+lw,y);else if(l.gradDir==='v')g=oc.createLinearGradient(lx,y,lx,y+th);else g=oc.createLinearGradient(lx,y,lx+lw,y+th);g.addColorStop(0,l.g1);g.addColorStop(1,l.g2);fill=g;}
+      if(l.neon){oc.save();oc.shadowColor=l.neCol;oc.shadowBlur=l.neBlur;oc.fillStyle=l.neCol;oc.fillText(line,lx,y);oc.shadowBlur=l.neBlur*.5;oc.fillText(line,lx,y);oc.restore();}
+      if(l.shadow){oc.shadowColor=l.shCol;oc.shadowBlur=l.shBlur;oc.shadowOffsetX=l.shX;oc.shadowOffsetY=l.shY;}
+      else{oc.shadowColor='transparent';oc.shadowBlur=0;oc.shadowOffsetX=0;oc.shadowOffsetY=0;}
+      if(l.outline){oc.strokeStyle=l.olCol;oc.lineWidth=l.olW*2;oc.lineJoin='round';oc.strokeText(line,lx,y);}
+      oc.shadowColor='transparent';oc.shadowBlur=0;oc.shadowOffsetX=0;oc.shadowOffsetY=0;
+      if(!l.perChar&&!l.gaming){oc.fillStyle=fill;oc.fillText(line,lx,y);gi+=[...line].length;}
+      else if(l.gaming){const g=oc.createLinearGradient(lx,y,lx+lw,y);['0,100%,55%','60,100%,55%','120,100%,55%','180,100%,55%','240,100%,55%','300,100%,55%','360,100%,55%'].forEach((c,i)=>g.addColorStop(i/6,`hsl(${c})`));oc.fillStyle=g;oc.fillText(line,lx,y);gi+=[...line].length;}
+      else{let cx2=lx;[...line].forEach(ch=>{const cw2=oc.measureText(ch).width;oc.fillStyle=l.charColors[gi]||l.fgCol;oc.fillText(ch,cx2,y);cx2+=cw2;gi++;});}
+    }
   });
   if(l.glitch){const amt=l.glAmt;for(let i=0;i<8;i++){const sy2=Math.random()*H,sh2=Math.random()*30+5,sx2=Math.random()*amt*2-amt;const id=oc.getImageData(0,sy2,W,sh2);oc.putImageData(id,sx2,sy2);}const id2=oc.getImageData(0,0,W,H),d=id2.data;for(let i=0;i<d.length;i+=4){const sh=Math.floor(amt/2)*4;if(i+sh<d.length)d[i]=d[i+sh];if(i-sh>=0)d[i+2]=d[i-sh+2];}oc.putImageData(id2,0,0);}
   let src=off;
   if(l.pixel){const ps=l.pixSz,sw=Math.ceil(W/ps),sh=Math.ceil(H/ps);const sm=document.createElement('canvas');sm.width=sw;sm.height=sh;const sc=sm.getContext('2d');sc.imageSmoothingEnabled=false;sc.drawImage(off,0,0,sw,sh);const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tc=tmp.getContext('2d');tc.imageSmoothingEnabled=false;tc.drawImage(sm,0,0,W,H);src=tmp;}
-  // apply mask before compositing
   const comp=document.createElement('canvas');comp.width=W;comp.height=H;
   const cc=comp.getContext('2d');
   cc.save();cc.translate(W/2,H/2);if(l.rotation)cc.rotate(l.rotation*Math.PI/180);cc.scale(l.flipH?-1:1,l.flipV?-1:1);cc.globalAlpha=(l.opacity??100)/100;cc.drawImage(src,-W/2,-H/2);cc.restore();
   if(l.mask&&l._maskEl)applyMask(cc,l._maskEl,W,H);
   ctx.drawImage(comp,0,0);
 }
-
 function renderDot(l,W,H){
   const gs=l.dotSz;
   if(l.showGrid){ctx.strokeStyle='rgba(128,128,128,0.2)';ctx.lineWidth=0.5;for(let x=0;x<=W;x+=gs){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<=H;y+=gs){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}}
@@ -2290,8 +2330,11 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
       const panel=document.createElement('div');panel.id='tiCurvePanel';panel.className='ti-extra-panel';
       panel.innerHTML='<strong id="tiCurveTitle"></strong><label class="ck"><input type="checkbox" id="tiCurveEnabled"><span id="tiCurveEnableLabel"></span></label><label><span id="tiCurveRadiusLabel"></span> <span id="tiCurveRadiusValue">240</span>px</label><input id="tiCurveRadius" type="range" min="60" max="1200" step="10" value="240"><div class="ti-hint" id="tiCurveHint"></div>';
       $('edText').appendChild(panel);
+      let curveUndoPrepared=false;
       $('tiCurveEnabled').addEventListener('change',e=>{const l=selLayer();if(!l||l.type!=='text')return;pushUndo();l.curved=e.target.checked;if(!l.curveRadius)l.curveRadius=Math.max(80,Math.min(doc.width,doc.height)*.4);render();saveState();});
-      $('tiCurveRadius').addEventListener('input',e=>{const l=selLayer();if(!l||l.type!=='text')return;l.curveRadius=Number(e.target.value);$('tiCurveRadiusValue').textContent=e.target.value;render();saveState();});
+      $('tiCurveRadius').addEventListener('pointerdown',()=>{if(!curveUndoPrepared){pushUndo();curveUndoPrepared=true;}});
+      $('tiCurveRadius').addEventListener('input',e=>{const l=selLayer();if(!l||l.type!=='text')return;if(!curveUndoPrepared){pushUndo();curveUndoPrepared=true;}l.curveRadius=Number(e.target.value);$('tiCurveRadiusValue').textContent=e.target.value;render();saveState();});
+      $('tiCurveRadius').addEventListener('change',()=>{curveUndoPrepared=false;});
     }
     updateCurveLanguage();
   }
@@ -2311,39 +2354,8 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     }
     updateCurveLanguage();
   }
-  function drawCurvedText(l,W,H){
-    if(!l.text)return;
-    const value=String(l.text).replace(/\n/g,' '),chars=[...value];if(!chars.length)return;
-    const radius=Math.max(30,Number(l.curveRadius||Math.min(W,H)*.4));
-    const cx=Number(l.curveX??W/2),cy=Number(l.curveY??(H/2+radius*.42));
-    ctx.save();ctx.globalAlpha=(l.opacity??100)/100;
-    ctx.font=`${l.italic?'italic ':''}${l.bold?'bold ':''}${l.fontSize}px ${l.font}`;
-    ctx.textAlign='center';ctx.textBaseline='middle';
-    const widths=chars.map(ch=>ctx.measureText(ch).width),total=widths.reduce((a,b)=>a+b,0);
-    const span=Math.min(Math.PI*1.8,total/radius);let used=0;
-    for(let i=0;i<chars.length;i++){
-      const theta=-span/2+(used+widths[i]/2)/radius+(Number(l.rotation||0)*Math.PI/180);
-      const x=cx+radius*Math.sin(theta),y=cy-radius*Math.cos(theta);
-      ctx.save();ctx.translate(x,y);ctx.rotate(theta);
-      if(l.shadow){ctx.shadowColor=l.shCol;ctx.shadowBlur=l.shBlur;ctx.shadowOffsetX=l.shX;ctx.shadowOffsetY=l.shY;}
-      if(l.outline){ctx.lineWidth=l.olW*2;ctx.lineJoin='round';ctx.strokeStyle=l.olCol;ctx.strokeText(chars[i],0,0);}
-      ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
-      ctx.fillStyle=l.grad?l.g1:(l.neon?l.neCol:(l.fgCol||'#000'));
-      if(l.neon){ctx.shadowColor=l.neCol;ctx.shadowBlur=l.neBlur;}
-      ctx.fillText(chars[i],0,0);ctx.restore();used+=widths[i];
-    }
-    ctx.restore();
-  }
 
-  // Keep the existing straight-text renderer for normal layers; curved layers are drawn in a separate pass.
-  const previousRenderText=renderText;
-  renderText=function(l,W,H){if(l.curved)return;previousRenderText(l,W,H);};
-  const previousRender=render;
-  render=function(){
-    syncWorkspace();
-    previousRender();
-    for(const l of doc.layers)if(l.visible&&l.type==='text'&&l.curved)drawCurvedText(l,doc.width,doc.height);
-  };
+  // Curved text is rendered inside the normal text-layer pipeline.
   const previousBuildEditor=buildLayerEditor;
   buildLayerEditor=function(){previousBuildEditor();updateCurvePanel();};
   const previousApplyLang=applyLang;
