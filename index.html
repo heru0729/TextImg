@@ -319,7 +319,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
 
 </head>
 <body>
-<a href="#editor-main" class="sr-only" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;focus:left:0;top:0;width:auto;height:auto">エディターへスキップ</a>
+<a href="#editor-main" id="skipLink" class="sr-only" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;focus:left:0;top:0;width:auto;height:auto">エディターへスキップ</a>
 <div class="app-shell">
 <header role="banner">
   <div class="hl"><h1>TextImg</h1><span id="hSub" aria-label="テキスト画像ジェネレーター">Text Image Generator</span></div>
@@ -1092,7 +1092,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
   <p class="ftc">© 2026 TextImg</p>
   <div class="ftlinks">
     <a href="/guides/"><span id="ftUse">How to Use</span></a>
-    <a href="/gallery/">ギャラリー</a>
+    <a href="/gallery/"><span id="ftGallery">Gallery</span></a>
     <a href="/privacy.html"><span id="ftPrivacy">Privacy Policy</span></a>
     <a href="/terms.html"><span id="ftTerms">Terms of Use</span></a>
     <a href="mailto:textimgnet@gmail.com"><span id="ftContact">Contact</span></a>
@@ -1140,7 +1140,7 @@ const L={
     ftH4:'🎮 Dot Mode',ftP4:'Pixel art editor with adjustable grid per layer.',
     ftH5:'💾 Auto Save',ftP5:'Settings saved automatically to local storage.',
     ftH6:'📱 Mobile',ftP6:'Touch-friendly pinch zoom and pan.',
-    ftUse:'How to Use',ftPrivacy:'Privacy Policy',ftTerms:'Terms of Use',ftContact:'Contact',
+    ftUse:'How to Use',ftPrivacy:'Privacy Policy',ftTerms:'Terms of Use',ftContact:'Contact',ftGallery:'Gallery',skipLink:'Skip to editor',
   },
   ja:{
     hSub:'テキスト画像ジェネレーター',aboutBtn:'About',xLbl:'シェア',galleryNav:'ギャラリー',
@@ -1181,7 +1181,7 @@ const L={
     ftH4:'🎮 ドットモード',ftP4:'レイヤーごとにグリッドサイズを調整できるピクセルアートエディター。',
     ftH5:'💾 自動保存',ftP5:'設定はローカルストレージに自動保存されます。',
     ftH6:'📱 スマホ対応',ftP6:'ピンチズーム・パン操作に対応。',
-    ftUse:'使い方',ftPrivacy:'プライバシーポリシー',ftTerms:'利用規約',ftContact:'お問い合わせ',
+    ftUse:'使い方',ftPrivacy:'プライバシーポリシー',ftTerms:'利用規約',ftContact:'お問い合わせ',ftGallery:'ギャラリー',skipLink:'エディターへスキップ',
   }
 };
 const FONTS=[
@@ -1241,6 +1241,8 @@ function applyLang(){
   const csEn=document.querySelector('.cs-en'),csJa=document.querySelector('.cs-ja');
   if(csEn)csEn.style.display=lang==='en'?'block':'none';
   if(csJa)csJa.style.display=lang==='ja'?'block':'none';
+  const em=document.getElementById('editor-main');if(em)em.setAttribute('aria-label',lang==='ja'?'画像エディター':'Image editor');
+  window.dispatchEvent(new Event('ti-lang-change'));
   const sel=document.getElementById('fontSel');
   const cur=selLayer()?.font||FONTS[0].v;
   sel.innerHTML=FONTS.map(f=>`<option value="${f.v}"${f.v===cur?' selected':''}>${f[lang]}</option>`).join('');
@@ -2315,7 +2317,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
   function updateWorkspaceTabs(){
     const host=$('tiCanvasTabs');if(!host)return;host.innerHTML='';
     workspaces.forEach((w,i)=>{
-      const b=document.createElement('button');b.type='button';b.className='ti-canvas-tab'+(i===activeWorkspace?' active':'');b.textContent=w.name;b.title=w.name;b.onclick=()=>switchWorkspace(i);host.appendChild(b);
+      const b=document.createElement('button');b.type='button';b.className='ti-canvas-tab'+(i===activeWorkspace?' active':'');const wm=w.name.match(/^(?:キャンバス|Canvas)( \d+)$/);const dn=wm?tr('キャンバス','Canvas')+wm[1]:w.name;b.textContent=dn;b.title=dn;b.onclick=()=>switchWorkspace(i);host.appendChild(b);
     });
     const add=document.createElement('button');add.type='button';add.className='ti-canvas-tab ti-canvas-add';add.textContent='＋';add.title=tr('新しいキャンバス','New canvas');add.onclick=createWorkspace;host.appendChild(add);
     const dup=document.createElement('button');dup.type='button';dup.className='ti-canvas-tab';dup.textContent='⧉';dup.title=tr('キャンバスを複製','Duplicate canvas');dup.onclick=duplicateWorkspace;host.appendChild(dup);
@@ -2450,6 +2452,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     document.head.appendChild(st);
   }
   installCanvasStyles();installWorkspaceUi();updateWorkspaceTabs();updateCurvePanel();
+  window.addEventListener('ti-lang-change',updateWorkspaceTabs);
   if($('tiProjectSave'))$('tiProjectSave').onclick=exportWorkspaceProject;
   if($('tiProjectFile'))$('tiProjectFile').addEventListener('change',loadWorkspaceFile,true);
 })();
