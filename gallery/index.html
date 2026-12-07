@@ -146,6 +146,12 @@ body.is-en .lang-en{display:block}
 <article class="sample-card"><div class="sample-art sample-social"><span>DAILY MOMENT</span><strong>MAKE<br>IT COLORFUL</strong><small>YOUR STORY STARTS HERE</small></div><div class="sample-meta"><span class="sample-label">DEMO · SOCIAL</span><h3>Social media post</h3><p>A colorful text graphic for square or portrait social posts.</p><ul><li>Size: 1080×1080</li><li>Features: text color, background, templates</li><li>Steps: choose the Instagram template and edit the wording</li></ul></div></article>
 </div></section>
 <section class="steps" aria-label="How to submit"><div class="step"><div class="step-num">STEP 01</div><h3>Create your artwork</h3><p>Make an image with the <a href="/">TextImg editor</a>.</p></div><div class="step"><div class="step-num">STEP 02</div><h3>Submit the form</h3><p>Send your artwork and the requested details using the submission form.</p></div><div class="step"><div class="step-num">STEP 03</div><h3>Get featured</h3><p>Selected submissions will be introduced in this gallery.</p></div></section></main><footer><div>© 2026 TextImg</div><div style="margin-top:7px"><a href="/">Editor</a><a href="/guides/">Guides</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="mailto:textimgnet@gmail.com">Contact</a></div></footer></div>
+<div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
 <script>
 function toggleLanguage(){
   const english=document.body.classList.toggle('is-en');
@@ -153,5 +159,33 @@ function toggleLanguage(){
   document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
   document.title=english?"Gallery | TextImg":"ギャラリー | TextImg";
 }
-</script></body>
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var b = slot.querySelector('div[id^="admax-banner-"]');
+    if (!b) { return false; }
+    return b.children.length > 0;
+  }
+  function check() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      var fb = slots[i].querySelector('.admax-fallback');
+      if (fb) { fb.style.display = hasAd(slots[i]) ? 'none' : 'block'; }
+    }
+  }
+  window.addEventListener('load', function () {
+    setTimeout(check, 2500);
+    setTimeout(check, 5000);
+    setTimeout(check, 9000);
+  });
+})();
+</script>
+</body>
 </html>

@@ -79,11 +79,45 @@ body.is-en .lang-en{display:block}
 <h2>What the settings do</h2><ul><li><strong>Key color:</strong> The color used as the transparency target. Sample it from the preview, use the color picker, or enter a Hex value.</li><li><strong>Color tolerance:</strong> Controls how different a pixel can be from the key color and still become transparent. Higher values affect a wider range.</li><li><strong>Edge softness:</strong> Smooths the transition between transparent and visible pixels. Use it to refine edges around hair and outlines.</li></ul>
 <h2>Tips for cleaner results</h2><ul><li>Use images where the subject and background have clearly different colors.</li><li>Start with a low tolerance and increase it gradually to remove remaining background areas.</li><li>If parts of the subject become transparent, reduce the tolerance or choose a more suitable key color.</li><li>Chroma key works by color similarity. If the subject contains the same color as the background, those areas may also become transparent.</li></ul>
 <p class="note">Chroma Key is applied to each image layer independently. Choose PNG in the Export tab to retain transparent pixels.</p><p><a class="cta" href="/">Create with TextImg →</a></p></main>
-<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a></footer></div><script>
+<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a></footer></div><div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
+<script>
 function toggleLanguage(){
  const english=document.body.classList.toggle('is-en');
  document.documentElement.lang=english?'en':'ja';
  document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
  document.title=english?'How to Remove an Image Background with Chroma Key | TextImg Guide':'クロマキーで画像の背景を透明にする方法 | TextImg ガイド';
 }
-</script></body></html>
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var b = slot.querySelector('div[id^="admax-banner-"]');
+    if (!b) { return false; }
+    return b.children.length > 0;
+  }
+  function check() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      var fb = slots[i].querySelector('.admax-fallback');
+      if (fb) { fb.style.display = hasAd(slots[i]) ? 'none' : 'block'; }
+    }
+  }
+  window.addEventListener('load', function () {
+    setTimeout(check, 2500);
+    setTimeout(check, 5000);
+    setTimeout(check, 9000);
+  });
+})();
+</script>
+</body></html>

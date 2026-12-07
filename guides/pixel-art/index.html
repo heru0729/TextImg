@@ -73,6 +73,12 @@ body.is-en .lang-en{display:block}
 <footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a></footer>
 </div>
 <div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header><main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Create Pixel Art with Dot Mode</h1><p class="lead">Use a Dot layer to draw pixel art by choosing a grid size, dot color, and grid visibility.</p><h2>Steps</h2><div class="steps"><div class="step"><div><h3>Add a Dot layer</h3><p>In the Layers tab, select “＋ Dot”. The Dot Mode controls will appear for the new layer.</p></div></div><div class="step"><div><h3>Set the grid size</h3><p>Use the Grid size slider to choose cell dimensions from 4 to 64 pixels. Smaller values create finer details; larger values create bigger blocks.</p></div></div><div class="step"><div><h3>Choose a color</h3><p>Select a color using Dot color. Toggle Show grid to show or hide the grid lines.</p></div></div><div class="step"><div><h3>Draw on the canvas</h3><p>Click a cell in the preview to draw a dot. Click the same cell again to erase it.</p></div></div><div class="step"><div><h3>Save your image</h3><p>Open the Export tab, choose PNG, JPEG, or WebP, and click Save.</p></div></div></div><p class="note">To remove all dots from the selected layer, use “Clear dots” in Dot Mode.</p><h2>Tips for cleaner pixel art</h2><ul><li>Choose your canvas dimensions before you start drawing.</li><li>Draw the outline first, then fill the interior areas.</li><li>Use a smaller Grid size when you need fine details.</li></ul><p><a class="cta" href="/">Create with TextImg →</a></p></main><footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a></footer></div>
+<div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
 <script>
 function toggleLanguage(){
   const english=document.body.classList.toggle('is-en');
@@ -80,4 +86,32 @@ function toggleLanguage(){
   document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
   document.title=english?"How to Create Pixel Art | TextImg Guide":"Dot Modeでドット絵を作る方法 | TextImg ガイド";
 }
-</script></body></html>
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var b = slot.querySelector('div[id^="admax-banner-"]');
+    if (!b) { return false; }
+    return b.children.length > 0;
+  }
+  function check() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      var fb = slots[i].querySelector('.admax-fallback');
+      if (fb) { fb.style.display = hasAd(slots[i]) ? 'none' : 'block'; }
+    }
+  }
+  window.addEventListener('load', function () {
+    setTimeout(check, 2500);
+    setTimeout(check, 5000);
+    setTimeout(check, 9000);
+  });
+})();
+</script>
+</body></html>
