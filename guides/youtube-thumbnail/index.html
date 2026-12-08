@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTubeサムネイルの作り方 | TextImg ガイド</title>
+<meta name="description" content="TextImgで目立つYouTubeサムネイルを作る方法を解説します。1280×720のサイズ設定、大きな文字、縁取りと影でクリックされるサムネイルに仕上げます。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://textimg.net/guides/youtube-thumbnail/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TextImg">
+<meta property="og:title" content="YouTubeサムネイルの作り方 | TextImg">
+<meta property="og:description" content="TextImgで、短く大きな文字と縁取り・影のエフェクトを使って、クリックされるYouTubeサムネイルを作る手順を解説します。">
+<meta property="og:url" content="https://textimg.net/guides/youtube-thumbnail/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#222;--border:#2e2e2e;--text:#e8e8e8;--muted:#aaa;--accent:#d4ff00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 'Noto Sans JP',sans-serif}
+a{color:var(--accent)}
+.site-header{border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:22px 'Dela Gothic One',sans-serif;color:var(--accent);text-decoration:none;letter-spacing:.04em}
+.header-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.header-links a{color:var(--muted);text-decoration:none}
+.header-links a:hover{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:44px 22px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 14px}
+h2{font-size:23px;margin:42px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;margin:22px 0 7px}
+p,li{color:var(--muted)}
+.lead{font-size:17px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{display:block;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h2{font-size:17px;border:0;padding:0;margin:0 0 7px;color:var(--text)}
+.card p{font-size:13px;margin:0}
+.meta{font-size:12px;color:var(--accent);margin-bottom:8px}
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:9px}
+.step:before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;font-weight:800}
+.step h3{margin:0 0 4px}
+.step p{margin:0}
+.note{padding:14px 16px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.toc a{padding:5px 12px;border:1px solid var(--border);border-radius:20px;text-decoration:none;font-size:13px}
+.cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="admax-slot admax-slot-top" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/e481ca88b2e36098fbf366cf4ca59107"></script>
+<!-- admax -->
+</div>
+<div class="lang-ja"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>目立つYouTubeサムネイルの作り方</h1><p class="lead">TextImgで、思わずクリックしたくなるYouTubeサムネイルを作る手順を解説します。サイズプリセットで1280×720を用意し、短く大きな文字と縁取り・影のエフェクトで、スマホの一覧でも読めるサムネイルに仕上げます。</p>
+<h2>作成手順</h2><div class="steps">
+<div class="step"><div><h3>サイズを1280×720にする</h3><p>TextImgのサイズプリセットから、YouTubeサムネイルの標準サイズ1280×720（16:9）を選びます。</p></div></div>
+<div class="step"><div><h3>背景を用意する</h3><p>画像レイヤーで動画の1シーンや写真を追加します。写真がない場合は、背景色やグラデーションだけでも十分目立ちます。</p></div></div>
+<div class="step"><div><h3>文字を短く、大きく入れる</h3><p>テキストレイヤーを追加し、伝えたい言葉を絞って大きく配置します。文字数の目安は12文字程度。動画タイトルの繰り返しではなく、興味を引く一言にします。</p></div></div>
+<div class="step"><div><h3>縁取りと影で読みやすくする</h3><p>文字に太めの縁取りと影を付けると、背景が写真でも文字が浮き上がります。色は全体で3色以内に絞ると締まります。詳しくは<a href="/guides/text-effects/">文字エフェクトのガイド</a>へ。</p></div></div>
+<div class="step"><div><h3>書き出してアップロードする</h3><p>ExportタブでPNG形式で保存し、YouTube Studioの「カスタムサムネイル」からアップロードします。</p></div></div></div>
+<h2>サムネイルの基本仕様</h2><ul><li><strong>サイズ：</strong>1280×720ピクセル（16:9）。幅640ピクセル以上が必須です。</li><li><strong>ファイル形式：</strong>PNG、JPGなど。ファイルサイズは2MB以内が目安です。</li><li><strong>右下の注意：</strong>再生画面では右下に動画の長さが重なって表示されるため、大事な文字や顔は置かないようにします。</li></ul>
+<h2>クリックされるコツ</h2><ul><li>文字は少なく、大きく。スマホの小さい一覧で読めなければ意味がありません。</li><li>伝えたいことは1つに絞ります。要素を増やすほど、どれも目立たなくなります。</li><li>人物の写真は<a href="/guides/chroma-key/">クロマキーで背景を透明</a>にしてから重ねると、文字と組み合わせやすくなります。</li><li>作ったデザインはプロジェクトとして保存でき、次回のサムネイル作りの土台にできます（<a href="/guides/templates-projects/">テンプレートとプロジェクト保存のガイド</a>）。</li></ul>
+<p class="note">サムネイルは動画の「顔」です。派手さよりも、縮小表示で文字が読めるかどうかを基準に仕上げましょう。</p><p><a class="cta" href="/">TextImgで作成する →</a></p></main>
+<footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a></footer></div><div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Make a YouTube Thumbnail That Stands Out</h1><p class="lead">Learn how to build a clickable YouTube thumbnail in TextImg. Start from the 1280×720 size preset, add short, large text, and finish with outlines and shadows so it stays readable in small mobile feeds.</p>
+<h2>Steps</h2><div class="steps">
+<div class="step"><div><h3>Set the size to 1280×720</h3><p>Choose the standard YouTube thumbnail size, 1280×720 (16:9), from TextImg's size presets.</p></div></div>
+<div class="step"><div><h3>Prepare the background</h3><p>Add a still from your video or a photo as an image layer. A plain background color or gradient also works well.</p></div></div>
+<div class="step"><div><h3>Add short, large text</h3><p>Add a text layer and keep the wording tight — around a dozen characters is a good target. Use a hook, not a repeat of the video title.</p></div></div>
+<div class="step"><div><h3>Make it readable with outline and shadow</h3><p>A thick outline and a drop shadow lift the text off busy photo backgrounds. Keep the whole design to three colors or fewer. See the <a href="/guides/text-effects/">text effects guide</a> for details.</p></div></div>
+<div class="step"><div><h3>Export and upload</h3><p>Export as PNG from the Export tab, then upload it as a custom thumbnail in YouTube Studio.</p></div></div></div>
+<h2>Thumbnail basics</h2><ul><li><strong>Size:</strong> 1280×720 pixels (16:9). The width must be at least 640 pixels.</li><li><strong>Format:</strong> PNG or JPG. Keep the file under 2 MB.</li><li><strong>Bottom-right corner:</strong> YouTube overlays the video duration there, so keep important text and faces away from it.</li></ul>
+<h2>Tips for more clicks</h2><ul><li>Use fewer, larger words. If it is not readable at small sizes, it does not work as a thumbnail.</li><li>Communicate one idea only. The more elements you add, the less any of them stands out.</li><li>Cut out a person with <a href="/guides/chroma-key/">chroma key</a> and composite them over the background to combine faces with text.</li><li>Save the design as a project so the next thumbnail can start from it (see <a href="/guides/templates-projects/">templates and project files</a>).</li></ul>
+<p class="note">A thumbnail is the face of your video. Judge the design by whether the text is readable at small sizes, not by how flashy it looks up close.</p><p><a class="cta" href="/">Create with TextImg →</a></p></main>
+<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a></footer></div><div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
+<script>
+function toggleLanguage(){
+ const english=document.body.classList.toggle('is-en');
+ document.documentElement.lang=english?'en':'ja';
+ document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+ document.title=english?'How to Make a YouTube Thumbnail That Stands Out | TextImg Guide':'YouTubeサムネイルの作り方 | TextImg ガイド';
+}
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-slot { max-width: 100%; }
+.admax-slot-top { min-height: 50px; }
+@media (min-width: 768px) { .admax-slot-top { min-height: 90px; } }
+.admax-slot div[id^="admax-banner-"] { margin: 0 auto; max-width: 100%; overflow: hidden; }
+.admax-slot div[id^="admax-banner-"] img, .admax-slot div[id^="admax-banner-"] iframe { max-width: 100%; }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var kids = slot.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT') { continue; }
+      if (el.classList && el.classList.contains('admax-fallback')) { continue; }
+      if (el.offsetHeight > 0) { return true; }
+      if (el.querySelector && el.querySelector('iframe,img,ins,object,embed,video')) { return true; }
+    }
+    return false;
+  }
+  function syncSlot(slot) {
+    var fb = slot.querySelector('.admax-fallback');
+    if (fb && hasAd(slot) && fb.style.display !== 'none') { fb.style.display = 'none'; }
+  }
+  function init() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      (function (slot) {
+        if (!slot.querySelector('.admax-fallback')) { return; }
+        new MutationObserver(function () { syncSlot(slot); }).observe(slot, { childList: true, subtree: true, attributes: true });
+        syncSlot(slot);
+      })(slots[i]);
+    }
+    var elapsed = 0;
+    var timer = setInterval(function () {
+      elapsed += 3000;
+      var slots = document.querySelectorAll('.admax-slot');
+      for (var i = 0; i < slots.length; i++) {
+        var fb = slots[i].querySelector('.admax-fallback');
+        if (!fb) { continue; }
+        if (hasAd(slots[i])) {
+          if (fb.style.display !== 'none') { fb.style.display = 'none'; }
+        } else if (elapsed >= 21000) {
+          if (fb.style.display !== 'block') { fb.style.display = 'block'; }
+        }
+      }
+      if (elapsed >= 180000) { clearInterval(timer); }
+    }, 3000);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body></html>
