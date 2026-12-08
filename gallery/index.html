@@ -83,7 +83,14 @@ body.is-en .lang-en{display:block}
 .lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
 </style>
 </head>
-<body><div class="lang-ja">
+<body>
+<div class="admax-slot admax-slot-top" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/0fc0ef8d40d2001dbfd59a4f66f76641"></script>
+<!-- admax -->
+</div>
+<div class="lang-ja">
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">TextImg</a>
@@ -163,6 +170,8 @@ function toggleLanguage(){
 .admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
 @media (max-width: 767px) { .admax-fallback { width: 320px; } }
 .admax-slot { max-width: 100%; }
+.admax-slot-top { min-height: 50px; }
+@media (min-width: 768px) { .admax-slot-top { min-height: 90px; } }
 .admax-slot div[id^="admax-banner-"] { margin: 0 auto; max-width: 100%; overflow: hidden; }
 .admax-slot div[id^="admax-banner-"] img, .admax-slot div[id^="admax-banner-"] iframe { max-width: 100%; }
 .admax-fallback .fb-ja { display: none; }

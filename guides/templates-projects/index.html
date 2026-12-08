@@ -32,6 +32,12 @@ footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:v
 </style>
 </head>
 <body>
+<div class="admax-slot admax-slot-top" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/e481ca88b2e36098fbf366cf4ca59107"></script>
+<!-- admax -->
+</div>
 <div class="lang-ja">
 <header class="site-header"><a class="brand" href="/">TextImg</a><nav class="nav"><a href="/">エディター</a><a href="/guides/">ガイド一覧</a><a href="/gallery/">ギャラリー</a><button class="lang-toggle" onclick="toggleLanguage()" type="button">English</button></nav></header>
 <main><div class="eyebrow">WORKFLOW GUIDE</div><h1>テンプレート・プロジェクト保存・書き出し設定</h1><p class="lead">用途に合ったデザインの開始方法、SNS向け画像サイズの設定、編集データの保存と復元を説明します。</p>
@@ -94,6 +100,8 @@ function toggleLanguage(){
 .admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
 @media (max-width: 767px) { .admax-fallback { width: 320px; } }
 .admax-slot { max-width: 100%; }
+.admax-slot-top { min-height: 50px; }
+@media (min-width: 768px) { .admax-slot-top { min-height: 90px; } }
 .admax-slot div[id^="admax-banner-"] { margin: 0 auto; max-width: 100%; overflow: hidden; }
 .admax-slot div[id^="admax-banner-"] img, .admax-slot div[id^="admax-banner-"] iframe { max-width: 100%; }
 .admax-fallback .fb-ja { display: none; }
