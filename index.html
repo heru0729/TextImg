@@ -361,6 +361,15 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
       <button onclick="addLayer('stamp')" id="btnAddStamp">＋ Emoji</button>
       <button onclick="addLayer('image')" id="btnAddImg">＋ Image</button>
     </div>
+    <div class="voice-box" style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:8px">
+      <button id="btnVoice" class="smb" style="width:100%;padding:7px 8px;font-size:12px" onclick="toggleVoiceRec()">🎤 Voice</button>
+      <div style="margin-top:6px">
+        <label id="lVoiceKey" style="font-size:11px;color:var(--muted)">AmiVoice APPKEY</label>
+        <input type="password" id="voiceKey" autocomplete="off" placeholder="APPKEY" style="width:100%;box-sizing:border-box">
+      </div>
+      <div id="voiceStatus" style="font-size:11px;color:var(--muted);margin-top:4px;min-height:14px"></div>
+      <div id="lVoiceHelp" style="font-size:10px;color:var(--muted)">Speak and add text by voice. Your APPKEY is stored only in this browser.</div>
+    </div>
     <button class="special-5000" onclick="addLayer('5000')" id="bL5k">
       <span class="special-5000-icon" aria-hidden="true">💴</span>
       <span class="special-5000-copy"><strong id="l5kTitle">5000兆円ジェネレーター</strong><small id="l5kDesc">定番ミーム画像をすぐに作成</small></span>
@@ -1112,6 +1121,7 @@ const L={
     hSub:'Text Image Generator',aboutBtn:'About',xLbl:'Share',galleryNav:'Gallery',
     tabLayer:'Layers',tabBg:'Background',tabCanvas:'Canvas',tabExport:'Export',
     btnAddText:'＋ Text',btnAddDot:'＋ Dot',btnAddStamp:'＋ Emoji',btnAddImg:'＋ Image',
+    btnVoice:'🎤 Voice',lVoiceKey:'AmiVoice APPKEY',lVoiceHelp:'Speak and add text by voice. Your APPKEY is stored only in this browser.',
     l5kTitle:'5000 Choyen Generator',l5kDesc:'Create the classic meme image instantly',
     sTxt:'Text',sFont:'Font',lCF:'Upload font (.ttf/.otf/.woff)',lFS:'Size',lLH:'Line height',lLS:'Letter spacing',lRot:'Rotation',lTOp:'Opacity',
     sAlign:'Alignment',lHA:'Horizontal',lVA:'Vertical',lPos:'Position (px)',lCP:'Enable drag',
@@ -1153,6 +1163,7 @@ const L={
     hSub:'テキスト画像ジェネレーター',aboutBtn:'About',xLbl:'シェア',galleryNav:'ギャラリー',
     tabLayer:'レイヤー',tabBg:'背景',tabCanvas:'キャンバス',tabExport:'書き出し',
     btnAddText:'＋ テキスト',btnAddDot:'＋ ドット',btnAddStamp:'＋ 絵文字',btnAddImg:'＋ 画像',
+    btnVoice:'🎤 声で文字入れ',lVoiceKey:'AmiVoice APPKEY',lVoiceHelp:'声で話してテキストを追加できます。APPKEYはこのブラウザ内にのみ保存されます。',
     l5kTitle:'5000兆円ジェネレーター',l5kDesc:'定番ミーム画像をすぐに作成',
     sTxt:'テキスト',sFont:'フォント',lCF:'フォントをアップロード (.ttf/.otf/.woff)',lFS:'サイズ',lLH:'行間',lLS:'文字間隔',lRot:'回転',lTOp:'不透明度',
     sAlign:'配置',lHA:'水平',lVA:'垂直',lPos:'位置 (px)',lCP:'ドラッグで移動',
@@ -2520,6 +2531,108 @@ html[lang="ja"] .admax-fallback .fb-en { display: none; }
     }, 3000);
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+<script>
+// Voice text input (AmiVoice API, bring your own APPKEY)
+(function(){
+  const KEY_STORE='ti_amivoice_key';
+  const MAX_SEC=60;
+  let rec=null; // {stream,ctx,node,src,chunks,timer,tick,startedAt}
+  const $=id=>document.getElementById(id);
+  const tr=(ja,en)=>lang==='ja'?ja:en;
+  function setStatus(msg){const el=$('voiceStatus');if(el)el.textContent=msg||'';}
+  function setBtn(){
+    const b=$('btnVoice');if(!b)return;
+    if(rec){const s=Math.floor((Date.now()-rec.startedAt)/1000);b.textContent='⏹ '+tr('停止','Stop')+' ('+s+'s)';b.style.borderColor='#e5484d';b.style.color='#e5484d';}
+    else{b.textContent=tl('btnVoice');b.style.borderColor='';b.style.color='';}
+  }
+  window.addEventListener('ti-lang-change',setBtn);
+  const keyInput=$('voiceKey');
+  if(keyInput){
+    try{keyInput.value=localStorage.getItem(KEY_STORE)||'';}catch(e){}
+    keyInput.addEventListener('input',()=>{try{localStorage.setItem(KEY_STORE,keyInput.value.trim());}catch(e){}});
+  }
+  function downsampleTo16k(samples,inputRate){
+    if(inputRate===16000)return samples;
+    const ratio=inputRate/16000;
+    const outLen=Math.floor(samples.length/ratio);
+    const out=new Float32Array(outLen);
+    for(let i=0;i<outLen;i++){
+      const pos=i*ratio,idx=Math.floor(pos),frac=pos-idx;
+      const a=samples[idx]||0,b=samples[idx+1]!==undefined?samples[idx+1]:a;
+      out[i]=a+(b-a)*frac;
+    }
+    return out;
+  }
+  function encodeWav16k(samples){
+    const buf=new ArrayBuffer(44+samples.length*2);
+    const v=new DataView(buf);
+    const wstr=(off,s)=>{for(let i=0;i<s.length;i++)v.setUint8(off+i,s.charCodeAt(i));};
+    wstr(0,'RIFF');v.setUint32(4,36+samples.length*2,true);wstr(8,'WAVE');
+    wstr(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+    v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+    wstr(36,'data');v.setUint32(40,samples.length*2,true);
+    for(let i=0;i<samples.length;i++){
+      const s=Math.max(-1,Math.min(1,samples[i]));
+      v.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true);
+    }
+    return new Blob([buf],{type:'audio/wav'});
+  }
+  async function startRec(){
+    const key=(keyInput?keyInput.value:'').trim();
+    if(!key){setStatus(tr('先にAmiVoice APPKEYを入力してください','Enter your AmiVoice APPKEY first'));if(keyInput)keyInput.focus();return;}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setStatus(tr('このブラウザはマイク録音に対応していません','Microphone recording is not supported in this browser'));return;}
+    let stream;
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}
+    catch(e){setStatus(tr('マイクの使用が許可されませんでした','Microphone permission was denied'));return;}
+    const AC=window.AudioContext||window.webkitAudioContext;
+    const ctx=new AC();
+    const src=ctx.createMediaStreamSource(stream);
+    const node=ctx.createScriptProcessor(4096,1,1);
+    const chunks=[];
+    node.onaudioprocess=e=>{chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));};
+    src.connect(node);node.connect(ctx.destination);
+    rec={stream,ctx,node,src,chunks,startedAt:Date.now(),timer:null,tick:null};
+    rec.timer=setTimeout(()=>{if(rec)stopRec();},MAX_SEC*1000);
+    rec.tick=setInterval(setBtn,500);
+    setStatus(tr('録音中… もう一度押すと停止して文字起こしします（最大60秒）','Recording... press again to stop and transcribe (max 60s)'));
+    setBtn();
+  }
+  async function stopRec(){
+    if(!rec)return;
+    const r=rec;rec=null;
+    clearTimeout(r.timer);clearInterval(r.tick);
+    try{r.node.disconnect();r.src.disconnect();}catch(e){}
+    r.stream.getTracks().forEach(t=>t.stop());
+    const inputRate=r.ctx.sampleRate;
+    try{await r.ctx.close();}catch(e){}
+    setBtn();
+    const total=r.chunks.reduce((n,c)=>n+c.length,0);
+    if(total<inputRate*0.3){setStatus(tr('録音が短すぎます','Recording too short'));return;}
+    const merged=new Float32Array(total);
+    let off=0;for(const c of r.chunks){merged.set(c,off);off+=c.length;}
+    const wav=encodeWav16k(downsampleTo16k(merged,inputRate));
+    const key=(keyInput?keyInput.value:'').trim();
+    const fd=new FormData();
+    fd.append('u',key);
+    fd.append('d','-a-general');
+    fd.append('a',wav,'voice.wav');
+    setStatus(tr('文字起こし中…','Transcribing...'));
+    let res;
+    try{
+      const resp=await fetch('https://acp-api.amivoice.com/v1/recognize',{method:'POST',body:fd});
+      res=await resp.json();
+    }catch(e){setStatus(tr('通信エラーが発生しました','Network error'));return;}
+    if(!res||res.code!==''){setStatus(tr('認識エラー','Recognition error')+(res&&res.code?' ('+res.code+')':''));return;}
+    const text=(res.text||'').trim();
+    if(!text){setStatus(tr('音声を認識できませんでした','Could not recognize speech'));return;}
+    addLayer('text');
+    const l=selLayer();
+    if(l){l.text=text;rebuildAll();saveState();}
+    setStatus(tr('追加しました: ','Added: ')+text);
+  }
+  window.toggleVoiceRec=function(){if(rec)stopRec();else startRec();};
 })();
 </script>
 </body>
