@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
 <!-- Primary SEO -->
 <title>TextImg — Free Text Image Generator Online | Fonts, Effects & Layers</title>
@@ -117,7 +117,7 @@
     {"@type":"Question","name":"What is the difference between PNG and JPEG?","acceptedAnswer":{"@type":"Answer","text":"PNG is lossless and supports transparency. JPEG is lossy with smaller file sizes but no transparency support."}},
     {"@type":"Question","name":"What is WebP?","acceptedAnswer":{"@type":"Answer","text":"A modern image format by Google offering smaller file sizes than PNG while maintaining quality."}},
     {"@type":"Question","name":"Can I export high-resolution images?","acceptedAnswer":{"@type":"Answer","text":"Yes, canvas size can be set up to 4000x4000px. PNG export is lossless."}},
-    {"@type":"Question","name":"Is my data sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No, all processing runs in your browser. Uploaded images and fonts never leave your device."}},
+    {"@type":"Question","name":"Is my data sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No, all processing runs in your browser and uploaded images and fonts never leave your device. The one exception is voice input, which sends your recorded audio to AmiVoice using your own API key stored only in this browser."}},
     {"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Most features work offline once the page loads. Google Fonts and the 5000 Choyen mode require a connection."}},
     {"@type":"Question","name":"Can I use custom fonts?","acceptedAnswer":{"@type":"Answer","text":"Yes, upload .ttf, .otf, .woff, or .woff2 files. Processed entirely in-browser."}},
     {"@type":"Question","name":"Can I export with a transparent background?","acceptedAnswer":{"@type":"Answer","text":"Yes, select None in the Background tab and export as PNG."}},
@@ -173,15 +173,42 @@ header span{color:var(--muted);font-size:11px;white-space:nowrap}
   .main{flex-direction:column;flex:1;overflow:hidden;min-height:0}
   .pv{order:-1;flex:0 0 38svh;border-bottom:1px solid var(--border)}
   .sb{order:1;width:100%;flex:1;border-right:none;overflow-y:auto;min-height:0}
+  .admax-slot-top{margin:6px auto!important}
+  .sb-tab{min-height:44px;font-size:13px}
+  .sb-panel{overscroll-behavior:contain;padding:12px;gap:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .layer-add-row button{min-height:44px;font-size:13px}
+  .smb{min-height:44px;font-size:13px;padding:8px 12px}
+  .ab,.fb{min-height:44px}
+  .ach{min-height:44px}
+  .layer-item{min-height:44px}
+  .layer-name{font-size:13px}
+  .layer-vis{padding:8px 10px;font-size:16px}
+  .sw{width:40px;height:40px}
+  .ck input[type=checkbox],.acl input[type=checkbox]{width:20px;height:20px}
+  input[type=range]{height:32px}
+  textarea,select,input[type=number],input[type=text],input[type=password]{font-size:16px}
+  label{font-size:12px}
+  .sec{font-size:11px}
+  #btnVoice{min-height:48px;font-size:14px!important}
+  #voiceStatus{font-size:12px!important}
+  #lVoiceHelp{font-size:12px!important}
+  .ht,.si{display:none}
+  .zh button{padding:8px 10px;font-size:18px}
+  .dlb{min-height:48px}
+  .rb{min-height:44px}
+  .action-bar{display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);background:var(--bg);flex-shrink:0}
 }
 .sb-tabs{display:flex;border-bottom:1px solid var(--border);flex-shrink:0}
 .sb-tab{flex:1;padding:8px 4px;font-size:11px;color:var(--muted);cursor:pointer;text-align:center;border:none;background:none;font-family:inherit;transition:all .15s;border-bottom:2px solid transparent}
 .sb-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
 .sb-panel{display:none;flex-direction:column;flex:1;overflow-y:auto;padding:14px;gap:14px}
 .sb-panel.on{display:flex}
+.action-bar{display:none}
+.action-bar button{flex:1;min-height:48px;background:var(--panel);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:14px;cursor:pointer}
+.action-bar .ab-save{background:var(--accent);color:#000;font-weight:700;border-color:var(--accent)}
 .sec{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
-textarea,select,input[type=number],input[type=text]{width:100%;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:inherit;font-size:12px;padding:6px 9px;outline:none;transition:border-color .2s;appearance:none}
+textarea,select,input[type=number],input[type=text],input[type=password]{width:100%;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:inherit;font-size:12px;padding:6px 9px;outline:none;transition:border-color .2s;appearance:none}
 textarea{font-size:13px;padding:9px;resize:vertical;min-height:65px}
 textarea:focus,select:focus,input:focus{border-color:var(--accent)}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
@@ -363,12 +390,12 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
     </div>
     <div class="voice-box" style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:8px">
       <button id="btnVoice" class="smb" style="width:100%;padding:7px 8px;font-size:12px" onclick="toggleVoiceRec()">🎤 Voice</button>
-      <div style="margin-top:6px">
-        <label id="lVoiceKey" style="font-size:11px;color:var(--muted)">AmiVoice APPKEY</label>
-        <input type="password" id="voiceKey" autocomplete="off" placeholder="APPKEY" style="width:100%;box-sizing:border-box">
-      </div>
+      <details id="voiceKeyDetails" style="margin-top:6px">
+        <summary id="lVoiceKey" style="font-size:11px;color:var(--muted);cursor:pointer">AmiVoice APPKEY</summary>
+        <input type="password" id="voiceKey" autocomplete="off" placeholder="APPKEY" style="width:100%;box-sizing:border-box;margin-top:4px">
+        <div id="lVoiceHelp" style="font-size:10px;color:var(--muted);margin-top:4px">Speak and add text by voice. Your APPKEY is stored only in this browser.</div>
+      </details>
       <div id="voiceStatus" style="font-size:11px;color:var(--muted);margin-top:4px;min-height:14px"></div>
-      <div id="lVoiceHelp" style="font-size:10px;color:var(--muted)">Speak and add text by voice. Your APPKEY is stored only in this browser.</div>
     </div>
     <button class="special-5000" onclick="addLayer('5000')" id="bL5k">
       <span class="special-5000-icon" aria-hidden="true">💴</span>
@@ -594,6 +621,11 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
     <hr>
     <div><button class="rb" onclick="resetAll()" id="bRe">↺ Reset all</button><div class="asi" id="asi">Auto-save: idle</div></div>
   </div>
+  <div class="action-bar">
+    <button id="btnUndoM" onclick="undo()">↩ Undo</button>
+    <button id="btnRedoM" onclick="redo()">↪ Redo</button>
+    <button id="btnSaveM" class="ab-save" onclick="doDownload()">⬇ Save</button>
+  </div>
 </aside>
 
 <div class="pv" id="pvArea">
@@ -776,7 +808,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
       </div>
       <div class="faq-cs-item" role="listitem">
         <div class="faq-cs-q" onclick="toggleFaqCs(this)" aria-expanded="false" aria-controls="enfaq8" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')toggleFaqCs(this)">Is my data sent to a server? <span class="arr" aria-hidden="true">▼</span></div>
-        <div class="faq-cs-a" id="enfaq8" role="region">No. All processing runs in your browser. Uploaded images and fonts never leave your device. Settings are saved to browser local storage only.</div>
+        <div class="faq-cs-a" id="enfaq8" role="region">No. All processing runs in your browser, and uploaded images and fonts never leave your device. Settings are saved to browser local storage only. The one exception is voice input: when you use it, your recorded audio is sent to AmiVoice using your own API key, which is stored only in this browser.</div>
       </div>
       <div class="faq-cs-item" role="listitem">
         <div class="faq-cs-q" onclick="toggleFaqCs(this)" aria-expanded="false" aria-controls="enfaq9" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')toggleFaqCs(this)">Does it work offline? <span class="arr" aria-hidden="true">▼</span></div>
@@ -846,6 +878,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
   <div class="cs-inner">
     <h2 id="cs-hist-h">Changelog</h2>
     <div class="history-list" role="list" aria-label="Changelog">
+      <div class="history-item" role="listitem"><span class="history-date">2026-12-11</span><span class="history-desc">Added voice text input powered by AmiVoice API (bring your own API key). Improved smartphone layout with larger tap targets and an always-visible Undo/Redo/Save bar.</span></div>
       <div class="history-item" role="listitem"><span class="history-date">2026-12-04</span><span class="history-desc">Added Chroma Key background removal for image layers, with key color, color tolerance, and edge softness controls. Added bilingual guides and gallery navigation.</span></div>
       <div class="history-item" role="listitem"><span class="history-date">2026-06-27</span><span class="history-desc">Restored full site content on the homepage (About, How to Use, Features, FAQ, Changelog, Site Info) alongside the editor. Added layer mask, letter spacing, text opacity, layer rename, center guide, custom angle gradient, and custom filename to the editor.</span></div>
       <div class="history-item" role="listitem"><span class="history-date">2026-05-24</span><span class="history-desc">Added layer mask (text &amp; image layers). Letter spacing slider. Text layer opacity. Double-click layer rename. Center line guide. Custom angle background gradient. Custom download filename.</span></div>
@@ -889,7 +922,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
     <h2 id="cs-about-h-ja">TextImgとは</h2>
     <p>TextImgは、ブラウザだけで使える無料のテキスト画像ジェネレーターです。インストール不要・アカウント登録不要で、ページを開くだけですぐに作成を始められます。PCでもスマートフォンでも、ブラウザ内ですべての処理が完結します。</p>
     <p>SNS用のテキスト画像、ブログのサムネイル、ミームやプレゼン資料用のユニークな画像——TextImgはそうした場面で活躍します。デザインの専門知識がなくても、直感的な操作で本格的な画像を作成できます。</p>
-    <p>すべての処理はあなたのブラウザ内で行われます。アップロードした画像やフォントがデバイスの外に送信されることはなく、プライバシーが守られます。</p>
+    <p>すべての処理はあなたのブラウザ内で行われます（「声で文字入れ」使用時の音声送信を除く）。アップロードした画像やフォントがデバイスの外に送信されることはなく、プライバシーが守られます。</p>
     <h3>こんな方におすすめ</h3>
     <div class="cs-grid" aria-label="利用シーン">
       <div class="cs-card"><h3>📱 SNS投稿</h3><p>Instagram・X（Twitter）・TikTok向けのサムネイルやテキスト画像を作成。主要サイズのプリセット付きです。</p></div>
@@ -930,6 +963,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
     <ul>
       <li>アップロードした画像・フォントはページ再読み込みで消えます。必要に応じて再アップロードしてください</li>
       <li>5000兆円モードでは入力したテキストが外部API（gsapi.cbrx.io）に送信されます</li>
+      <li>「声で文字入れ」では、録音音声があなた自身のAPIキーでAmiVoiceへ送信されます</li>
       <li>カスタムフォントを商用利用する場合は、フォントのライセンスをご自身でご確認ください</li>
       <li>本サイトはGoogle Analyticsを使用しています</li>
     </ul>
@@ -1000,7 +1034,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
       </div>
       <div class="faq-cs-item" role="listitem">
         <div class="faq-cs-q" onclick="toggleFaqCs(this)" aria-expanded="false" aria-controls="jafaq8" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')toggleFaqCs(this)">データはサーバーに保存されますか？ <span class="arr" aria-hidden="true">▼</span></div>
-        <div class="faq-cs-a" id="jafaq8" role="region">いいえ。すべての処理はブラウザ内で完結します。アップロードした画像・フォントがデバイスの外に出ることはありません。設定はブラウザのローカルストレージにのみ保存されます。</div>
+        <div class="faq-cs-a" id="jafaq8" role="region">いいえ。すべての処理はブラウザ内で完結し、アップロードした画像・フォントがデバイスの外に出ることはありません。設定はブラウザのローカルストレージにのみ保存されます。例外は「声で文字入れ」で、使用時のみ録音音声があなた自身のAmiVoice APIキーでAmiVoiceへ送信されます。APIキーはこのブラウザ内にのみ保存されます。</div>
       </div>
       <div class="faq-cs-item" role="listitem">
         <div class="faq-cs-q" onclick="toggleFaqCs(this)" aria-expanded="false" aria-controls="jafaq9" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')toggleFaqCs(this)">オフラインでも使えますか？ <span class="arr" aria-hidden="true">▼</span></div>
@@ -1070,6 +1104,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
   <div class="cs-inner">
     <h2 id="cs-hist-h-ja">更新履歴</h2>
     <div class="history-list" role="list" aria-label="更新履歴">
+      <div class="history-item" role="listitem"><span class="history-date">2026-12-11</span><span class="history-desc">AmiVoice APIを使った「声で文字入れ」を追加（APIキーは各自で用意）。スマホ表示を改善し、タップしやすいサイズとUndo/Redo/保存の常時表示バーを追加。</span></div>
       <div class="history-item" role="listitem"><span class="history-date">2026-12-04</span><span class="history-desc">画像レイヤーにクロマキー機能を追加。透過色・色の許容範囲・境界のなめらかさを調整可能に。使い方ガイドとギャラリーを英語対応。</span></div>
       <div class="history-item" role="listitem"><span class="history-date">2026-06-27</span><span class="history-desc">トップページの説明コンテンツ（概要・使い方・機能・FAQ・更新履歴・運営情報）をエディターと共に復元。レイヤーマスク・文字間隔・不透明度・レイヤー名変更・中心線ガイド・角度自由グラデーション・ファイル名指定をエディターに追加。</span></div>
       <div class="history-item" role="listitem"><span class="history-date">2026-05-24</span><span class="history-desc">レイヤーマスク機能を追加（テキスト・画像レイヤー対応）。文字間隔スライダー・テキスト不透明度を追加。レイヤー名のダブルクリックリネーム。中心線ガイド。背景グラデーションの角度自由指定。ダウンロードファイル名のカスタム機能。</span></div>
@@ -1121,7 +1156,7 @@ const L={
     hSub:'Text Image Generator',aboutBtn:'About',xLbl:'Share',galleryNav:'Gallery',
     tabLayer:'Layers',tabBg:'Background',tabCanvas:'Canvas',tabExport:'Export',
     btnAddText:'＋ Text',btnAddDot:'＋ Dot',btnAddStamp:'＋ Emoji',btnAddImg:'＋ Image',
-    btnVoice:'🎤 Voice',lVoiceKey:'AmiVoice APPKEY',lVoiceHelp:'Speak and add text by voice. Your APPKEY is stored only in this browser.',
+    btnVoice:'🎤 Voice',lVoiceKey:'AmiVoice APPKEY',btnUndoM:'↩ Undo',btnRedoM:'↪ Redo',btnSaveM:'⬇ Save',lVoiceHelp:'Speak and add text by voice. Your APPKEY is stored only in this browser.',
     l5kTitle:'5000 Choyen Generator',l5kDesc:'Create the classic meme image instantly',
     sTxt:'Text',sFont:'Font',lCF:'Upload font (.ttf/.otf/.woff)',lFS:'Size',lLH:'Line height',lLS:'Letter spacing',lRot:'Rotation',lTOp:'Opacity',
     sAlign:'Alignment',lHA:'Horizontal',lVA:'Vertical',lPos:'Position (px)',lCP:'Enable drag',
@@ -1163,7 +1198,7 @@ const L={
     hSub:'テキスト画像ジェネレーター',aboutBtn:'About',xLbl:'シェア',galleryNav:'ギャラリー',
     tabLayer:'レイヤー',tabBg:'背景',tabCanvas:'キャンバス',tabExport:'書き出し',
     btnAddText:'＋ テキスト',btnAddDot:'＋ ドット',btnAddStamp:'＋ 絵文字',btnAddImg:'＋ 画像',
-    btnVoice:'🎤 声で文字入れ',lVoiceKey:'AmiVoice APPKEY',lVoiceHelp:'声で話してテキストを追加できます。APPKEYはこのブラウザ内にのみ保存されます。',
+    btnVoice:'🎤 声で文字入れ',lVoiceKey:'AmiVoice APPKEY',btnUndoM:'↩ 元に戻す',btnRedoM:'↪ やり直す',btnSaveM:'⬇ 保存',lVoiceHelp:'声で話してテキストを追加できます。APPKEYはこのブラウザ内にのみ保存されます。',
     l5kTitle:'5000兆円ジェネレーター',l5kDesc:'定番ミーム画像をすぐに作成',
     sTxt:'テキスト',sFont:'フォント',lCF:'フォントをアップロード (.ttf/.otf/.woff)',lFS:'サイズ',lLH:'行間',lLS:'文字間隔',lRot:'回転',lTOp:'不透明度',
     sAlign:'配置',lHA:'水平',lVA:'垂直',lPos:'位置 (px)',lCP:'ドラッグで移動',
@@ -2551,6 +2586,7 @@ html[lang="ja"] .admax-fallback .fb-en { display: none; }
   const keyInput=$('voiceKey');
   if(keyInput){
     try{keyInput.value=localStorage.getItem(KEY_STORE)||'';}catch(e){}
+    const kd=$('voiceKeyDetails');if(kd&&!keyInput.value)kd.open=true;
     keyInput.addEventListener('input',()=>{try{localStorage.setItem(KEY_STORE,keyInput.value.trim());}catch(e){}});
   }
   function downsampleTo16k(samples,inputRate){
