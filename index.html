@@ -2233,6 +2233,57 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     else if(e.touches.length!==1){touch5kDrag=null;window.__tiTouch5kDragging=false;}
   },{passive:true});
 
+  // Touch-drag the selected text/stamp/shape layer (mirrors mouse drag; pan otherwise).
+  let touchLayerDrag=null;
+  pvArea.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1||window.__tiTouch5kDragging)return;
+    const l=selLayer();
+    if(!l||!l.visible||l.locked)return;
+    const t=e.touches[0],c=cvC(t);
+    if(l.type==='text'){
+      const p=textAnchor(l);
+      const measure=document.createElement('canvas').getContext('2d');
+      measure.font=`${l.italic?'italic ':''}${l.bold?'bold ':''}${l.fontSize}px ${l.font}`;
+      if(l.letterSp)measure.letterSpacing=l.letterSp+'px';
+      const lines=String(l.text||'').split('\\n');
+      const w=Math.max(...lines.map(line=>measure.measureText(line).width),40);
+      const h=lines.length*l.fontSize*l.lineH;
+      const pad=24/zoom;
+      if(c.x<p.x-pad||c.x>p.x+w+pad||c.y<p.y-pad||c.y>p.y+h+pad)return;
+      touchLayerDrag={id:l.id,kind:'text',x:t.clientX,y:t.clientY,layerX:p.x,layerY:p.y,moved:false};
+    }else if(l.type==='stamp'||l.type==='shape'){
+      const half=(Number(l.size)||100)/2+24/zoom;
+      if(Math.abs(c.x-(Number(l.x)||0))>half||Math.abs(c.y-(Number(l.y)||0))>half)return;
+      touchLayerDrag={id:l.id,kind:l.type,x:t.clientX,y:t.clientY,layerX:Number(l.x)||0,layerY:Number(l.y)||0,moved:false};
+    }else return;
+    window.__tiTouch5kDragging=true;
+  },{passive:true});
+  pvArea.addEventListener('touchmove',e=>{
+    if(!touchLayerDrag||e.touches.length!==1)return;
+    const l=doc.layers.find(x=>x.id===touchLayerDrag.id);
+    if(!l){touchLayerDrag=null;window.__tiTouch5kDragging=false;return;}
+    const t=e.touches[0];
+    const dx=(t.clientX-touchLayerDrag.x)/zoom,dy=(t.clientY-touchLayerDrag.y)/zoom;
+    if(!touchLayerDrag.moved){
+      if(Math.hypot(t.clientX-touchLayerDrag.x,t.clientY-touchLayerDrag.y)<4)return;
+      touchLayerDrag.moved=true;pushUndo();
+      if(touchLayerDrag.kind==='text'){l.customPos=true;const ck=$('cpCk');if(ck)ck.checked=true;}
+    }
+    if(touchLayerDrag.kind==='text'){
+      l.textX=Math.round(touchLayerDrag.layerX+dx);l.textY=Math.round(touchLayerDrag.layerY+dy);
+      $('posX').value=l.textX;$('posY').value=l.textY;
+    }else{
+      l.x=Math.round(touchLayerDrag.layerX+dx);l.y=Math.round(touchLayerDrag.layerY+dy);
+      if(touchLayerDrag.kind==='stamp'){$('stX').value=l.x;$('stY').value=l.y;}
+    }
+    render();
+  },{passive:true});
+  pvArea.addEventListener('touchend',e=>{
+    if(!touchLayerDrag)return;
+    if(e.touches.length===0){const moved=touchLayerDrag.moved;touchLayerDrag=null;window.__tiTouch5kDragging=false;if(moved){saveState();rebuildAll();}}
+    else if(e.touches.length!==1){touchLayerDrag=null;window.__tiTouch5kDragging=false;}
+  },{passive:true});
+
   // Dragging a selected group moves all movable members together. Locked layers never move.
   let groupDrag=null;
   canvas.addEventListener('mousedown',e=>{
