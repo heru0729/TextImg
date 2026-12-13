@@ -117,7 +117,7 @@
     {"@type":"Question","name":"What is the difference between PNG and JPEG?","acceptedAnswer":{"@type":"Answer","text":"PNG is lossless and supports transparency. JPEG is lossy with smaller file sizes but no transparency support."}},
     {"@type":"Question","name":"What is WebP?","acceptedAnswer":{"@type":"Answer","text":"A modern image format by Google offering smaller file sizes than PNG while maintaining quality."}},
     {"@type":"Question","name":"Can I export high-resolution images?","acceptedAnswer":{"@type":"Answer","text":"Yes, canvas size can be set up to 4000x4000px. PNG export is lossless."}},
-    {"@type":"Question","name":"Is my data sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No, all processing runs in your browser and uploaded images and fonts never leave your device. The one exception is voice input, which sends your recorded audio to AmiVoice using your own API key stored only in this browser."}},
+    {"@type":"Question","name":"Is my data sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No, all processing runs in your browser and uploaded images and fonts never leave your device. The one exception is voice input, which sends your recorded audio to AmiVoice for speech recognition."}},
     {"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Most features work offline once the page loads. Google Fonts and the 5000 Choyen mode require a connection."}},
     {"@type":"Question","name":"Can I use custom fonts?","acceptedAnswer":{"@type":"Answer","text":"Yes, upload .ttf, .otf, .woff, or .woff2 files. Processed entirely in-browser."}},
     {"@type":"Question","name":"Can I export with a transparent background?","acceptedAnswer":{"@type":"Answer","text":"Yes, select None in the Background tab and export as PNG."}},
@@ -808,7 +808,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
       </div>
       <div class="faq-cs-item" role="listitem">
         <div class="faq-cs-q" onclick="toggleFaqCs(this)" aria-expanded="false" aria-controls="enfaq8" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')toggleFaqCs(this)">Is my data sent to a server? <span class="arr" aria-hidden="true">▼</span></div>
-        <div class="faq-cs-a" id="enfaq8" role="region">No. All processing runs in your browser, and uploaded images and fonts never leave your device. Settings are saved to browser local storage only. The one exception is voice input: when you use it, your recorded audio is sent to AmiVoice using your own API key, which is stored only in this browser.</div>
+        <div class="faq-cs-a" id="enfaq8" role="region">No. All processing runs in your browser, and uploaded images and fonts never leave your device. Settings are saved to browser local storage only. The one exception is voice input: when you use it, your recorded audio is sent to AmiVoice for speech recognition.</div>
       </div>
       <div class="faq-cs-item" role="listitem">
         <div class="faq-cs-q" onclick="toggleFaqCs(this)" aria-expanded="false" aria-controls="enfaq9" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')toggleFaqCs(this)">Does it work offline? <span class="arr" aria-hidden="true">▼</span></div>
@@ -963,7 +963,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
     <ul>
       <li>アップロードした画像・フォントはページ再読み込みで消えます。必要に応じて再アップロードしてください</li>
       <li>5000兆円モードでは入力したテキストが外部API（gsapi.cbrx.io）に送信されます</li>
-      <li>「声で文字入れ」では、録音音声があなた自身のAPIキーでAmiVoiceへ送信されます</li>
+      <li>「声で文字入れ」では、録音音声が音声認識のためAmiVoiceへ送信されます</li>
       <li>カスタムフォントを商用利用する場合は、フォントのライセンスをご自身でご確認ください</li>
       <li>本サイトはGoogle Analyticsを使用しています</li>
     </ul>
@@ -1034,7 +1034,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;
       </div>
       <div class="faq-cs-item" role="listitem">
         <div class="faq-cs-q" onclick="toggleFaqCs(this)" aria-expanded="false" aria-controls="jafaq8" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')toggleFaqCs(this)">データはサーバーに保存されますか？ <span class="arr" aria-hidden="true">▼</span></div>
-        <div class="faq-cs-a" id="jafaq8" role="region">いいえ。すべての処理はブラウザ内で完結し、アップロードした画像・フォントがデバイスの外に出ることはありません。設定はブラウザのローカルストレージにのみ保存されます。例外は「声で文字入れ」で、使用時のみ録音音声があなた自身のAmiVoice APIキーでAmiVoiceへ送信されます。APIキーはこのブラウザ内にのみ保存されます。</div>
+        <div class="faq-cs-a" id="jafaq8" role="region">いいえ。すべての処理はブラウザ内で完結し、アップロードした画像・フォントがデバイスの外に出ることはありません。設定はブラウザのローカルストレージにのみ保存されます。例外は「声で文字入れ」で、使用時のみ録音音声が音声認識のためAmiVoiceへ送信されます。</div>
       </div>
       <div class="faq-cs-item" role="listitem">
         <div class="faq-cs-q" onclick="toggleFaqCs(this)" aria-expanded="false" aria-controls="jafaq9" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')toggleFaqCs(this)">オフラインでも使えますか？ <span class="arr" aria-hidden="true">▼</span></div>
@@ -1156,7 +1156,7 @@ const L={
     hSub:'Text Image Generator',aboutBtn:'About',xLbl:'Share',galleryNav:'Gallery',
     tabLayer:'Layers',tabBg:'Background',tabCanvas:'Canvas',tabExport:'Export',
     btnAddText:'＋ Text',btnAddDot:'＋ Dot',btnAddStamp:'＋ Emoji',btnAddImg:'＋ Image',
-    btnVoice:'🎤 Voice',lVoiceKey:'AmiVoice APPKEY',btnUndoM:'↩ Undo',btnRedoM:'↪ Redo',btnSaveM:'⬇ Save',lVoiceHelp:'Speak and add text by voice. Your APPKEY is stored only in this browser.',
+    btnVoice:'🎤 Voice',lVoiceKey:'AmiVoice APPKEY',btnUndoM:'↩ Undo',btnRedoM:'↪ Redo',btnSaveM:'⬇ Save',lVoiceHelp:'Speak and add text by voice.',
     l5kTitle:'5000 Choyen Generator',l5kDesc:'Create the classic meme image instantly',
     sTxt:'Text',sFont:'Font',lCF:'Upload font (.ttf/.otf/.woff)',lFS:'Size',lLH:'Line height',lLS:'Letter spacing',lRot:'Rotation',lTOp:'Opacity',
     sAlign:'Alignment',lHA:'Horizontal',lVA:'Vertical',lPos:'Position (px)',lCP:'Enable drag',
@@ -1198,7 +1198,7 @@ const L={
     hSub:'テキスト画像ジェネレーター',aboutBtn:'About',xLbl:'シェア',galleryNav:'ギャラリー',
     tabLayer:'レイヤー',tabBg:'背景',tabCanvas:'キャンバス',tabExport:'書き出し',
     btnAddText:'＋ テキスト',btnAddDot:'＋ ドット',btnAddStamp:'＋ 絵文字',btnAddImg:'＋ 画像',
-    btnVoice:'🎤 声で文字入れ',lVoiceKey:'AmiVoice APPKEY',btnUndoM:'↩ 元に戻す',btnRedoM:'↪ やり直す',btnSaveM:'⬇ 保存',lVoiceHelp:'声で話してテキストを追加できます。APPKEYはこのブラウザ内にのみ保存されます。',
+    btnVoice:'🎤 声で文字入れ',lVoiceKey:'AmiVoice APPKEY',btnUndoM:'↩ 元に戻す',btnRedoM:'↪ やり直す',btnSaveM:'⬇ 保存',lVoiceHelp:'声で話してテキストを追加できます。',
     l5kTitle:'5000兆円ジェネレーター',l5kDesc:'定番ミーム画像をすぐに作成',
     sTxt:'テキスト',sFont:'フォント',lCF:'フォントをアップロード (.ttf/.otf/.woff)',lFS:'サイズ',lLH:'行間',lLS:'文字間隔',lRot:'回転',lTOp:'不透明度',
     sAlign:'配置',lHA:'水平',lVA:'垂直',lPos:'位置 (px)',lCP:'ドラッグで移動',
@@ -2569,8 +2569,11 @@ html[lang="ja"] .admax-fallback .fb-en { display: none; }
 })();
 </script>
 <script>
-// Voice text input (AmiVoice API, bring your own APPKEY)
+// Voice text input (AmiVoice API)
+// Site-embedded APPKEY: paste the key between the quotes to let visitors
+// use voice input without entering their own key. Leave empty for BYOK only.
 (function(){
+  const EMBEDDED_KEY='';
   const KEY_STORE='ti_amivoice_key';
   const MAX_SEC=60;
   let rec=null; // {stream,ctx,node,src,chunks,timer,tick,startedAt}
@@ -2586,8 +2589,16 @@ html[lang="ja"] .admax-fallback .fb-en { display: none; }
   const keyInput=$('voiceKey');
   if(keyInput){
     try{keyInput.value=localStorage.getItem(KEY_STORE)||'';}catch(e){}
-    const kd=$('voiceKeyDetails');if(kd&&!keyInput.value)kd.open=true;
+    const kd=$('voiceKeyDetails');
+    if(kd){
+      if(EMBEDDED_KEY)kd.style.display='none';
+      else if(!keyInput.value)kd.open=true;
+    }
     keyInput.addEventListener('input',()=>{try{localStorage.setItem(KEY_STORE,keyInput.value.trim());}catch(e){}});
+  }
+  function currentKey(){
+    const own=(keyInput?keyInput.value:'').trim();
+    return own||EMBEDDED_KEY;
   }
   function downsampleTo16k(samples,inputRate){
     if(inputRate===16000)return samples;
@@ -2616,7 +2627,7 @@ html[lang="ja"] .admax-fallback .fb-en { display: none; }
     return new Blob([buf],{type:'audio/wav'});
   }
   async function startRec(){
-    const key=(keyInput?keyInput.value:'').trim();
+    const key=currentKey();
     if(!key){setStatus(tr('先にAmiVoice APPKEYを入力してください','Enter your AmiVoice APPKEY first'));if(keyInput)keyInput.focus();return;}
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setStatus(tr('このブラウザはマイク録音に対応していません','Microphone recording is not supported in this browser'));return;}
     let stream;
@@ -2649,7 +2660,7 @@ html[lang="ja"] .admax-fallback .fb-en { display: none; }
     const merged=new Float32Array(total);
     let off=0;for(const c of r.chunks){merged.set(c,off);off+=c.length;}
     const wav=encodeWav16k(downsampleTo16k(merged,inputRate));
-    const key=(keyInput?keyInput.value:'').trim();
+    const key=currentKey();
     const fd=new FormData();
     fd.append('u',key);
     fd.append('d','-a-general');
