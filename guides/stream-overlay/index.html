@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>配信画面の作り方 | TextImg ガイド</title>
+<meta name="description" content="TextImgで配信画面（オーバーレイ）と配信待機画面を作る方法を解説します。1920×1080のフルHDサイズ、OBSに重ねる透過PNGパーツ、読みやすい文字の入れ方まで。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://textimg.net/guides/stream-overlay/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TextImg">
+<meta property="og:title" content="配信画面の作り方 | TextImg">
+<meta property="og:description" content="TextImgで配信画面と待機画面を作る手順を解説します。1920×1080の画面全体デザインと、OBSに重ねる透過PNGパーツの作り方がポイントです。">
+<meta property="og:url" content="https://textimg.net/guides/stream-overlay/">
+<meta property="og:image" content="https://textimg.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="配信画面の作り方 | TextImg">
+<meta name="twitter:description" content="TextImgで配信画面と待機画面を作る手順を解説します。1920×1080の画面全体デザインと、OBSに重ねる透過PNGパーツの作り方がポイントです。">
+<meta name="twitter:image" content="https://textimg.net/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#222;--border:#2e2e2e;--text:#e8e8e8;--muted:#aaa;--accent:#d4ff00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 'Noto Sans JP',sans-serif}
+a{color:var(--accent)}
+.site-header{border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:22px 'Dela Gothic One',sans-serif;color:var(--accent);text-decoration:none;letter-spacing:.04em}
+.header-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.header-links a{color:var(--muted);text-decoration:none}
+.header-links a:hover{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:44px 22px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 14px}
+h2{font-size:23px;margin:42px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;margin:22px 0 7px}
+p,li{color:var(--muted)}
+.lead{font-size:17px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{display:block;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h2{font-size:17px;border:0;padding:0;margin:0 0 7px;color:var(--text)}
+.card p{font-size:13px;margin:0}
+.meta{font-size:12px;color:var(--accent);margin-bottom:8px}
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:9px}
+.step:before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;font-weight:800}
+.step h3{margin:0 0 4px}
+.step p{margin:0}
+.note{padding:14px 16px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.toc a{padding:5px 12px;border:1px solid var(--border);border-radius:20px;text-decoration:none;font-size:13px}
+.cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="admax-slot admax-slot-top" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/e481ca88b2e36098fbf366cf4ca59107"></script>
+<!-- admax -->
+</div>
+<div class="lang-ja"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>配信画面の作り方</h1><p class="lead">TextImgで、配信画面（オーバーレイ）と配信待機画面を作る手順を解説します。ゲーム画面やカメラ映像の上に重ねる枠や名前表示、開始前の「まもなく開始」画面まで、ブラウザだけで用意できます。</p><h2>配信画面は2種類ある</h2><p>まず作りたいものを整理しましょう。配信まわりの画像は大きく2種類です。</p><ul><li><strong>待機画面・終了画面</strong>：配信開始前や休憩中に出す全面画像。1920×1080（フルHD）で作ります。「まもなく開始します」「休憩中」などの文字と背景で構成します。</li><li><strong>オーバーレイパーツ</strong>：配信中に画面へ重ねる部品。名前表示、SNSのID、コメント欄の枠など。背景を透過したPNGで作り、OBSなどの配信ソフトで映像の上に重ねます。</li></ul><p>TextImgではキャンバスサイズのプリセットやテンプレートから1920×1080を選べます。パーツだけ作る場合も、最終的に重ねる位置をイメージしながら同じ1920×1080のキャンバスで配置すると、OBS側で位置合わせがしやすくなります。</p><h2>作成手順</h2><div class="steps"><div class="step"><div><h3>1920×1080のキャンバスを用意する</h3><p>サイズプリセットから1920×1080を選びます。待機画面なら背景色や画像レイヤーで全面を埋め、パーツなら背景を透明のままにしておきます。</p></div></div><div class="step"><div><h3>名前やタイトルをテキストレイヤーで入れる</h3><p>配信者名、番組タイトル、SNSのIDなどをテキストレイヤーで配置します。画面の隅に小さく出す名前表示は、太めのフォントで短くまとめるのが読みやすいです。声で文字入れを使えば、話した内容をそのまま文字にすることもできます。</p></div></div><div class="step"><div><h3>縁取り・影・グラデーションで目立たせる</h3><p>ゲーム画面の上では文字が背景に埋もれがちです。縁取り（アウトライン）や影を付けると輪郭がはっきりします。グラデーション文字にするとゲーム配信らしいポップな雰囲気にもできます（<a href="/guides/text-effects/">文字エフェクトのガイド</a>）。</p></div></div><div class="step"><div><h3>字間と不透明度を整える</h3><p>文字間隔を少し広げると短い名前でもデザインらしく見えます。帯状のレイヤーを不透明度を下げて文字の下に敷くと、映像を邪魔しすぎずに読みやすさを上げられます。ロゴ風に仕上げたい場合は<a href="/guides/logo-text/">ロゴ文字のガイド</a>も参考になります。</p></div></div><div class="step"><div><h3>PNGで書き出してOBSに重ねる</h3><p>ExportタブでPNGを選んで書き出します。待機画面はそのまま画像ソースとして、パーツは透過PNGのまま映像の上のソースとしてOBSに追加すれば完了です（<a href="/guides/transparent-png/">透過PNGのガイド</a>）。プロジェクトを保存しておけば、次回は文字だけ差し替えて使い回せます。</p></div></div></div><h2>配信らしく仕上げるコツ</h2><ul><li>大事な情報は画面の端から少し内側に。プラットフォームのUIと重なる隅ギリギリは避けましょう。</li><li>色は2〜3色に絞ると統一感が出ます。待機画面・パーツ・サムネイルで色とフォントを揃えるのがおすすめです。</li><li>コメント欄やカメラ枠の位置を先に決めてから文字を置くと、重なって読めない事故を防げます。</li><li>ドット絵風の文字にするとレトロゲーム配信の雰囲気に合います。</li><li>クロマキーで背景を抜いた写真やイラストを待機画面に入れるのも定番です。</li></ul><h2>待機画面に入れると便利なもの</h2><p>待機画面には、配信タイトルのほかに開始予定時刻やSNSのIDを入れておくと、早く来た視聴者がそのまま待ってくれやすくなります。過去のアーカイブや次回予告を小さく添えるのも定番です。休憩画面は「休憩中」の文字と戻る目安の時刻だけのシンプルな作りにしておくと、急な離席でもすぐ切り替えられます。待機・休憩・終了の3枚を同じデザインで揃えておくと、配信全体の見た目に統一感が出ます。</p><p class="note">待機画面とオーバーレイを同じプロジェクトで作っておくと、デザインの統一がしやすくなります。レイヤーの表示・非表示を切り替えて、それぞれ書き出してください。</p><p><a class="cta" href="/">TextImgで作成する →</a></p></main>
+<footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a> · <a href="https://blayce.f5.si/ja/tools/">無料ツール集Blayce</a></footer></div><div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Make a Stream Overlay</h1><p class="lead">Create stream overlays and starting-soon screens in TextImg. From name plates and frames layered over your game or camera feed to a full "starting soon" screen, everything can be made right in your browser.</p><h2>Two kinds of stream graphics</h2><p>First, decide what you are making. Stream graphics fall into two types:</p><ul><li><strong>Starting / break screens</strong>: full-screen images shown before the stream or during breaks, made at 1920×1080 (Full HD) with text like "Starting soon" over a background.</li><li><strong>Overlay parts</strong>: pieces layered over the live feed — your name, social IDs, a chat frame. Make them as transparent PNGs and place them over the video in OBS or similar software.</li></ul><p>TextImg has canvas size presets and templates including 1920×1080. Even for small parts, laying them out on a full 1920×1080 canvas makes positioning in OBS much easier.</p><h2>Steps</h2><div class="steps"><div class="step"><div><h3>Set up a 1920×1080 canvas</h3><p>Pick 1920×1080 from the size presets. For a starting screen, fill it with a background color or image layer; for overlay parts, leave the background transparent.</p></div></div><div class="step"><div><h3>Add your name and title as text layers</h3><p>Place your streamer name, show title, and social IDs in text layers. A name plate in the corner reads best short and in a bold font. Voice input can also turn what you say into text on the canvas.</p></div></div><div class="step"><div><h3>Make it pop with outline, shadow, gradient</h3><p>Text over gameplay tends to sink into the background. An outline or drop shadow sharpens the edges, and gradient text gives that pop gaming look (see the <a href="/guides/text-effects/">text effects guide</a>).</p></div></div><div class="step"><div><h3>Tune letter spacing and opacity</h3><p>Slightly wider letter spacing makes even a short name look designed. A semi-transparent band under the text boosts readability without covering too much of the feed. For a logo-style finish, see the <a href="/guides/logo-text/">logo text guide</a>.</p></div></div><div class="step"><div><h3>Export PNG and layer it in OBS</h3><p>Choose PNG in the Export tab. Add a starting screen as an image source, and overlay parts as transparent PNG sources above your video (see the <a href="/guides/transparent-png/">transparent PNG guide</a>). Save the project so next time you only swap the text.</p></div></div></div><h2>Tips for a polished stream look</h2><ul><li>Keep important info slightly inset from the edges so platform UI does not cover it.</li><li>Stick to two or three colors, and reuse the same colors and font across your starting screen, overlays, and thumbnails.</li><li>Decide chat and camera frame positions before placing text to avoid overlaps.</li><li>Pixel-art style text suits retro game streams.</li><li>Chroma-keyed photos or illustrations are a classic addition to starting screens.</li></ul><h2>Useful things to put on a starting screen</h2><p>Besides the stream title, adding the scheduled start time and your social IDs helps early viewers stick around. A small note about past archives or the next stream is also common. Keep the break screen simple — just "On break" and a rough return time — so you can switch to it instantly. Making starting, break, and ending screens in one matching design gives the whole stream a unified look.</p><p class="note">Building the starting screen and overlays in one project keeps the design consistent — toggle layer visibility and export each version separately.</p><p><a class="cta" href="/">Create with TextImg →</a></p></main>
+<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a> · <a href="https://blayce.f5.si/tools/">Free tools at Blayce</a></footer></div><div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
+<script>
+function toggleLanguage(){
+ const english=document.body.classList.toggle('is-en');
+ document.documentElement.lang=english?'en':'ja';
+ document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+ document.title=english?'How to Make a Stream Overlay | TextImg Guide':'配信画面の作り方 | TextImg ガイド';
+}
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-slot { max-width: 100%; }
+.admax-slot-top { min-height: 50px; }
+@media (min-width: 768px) { .admax-slot-top { min-height: 90px; } }
+.admax-slot div[id^="admax-banner-"] { margin: 0 auto; max-width: 100%; overflow: hidden; }
+.admax-slot div[id^="admax-banner-"] img, .admax-slot div[id^="admax-banner-"] iframe { max-width: 100%; }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var kids = slot.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT') { continue; }
+      if (el.classList && el.classList.contains('admax-fallback')) { continue; }
+      if (el.offsetHeight > 0) { return true; }
+      if (el.querySelector && el.querySelector('iframe,img,ins,object,embed,video')) { return true; }
+    }
+    return false;
+  }
+  function syncSlot(slot) {
+    var fb = slot.querySelector('.admax-fallback');
+    if (fb && hasAd(slot) && fb.style.display !== 'none') { fb.style.display = 'none'; }
+  }
+  function init() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      (function (slot) {
+        if (!slot.querySelector('.admax-fallback')) { return; }
+        new MutationObserver(function () { syncSlot(slot); }).observe(slot, { childList: true, subtree: true, attributes: true });
+        syncSlot(slot);
+      })(slots[i]);
+    }
+    var elapsed = 0;
+    var timer = setInterval(function () {
+      elapsed += 3000;
+      var slots = document.querySelectorAll('.admax-slot');
+      for (var i = 0; i < slots.length; i++) {
+        var fb = slots[i].querySelector('.admax-fallback');
+        if (!fb) { continue; }
+        if (hasAd(slots[i])) {
+          if (fb.style.display !== 'none') { fb.style.display = 'none'; }
+        } else if (elapsed >= 21000) {
+          if (fb.style.display !== 'block') { fb.style.display = 'block'; }
+        }
+      }
+      if (elapsed >= 180000) { clearInterval(timer); }
+    }, 3000);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body></html>

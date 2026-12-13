@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>名刺の作り方 | TextImg ガイド</title>
+<meta name="description" content="TextImgで名刺を作る方法を解説します。日本の名刺サイズ91×55mm、300dpiで約1075×650pxのキャンバス設定、名前や連絡先の入れ方、印刷時の注意点まで。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://textimg.net/guides/business-card/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TextImg">
+<meta property="og:title" content="名刺の作り方 | TextImg">
+<meta property="og:description" content="TextImgで名刺を作る手順を解説します。91×55mm（300dpiで約1075×650px）のサイズ設定と、自宅印刷・印刷所入稿それぞれの注意点がポイントです。">
+<meta property="og:url" content="https://textimg.net/guides/business-card/">
+<meta property="og:image" content="https://textimg.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="名刺の作り方 | TextImg">
+<meta name="twitter:description" content="TextImgで名刺を作る手順を解説します。91×55mm（300dpiで約1075×650px）のサイズ設定と、自宅印刷・印刷所入稿それぞれの注意点がポイントです。">
+<meta name="twitter:image" content="https://textimg.net/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#222;--border:#2e2e2e;--text:#e8e8e8;--muted:#aaa;--accent:#d4ff00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 'Noto Sans JP',sans-serif}
+a{color:var(--accent)}
+.site-header{border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:22px 'Dela Gothic One',sans-serif;color:var(--accent);text-decoration:none;letter-spacing:.04em}
+.header-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.header-links a{color:var(--muted);text-decoration:none}
+.header-links a:hover{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:44px 22px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 14px}
+h2{font-size:23px;margin:42px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;margin:22px 0 7px}
+p,li{color:var(--muted)}
+.lead{font-size:17px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{display:block;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h2{font-size:17px;border:0;padding:0;margin:0 0 7px;color:var(--text)}
+.card p{font-size:13px;margin:0}
+.meta{font-size:12px;color:var(--accent);margin-bottom:8px}
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:9px}
+.step:before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;font-weight:800}
+.step h3{margin:0 0 4px}
+.step p{margin:0}
+.note{padding:14px 16px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.toc a{padding:5px 12px;border:1px solid var(--border);border-radius:20px;text-decoration:none;font-size:13px}
+.cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="admax-slot admax-slot-top" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/e481ca88b2e36098fbf366cf4ca59107"></script>
+<!-- admax -->
+</div>
+<div class="lang-ja"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>名刺の作り方</h1><p class="lead">TextImgで、名前や連絡先入りの名刺デザインを作る手順を解説します。フリーランスや同人活動、趣味の集まり用など、少量だけ欲しいときにブラウザでサッと作れます。サイズの考え方と印刷の注意点もあわせて見ていきます。</p><h2>名刺のサイズとキャンバス設定</h2><p>日本の名刺は<strong>91×55mm</strong>が標準サイズです。印刷に耐える解像度（300dpi）で換算すると、キャンバスは<strong>約1075×650px</strong>になります。TextImgでこの大きさのキャンバスを用意してから作り始めましょう。</p><p>印刷所に入稿する場合は、仕上がりサイズの外側に「塗り足し」と呼ばれる3mm程度の余白を足したデータ（97×61mm相当、約1146×720px）を求められることが多いです。背景色を端まで入れるデザインでは、この塗り足しがないと裁断時に白い縁が出ることがあります。入稿先の仕様を先に確認してください。</p><h2>作成手順</h2><div class="steps"><div class="step"><div><h3>背景を決める</h3><p>白背景に文字だけのシンプルな名刺か、背景色を敷いたデザインか決めます。背景色を端まで入れる場合は塗り足し分まで色を伸ばしておくのが安全です。</p></div></div><div class="step"><div><h3>名前を一番大きく入れる</h3><p>名前は名刺の主役です。テキストレイヤーで大きく配置し、読み仮名や肩書きは小さめに添えます。字間を少し広げると上品な印象になります。ロゴ風に仕上げたい場合は<a href="/guides/logo-text/">ロゴ文字のガイド</a>も参考になります。</p></div></div><div class="step"><div><h3>連絡先を整理して入れる</h3><p>メールアドレス、SNSのID、WebサイトのURLなど、載せる情報を絞って入れます。詰め込みすぎると読みにくくなるので、本当に連絡してほしい手段だけにしましょう。声で文字入れを使えば、話した内容をそのまま文字にすることもできます。</p></div></div><div class="step"><div><h3>余白と配置を整える</h3><p>端ギリギリに文字を置くと裁断で切れる危険があります。仕上がりサイズの内側、3mm以上内側に文字を収めるのが基本です。左右どちらかに寄せた配置にするとデザインらしくなります。</p></div></div><div class="step"><div><h3>PNGで書き出す</h3><p>ExportタブでPNGを選んで書き出します。自宅プリンターで名刺用紙に印刷する場合は用紙のテンプレート位置に合わせて配置し、印刷所に入稿する場合は入稿仕様（塗り足し、ファイル形式）を確認してください。プロジェクトを保存しておけば、連絡先が変わったときにすぐ直せます。</p></div></div></div><h2>印刷の注意点</h2><ul><li><strong>自宅印刷</strong>：名刺用紙（ミシン目入り）を使うと切り取りが楽です。プリンターの印刷位置がずれることがあるので、まず普通紙で試し刷りして位置を確認しましょう。</li><li><strong>印刷所入稿</strong>：塗り足し3mm、解像度300dpi以上が一般的です。PNG入稿を受け付けているか、入稿先の仕様を確認してください。</li><li>画面の色と印刷の色は多少違って見えます。淡い色の文字は印刷で薄くなることがあるので、コントラストは強めに。</li><li>小さすぎる文字は印刷で潰れます。連絡先でも7pt相当（300dpiで約30px）以上を目安に。</li><li>裏面にQRコードや活動内容を入れると、渡した相手があとで見返しやすくなります。</li></ul><h2>裏面の活用方法</h2><p>名刺の裏面は意外と見られます。活動内容の簡単な紹介、SNSのQRコード、作品のサンプル画像などを入れると、渡した相手が後から思い出しやすくなります。TextImgでは裏面用のデザインも同じキャンバスサイズで別プロジェクトとして作れます。表はシンプルに、裏は少し賑やかに、というバランスがおすすめです。両面印刷する場合は、裏面の上下の向き（長辺とじ・短辺とじ）を印刷方法に合わせて確認してください。</p><p class="note">文字エフェクトの縁取りや影は名刺では控えめに。シンプルなほど印刷で崩れにくく、読みやすくなります（<a href="/guides/text-effects/">文字エフェクトのガイド</a>）。</p><p><a class="cta" href="/">TextImgで作成する →</a></p></main>
+<footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a> · <a href="https://blayce.f5.si/ja/tools/">無料ツール集Blayce</a></footer></div><div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Make a Business Card</h1><p class="lead">Design a business card with your name and contact details in TextImg. Handy when you only need a small batch — for freelance work, creative circles, or hobby meetups. This guide covers sizing and print considerations too.</p><h2>Card size and canvas setup</h2><p>The standard Japanese business card is <strong>91×55mm</strong>. At print resolution (300dpi) that works out to a canvas of about <strong>1075×650px</strong>. Set up a canvas that size in TextImg before you start.</p><p>If you send the design to a professional printer, they usually ask for extra "bleed" area — about 3mm on each side (97×61mm, roughly 1146×720px). Without bleed, background colors that run to the edge can show a white rim after trimming. Check your printer's specifications first.</p><h2>Steps</h2><div class="steps"><div class="step"><div><h3>Decide the background</h3><p>Choose between a clean white card with text only, or a colored background. If color runs to the edge, extend it through the bleed area to be safe.</p></div></div><div class="step"><div><h3>Make your name the biggest element</h3><p>Your name is the star of the card. Place it large in a text layer, with readings or job title smaller beside it. Slightly wider letter spacing gives an elegant feel. For a logo-style name, see the <a href="/guides/logo-text/">logo text guide</a>.</p></div></div><div class="step"><div><h3>Add contact details, kept minimal</h3><p>Include only the ways you actually want people to reach you — email, social IDs, website URL. Cramming everything in makes the card hard to read. Voice input can also turn what you say into text on the canvas.</p></div></div><div class="step"><div><h3>Mind margins and layout</h3><p>Text too close to the edge risks being trimmed off. Keep text at least 3mm inside the finished size. Aligning content to one side tends to look more designed.</p></div></div><div class="step"><div><h3>Export as PNG</h3><p>Choose PNG in the Export tab. For home printing, position the design to match your business-card paper template; for a print shop, confirm their file requirements (bleed, format) first. Save the project so you can update contact details later.</p></div></div></div><h2>Printing notes</h2><ul><li><strong>Home printing</strong>: perforated business-card paper makes separating cards easy. Printers can be slightly misaligned, so test on plain paper first.</li><li><strong>Print shops</strong>: 3mm bleed and 300dpi or higher are typical. Confirm they accept PNG files.</li><li>Printed colors differ somewhat from screen colors. Pale text can wash out, so keep contrast strong.</li><li>Tiny text turns to mush in print — keep contact details at roughly 7pt or larger (about 30px at 300dpi).</li><li>A QR code or short profile on the back helps people look you up later.</li></ul><h2>Using the back of the card</h2><p>People do look at the back. A short profile, a QR code to your socials, or a sample of your work helps them remember you later. In TextImg, design the back as a separate project at the same canvas size. A clean front with a livelier back is a good balance. For double-sided printing, check whether the back flips on the long or short edge so it is not upside down.</p><p class="note">Keep outlines and shadows subtle on a business card — simpler designs print more cleanly and read better (see the <a href="/guides/text-effects/">text effects guide</a>).</p><p><a class="cta" href="/">Create with TextImg →</a></p></main>
+<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a> · <a href="https://blayce.f5.si/tools/">Free tools at Blayce</a></footer></div><div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
+<script>
+function toggleLanguage(){
+ const english=document.body.classList.toggle('is-en');
+ document.documentElement.lang=english?'en':'ja';
+ document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+ document.title=english?'How to Make a Business Card | TextImg Guide':'名刺の作り方 | TextImg ガイド';
+}
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-slot { max-width: 100%; }
+.admax-slot-top { min-height: 50px; }
+@media (min-width: 768px) { .admax-slot-top { min-height: 90px; } }
+.admax-slot div[id^="admax-banner-"] { margin: 0 auto; max-width: 100%; overflow: hidden; }
+.admax-slot div[id^="admax-banner-"] img, .admax-slot div[id^="admax-banner-"] iframe { max-width: 100%; }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var kids = slot.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT') { continue; }
+      if (el.classList && el.classList.contains('admax-fallback')) { continue; }
+      if (el.offsetHeight > 0) { return true; }
+      if (el.querySelector && el.querySelector('iframe,img,ins,object,embed,video')) { return true; }
+    }
+    return false;
+  }
+  function syncSlot(slot) {
+    var fb = slot.querySelector('.admax-fallback');
+    if (fb && hasAd(slot) && fb.style.display !== 'none') { fb.style.display = 'none'; }
+  }
+  function init() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      (function (slot) {
+        if (!slot.querySelector('.admax-fallback')) { return; }
+        new MutationObserver(function () { syncSlot(slot); }).observe(slot, { childList: true, subtree: true, attributes: true });
+        syncSlot(slot);
+      })(slots[i]);
+    }
+    var elapsed = 0;
+    var timer = setInterval(function () {
+      elapsed += 3000;
+      var slots = document.querySelectorAll('.admax-slot');
+      for (var i = 0; i < slots.length; i++) {
+        var fb = slots[i].querySelector('.admax-fallback');
+        if (!fb) { continue; }
+        if (hasAd(slots[i])) {
+          if (fb.style.display !== 'none') { fb.style.display = 'none'; }
+        } else if (elapsed >= 21000) {
+          if (fb.style.display !== 'block') { fb.style.display = 'block'; }
+        }
+      }
+      if (elapsed >= 180000) { clearInterval(timer); }
+    }, 3000);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body></html>
