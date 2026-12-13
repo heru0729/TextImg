@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アイコン画像の作り方｜文字入りプロフィールアイコン | TextImg ガイド</title>
+<meta name="description" content="TextImgでX・YouTube・LINE・Instagramのプロフィールに使える文字入りアイコン画像を作る方法を解説します。正方形サイズ、円形に切り抜かれても欠けない配置、小さくても読める文字のコツまで。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://textimg.net/guides/profile-icon/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TextImg">
+<meta property="og:title" content="アイコン画像の作り方｜文字入りプロフィールアイコン | TextImg">
+<meta property="og:description" content="TextImgで文字入りプロフィールアイコンを作る手順を解説します。正方形キャンバス、円形クロップ対策、小さくても読める太い文字がポイントです。">
+<meta property="og:url" content="https://textimg.net/guides/profile-icon/">
+<meta property="og:image" content="https://textimg.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="アイコン画像の作り方｜文字入りプロフィールアイコン | TextImg">
+<meta name="twitter:description" content="TextImgで文字入りプロフィールアイコンを作る手順を解説します。正方形キャンバス、円形クロップ対策、小さくても読める太い文字がポイントです。">
+<meta name="twitter:image" content="https://textimg.net/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#222;--border:#2e2e2e;--text:#e8e8e8;--muted:#aaa;--accent:#d4ff00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 'Noto Sans JP',sans-serif}
+a{color:var(--accent)}
+.site-header{border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:22px 'Dela Gothic One',sans-serif;color:var(--accent);text-decoration:none;letter-spacing:.04em}
+.header-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.header-links a{color:var(--muted);text-decoration:none}
+.header-links a:hover{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:44px 22px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 14px}
+h2{font-size:23px;margin:42px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;margin:22px 0 7px}
+p,li{color:var(--muted)}
+.lead{font-size:17px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{display:block;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h2{font-size:17px;border:0;padding:0;margin:0 0 7px;color:var(--text)}
+.card p{font-size:13px;margin:0}
+.meta{font-size:12px;color:var(--accent);margin-bottom:8px}
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:9px}
+.step:before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;font-weight:800}
+.step h3{margin:0 0 4px}
+.step p{margin:0}
+.note{padding:14px 16px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.toc a{padding:5px 12px;border:1px solid var(--border);border-radius:20px;text-decoration:none;font-size:13px}
+.cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="admax-slot admax-slot-top" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/e481ca88b2e36098fbf366cf4ca59107"></script>
+<!-- admax -->
+</div>
+<div class="lang-ja"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>アイコン画像の作り方（文字入りプロフィールアイコン）</h1><p class="lead">X（旧Twitter）・YouTube・LINE・Instagramなどのプロフィールに使える、文字入りのアイコン画像をTextImgで作る手順を解説します。名前の一文字や短い言葉を大きく入れたアイコンは、写真を使いたくないときにも便利で、タイムラインでも目に留まりやすくなります。</p><h2>作成手順</h2><div class="steps"><div class="step"><div><h3>正方形のキャンバスにする</h3><p>アイコンは正方形が基本です。512×512や1024×1024など、大きめの正方形にしておくと、どのサービスでもきれいに縮小されます。サイズプリセットやテンプレートから正方形を選ぶと手早く用意できます。</p></div></div><div class="step"><div><h3>背景の色を決める</h3><p>背景は単色でもグラデーションでもかまいません。文字とのコントラストが強い色を選ぶと、小さく表示されても文字が埋もれません。迷ったら、濃い背景に白い文字、または明るい背景に濃い文字の組み合わせが無難です。</p></div></div><div class="step"><div><h3>短い文字を大きく入れる</h3><p>アイコンは実際には数十ピクセル程度で表示されることが多いので、入れる文字は名前の頭文字1文字〜短い単語くらいがおすすめです。テキストレイヤーに太めのフォントで大きく入力し、文字間隔を調整して中央に配置します。</p></div></div><div class="step"><div><h3>縁取りや影で輪郭をはっきりさせる</h3><p>文字に縁取りや影、グラデーションのエフェクトを付けると、背景と文字の境目がはっきりして小さくても読みやすくなります（<a href="/guides/text-effects/">文字エフェクトのガイド</a>）。ただし装飾を盛りすぎると潰れて見えるので、太い縁取り1つくらいがちょうどいいバランスです。</p></div></div><div class="step"><div><h3>円形に切り抜かれる前提で配置を確認する</h3><p>多くのサービスではアイコンが円形に表示され、四隅は切り取られます。文字や大事な部分は中央に寄せ、端には余白を残しておきましょう。キャンバスの内側8割程度に収めるイメージです。</p></div></div><div class="step"><div><h3>PNGで書き出す</h3><p>ExportタブでPNGを選んで保存します。背景を透明にしたい場合は透過PNGにもできますが、プロフィールアイコンでは背景色があったほうが見栄えが安定します。プロジェクトとして保存しておけば、あとから色や文字だけ変えて作り直すこともできます。</p></div></div></div><h2>アイコンらしく仕上げるコツ</h2><ul><li>書き出したら、実際に表示される小さなサイズまで縮小して、文字が読めるか確認する。</li><li>文字数は少なく、フォントは太く。細い書体は縮小で線が消えてしまいます。</li><li>色は2〜3色まで。背景と文字のコントラストを最優先にします。</li><li>複数のサービスで同じアイコンを使うと覚えてもらいやすくなります。正方形で作っておけば流用も簡単です。</li><li>声で文字入れ機能を使えば、キーボード入力が面倒なときでも音声からテキストレイヤーを作れます。</li></ul><h2>サービス別の目安と、よくある失敗</h2><p>推奨サイズはサービスによって違いますが、1024×1024で作っておけば大抵の場所でそのまま使えます。Xは400×400以上、YouTubeは800×800以上が目安です。小さく作ると拡大されてぼやけるので、迷ったら大きめに作るのが正解です。</p><p>よくある失敗は、文字を端まで大きくしすぎて円形表示で欠けてしまうことと、背景と文字の色が近くてタイムラインで読めなくなることです。書き出した画像をスマホの写真アプリで小さく表示してみると、実際の見え方に近い確認ができます。色違いを何パターンかプロジェクト保存しておくと、気分や季節でアイコンを変えるときにも便利です。まずは一文字だけのシンプルなものから試してみてください。</p><p class="note">写真に名前を入れたい場合は、画像レイヤーの上にテキストレイヤーを重ねる形でも作れます。背景を抜きたいときはクロマキーや透過PNGのガイドも参考にしてください。</p><p><a class="cta" href="/">TextImgで作成する →</a></p></main>
+<footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a> · <a href="https://blayce.f5.si/ja/tools/">無料ツール集Blayce</a></footer></div><div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Make a Profile Icon with Text</h1><p class="lead">Create a text-based profile icon for X, YouTube, LINE, Instagram and more in TextImg. A big initial or short word makes a clean avatar when you would rather not use a photo, and it stands out in timelines.</p><h2>Steps</h2><div class="steps"><div class="step"><div><h3>Start with a square canvas</h3><p>Profile icons are square. A larger canvas such as 512×512 or 1024×1024 scales down cleanly on every service. Pick a square from the size presets or templates to get started quickly.</p></div></div><div class="step"><div><h3>Choose the background color</h3><p>A solid color or a gradient both work. Pick a color with strong contrast against your text so it never sinks into the background at small sizes. When in doubt, white text on a dark background (or the reverse) is a safe choice.</p></div></div><div class="step"><div><h3>Add short text, big</h3><p>Icons are often displayed at just a few dozen pixels, so one initial or a short word works best. Type it large in a text layer with a bold font, adjust the letter spacing, and center it.</p></div></div><div class="step"><div><h3>Sharpen the edges with effects</h3><p>An outline, shadow, or gradient text effect makes the boundary between text and background clear and readable (see the <a href="/guides/text-effects/">text effects guide</a>). Keep it simple, though — one thick outline is usually enough, since heavy decoration collapses at small sizes.</p></div></div><div class="step"><div><h3>Design for the circular crop</h3><p>Most services display icons as circles, so the corners get cut off. Keep the text centered with margin around it, roughly within the inner 80% of the canvas.</p></div></div><div class="step"><div><h3>Export as PNG</h3><p>Choose PNG in the Export tab. A transparent PNG is possible, but a filled background usually looks more stable as a profile icon. Save the project too, so you can later change just the color or text.</p></div></div></div><h2>Tips for a good icon</h2><ul><li>After exporting, shrink the image to its real display size and check the text is still readable.</li><li>Few characters, bold font. Thin typefaces lose their strokes when scaled down.</li><li>Stick to two or three colors, and prioritize contrast between background and text.</li><li>Using the same icon across services makes you easier to recognize, and a square image reuses anywhere.</li><li>The voice input feature can create a text layer from speech when typing is a hassle.</li></ul><h2>Size guidelines and common mistakes</h2><p>Recommended sizes differ by service, but a 1024×1024 image works almost everywhere. As a guide, X suggests 400×400 or larger and YouTube 800×800 or larger. Making it too small causes blurry upscaling, so when in doubt, go bigger.</p><p>The most common mistakes are text placed too close to the edges, getting clipped by the circular crop, and text/background colors that are too similar to read in a timeline. Viewing the exported image at a small size in your phone’s photo app is a good real-world check. Saving a few color variations as projects also makes seasonal icon changes easy.</p><p class="note">To put your name over a photo instead, place a text layer on top of an image layer. For removing backgrounds, see the chroma key and transparent PNG guides.</p><p><a class="cta" href="/">Create with TextImg →</a></p></main>
+<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a> · <a href="https://blayce.f5.si/tools/">Free tools at Blayce</a></footer></div><div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
+<script>
+function toggleLanguage(){
+ const english=document.body.classList.toggle('is-en');
+ document.documentElement.lang=english?'en':'ja';
+ document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+ document.title=english?'How to Make a Profile Icon with Text | TextImg Guide':'アイコン画像の作り方｜文字入りプロフィールアイコン | TextImg ガイド';
+}
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-slot { max-width: 100%; }
+.admax-slot-top { min-height: 50px; }
+@media (min-width: 768px) { .admax-slot-top { min-height: 90px; } }
+.admax-slot div[id^="admax-banner-"] { margin: 0 auto; max-width: 100%; overflow: hidden; }
+.admax-slot div[id^="admax-banner-"] img, .admax-slot div[id^="admax-banner-"] iframe { max-width: 100%; }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var kids = slot.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT') { continue; }
+      if (el.classList && el.classList.contains('admax-fallback')) { continue; }
+      if (el.offsetHeight > 0) { return true; }
+      if (el.querySelector && el.querySelector('iframe,img,ins,object,embed,video')) { return true; }
+    }
+    return false;
+  }
+  function syncSlot(slot) {
+    var fb = slot.querySelector('.admax-fallback');
+    if (fb && hasAd(slot) && fb.style.display !== 'none') { fb.style.display = 'none'; }
+  }
+  function init() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      (function (slot) {
+        if (!slot.querySelector('.admax-fallback')) { return; }
+        new MutationObserver(function () { syncSlot(slot); }).observe(slot, { childList: true, subtree: true, attributes: true });
+        syncSlot(slot);
+      })(slots[i]);
+    }
+    var elapsed = 0;
+    var timer = setInterval(function () {
+      elapsed += 3000;
+      var slots = document.querySelectorAll('.admax-slot');
+      for (var i = 0; i < slots.length; i++) {
+        var fb = slots[i].querySelector('.admax-fallback');
+        if (!fb) { continue; }
+        if (hasAd(slots[i])) {
+          if (fb.style.display !== 'none') { fb.style.display = 'none'; }
+        } else if (elapsed >= 21000) {
+          if (fb.style.display !== 'block') { fb.style.display = 'block'; }
+        }
+      }
+      if (elapsed >= 180000) { clearInterval(timer); }
+    }, 3000);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body></html>

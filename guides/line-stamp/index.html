@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINEスタンプの作り方 ― 文字スタンプを自作する | TextImg ガイド</title>
+<meta name="description" content="TextImgでLINEスタンプ用の文字画像を作る方法を解説します。370×320以内のサイズ、透過PNG、太い縁取りで読みやすく仕上げる手順と、LINE Creators Marketへの申請の流れまで。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://textimg.net/guides/line-stamp/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TextImg">
+<meta property="og:title" content="LINEスタンプの作り方 ― 文字スタンプを自作する | TextImg">
+<meta property="og:description" content="TextImgでLINEスタンプ用の文字画像を作る手順を解説します。透過PNGと太い縁取りで、トーク画面でも読みやすいスタンプに仕上げます。">
+<meta property="og:url" content="https://textimg.net/guides/line-stamp/">
+<meta property="og:image" content="https://textimg.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LINEスタンプの作り方 ― 文字スタンプを自作する | TextImg">
+<meta name="twitter:description" content="TextImgでLINEスタンプ用の文字画像を作る手順を解説します。透過PNGと太い縁取りで、トーク画面でも読みやすいスタンプに仕上げます。">
+<meta name="twitter:image" content="https://textimg.net/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#222;--border:#2e2e2e;--text:#e8e8e8;--muted:#aaa;--accent:#d4ff00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 'Noto Sans JP',sans-serif}
+a{color:var(--accent)}
+.site-header{border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:22px 'Dela Gothic One',sans-serif;color:var(--accent);text-decoration:none;letter-spacing:.04em}
+.header-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.header-links a{color:var(--muted);text-decoration:none}
+.header-links a:hover{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:44px 22px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 14px}
+h2{font-size:23px;margin:42px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;margin:22px 0 7px}
+p,li{color:var(--muted)}
+.lead{font-size:17px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{display:block;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h2{font-size:17px;border:0;padding:0;margin:0 0 7px;color:var(--text)}
+.card p{font-size:13px;margin:0}
+.meta{font-size:12px;color:var(--accent);margin-bottom:8px}
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:9px}
+.step:before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;font-weight:800}
+.step h3{margin:0 0 4px}
+.step p{margin:0}
+.note{padding:14px 16px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.toc a{padding:5px 12px;border:1px solid var(--border);border-radius:20px;text-decoration:none;font-size:13px}
+.cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="admax-slot admax-slot-top" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/e481ca88b2e36098fbf366cf4ca59107"></script>
+<!-- admax -->
+</div>
+<div class="lang-ja"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>LINEスタンプの作り方 ― 文字スタンプを自作する</h1><p class="lead">絵が描けなくても、文字だけでLINEスタンプは作れます。TextImgで透過PNGの文字画像を作り、LINE Creators Marketに申請するまでの流れを解説します。「ありがとう」「了解」「おつかれさま」みたいな、日常で使い回せる一言スタンプが定番です。</p><h2>まず知っておきたいサイズと形式</h2><p>LINEスタンプの画像には決まった仕様があります。メイン画像は240×240、スタンプ画像は最大370×320（縦横とも偶数ピクセル）、トークルームタブ画像は96×74で、いずれも背景が透明なPNG形式です。スタンプ画像は絵柄の周りに余白（マージン）を取ることも求められます。仕様は変わることがあるので、申請前にLINE Creators Marketの制作ガイドラインで最新版を確認してください。</p><h2>作成手順</h2><div class="steps"><div class="step"><div><h3>キャンバスサイズを決める</h3><p>スタンプ画像なら370×320以内で、文字の長さに合わせて横長・縦長を選びます。背景は透明のまま進めてください。メイン画像（240×240）とタブ画像（96×74）も同じデザインで用意します。</p></div></div><div class="step"><div><h3>短い一言を大きく入れる</h3><p>トーク画面ではスタンプは小さく表示されるので、文字数は少なめが基本です。テキストレイヤーに大きく入力し、絵柄の周りに少し余白を残して配置します。声で文字入れを使えば、思いついた一言をそのまま文字にすることもできます。</p></div></div><div class="step"><div><h3>太いフォントと縁取りで読みやすくする</h3><p>細いフォントは縮小表示で潰れて読めなくなります。太めのフォントを選び、縁取りをしっかり入れると、白いトーク背景でも輪郭がはっきり残ります（<a href="/guides/text-effects/">文字エフェクトのガイド</a>）。影やグラデーションを足すと、文字だけでも表情が出ます。</p></div></div><div class="step"><div><h3>色は背景に埋もれない組み合わせに</h3><p>明るい文字色＋濃い縁取り、あるいはその逆など、コントラストの強い組み合わせが安全です。文字間隔を少し広げると、詰まった印象がやわらいで読みやすくなります。</p></div></div><div class="step"><div><h3>透過PNGで書き出す</h3><p>ExportタブでPNGを選び、背景が透明な状態で書き出します（<a href="/guides/transparent-png/">透過PNGのガイド</a>）。スタンプは8個・16個・24個・32個・40個のいずれかのセットで申請するので、同じ書式でまとめて作ると統一感が出ます。プロジェクトを保存しておけば、後から文字だけ差し替えて量産できます。</p></div></div></div><h2>申請までの流れ</h2><p>画像が揃ったら、LINE Creators Marketにクリエイター登録し、新規登録からスタンプのタイトルや説明文を入力して画像をアップロードします。販売価格などを設定して審査に申請し、承認されれば販売開始です。自分や家族・友だちだけで使う場合も、審査を通す必要があります。著作権のあるキャラクターや他人の写真を使ったスタンプは審査で弾かれるので、文字や自作の素材だけで作るのが無難です。</p><h2>使いやすい文字スタンプのコツ</h2><ul><li>「ありがとう」「了解」「OK」「おはよう」など、返事として送れる言葉を中心に揃える。</li><li>書き出し後に小さく縮小表示して、トーク画面の大きさで読めるか確認する。</li><li>全スタンプでフォントと縁取りの太さを揃えると、セットとしてのまとまりが出る。</li><li>メイン画像はセットの顔になるので、一番自信のある一言を選ぶ。</li><li>審査には数日かかることがあるので、使いたい日が決まっている場合は早めに申請する。</li></ul><p>最初から40個作ろうとすると大変なので、まずは8個セットで申請して感触をつかむのがおすすめです。売れたり使われたりする言葉が分かってきたら、同じ書式で第2弾を作るとシリーズとして揃います。</p><p class="note">写真に文字を重ねたスタンプも作れます。画像レイヤーとして写真を読み込み、クロマキーで背景を抜いてから文字を足す方法もあります（<a href="/guides/chroma-key/">クロマキーのガイド</a>）。</p><p><a class="cta" href="/">TextImgで作成する →</a></p></main>
+<footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a> · <a href="https://blayce.f5.si/ja/tools/">無料ツール集Blayce</a></footer></div><div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Make LINE Stickers with Text</h1><p class="lead">You do not need to draw to make LINE stickers — text alone works. This guide walks through creating transparent-PNG text images in TextImg and submitting them to LINE Creators Market. Everyday phrases like "Thanks!", "Got it" and "Good job" make the most reusable sticker sets.</p><h2>Sizes and format to know first</h2><p>LINE sticker images follow fixed specs: the main image is 240×240, sticker images are at most 370×320 (even pixel counts on both sides), and the chat-room tab image is 96×74, all as PNGs with transparent backgrounds. Sticker artwork also needs a margin around it. Specs can change, so check the latest production guidelines on LINE Creators Market before you apply.</p><h2>Steps</h2><div class="steps"><div class="step"><div><h3>Set the canvas size</h3><p>For sticker images, stay within 370×320 and pick a wide or tall shape to match your phrase. Keep the background transparent. Prepare the main image (240×240) and tab image (96×74) in the same style.</p></div></div><div class="step"><div><h3>Type a short phrase, big</h3><p>Stickers display small in chat, so keep the text short. Type it large in a text layer and leave a little margin around the artwork. With voice input, you can even speak the phrase and have it placed as text.</p></div></div><div class="step"><div><h3>Use a bold font and a strong outline</h3><p>Thin fonts collapse at small sizes. A bold font with a solid outline stays readable on the white chat background (see the <a href="/guides/text-effects/">text effects guide</a>). Adding a shadow or gradient gives plain text some character.</p></div></div><div class="step"><div><h3>Pick colors that never sink into the background</h3><p>Bright text with a dark outline, or the reverse — high contrast is the safe choice. Slightly wider letter spacing also makes short phrases easier to read.</p></div></div><div class="step"><div><h3>Export transparent PNGs</h3><p>Choose PNG in the Export tab and export with a transparent background (see the <a href="/guides/transparent-png/">transparent PNG guide</a>). Sticker sets are submitted as 8, 16, 24, 32 or 40 images, so making them in one consistent style keeps the set together. Save the project and you can swap just the words to produce the rest.</p></div></div></div><h2>From images to submission</h2><p>Once your images are ready, register as a creator on LINE Creators Market, create a new sticker set, enter a title and description, and upload the images. Set a price, submit for review, and sales start after approval. Even stickers meant only for you, family or friends must pass review. Copyrighted characters or other people's photos will be rejected, so stick to text and your own material.</p><h2>Tips for stickers people actually use</h2><ul><li>Build the set around replies: "Thanks", "OK", "Morning", "On my way".</li><li>Shrink the exported PNG to chat size and check that it still reads.</li><li>Keep the font and outline weight consistent across the whole set.</li><li>The main image is the face of the set — use your best phrase for it.</li><li>Review can take a few days, so apply early if you have a date in mind.</li></ul><p>Starting with a full set of 40 is a lot of work. Begin with a set of 8 to get a feel for it, then make a second volume in the same style once you know which phrases get used.</p><p class="note">You can also make photo stickers: load a photo as an image layer, remove its background with chroma key, then add text (see the <a href="/guides/chroma-key/">chroma key guide</a>).</p><p><a class="cta" href="/">Create with TextImg →</a></p></main>
+<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a> · <a href="https://blayce.f5.si/tools/">Free tools at Blayce</a></footer></div><div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
+<script>
+function toggleLanguage(){
+ const english=document.body.classList.toggle('is-en');
+ document.documentElement.lang=english?'en':'ja';
+ document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+ document.title=english?'How to Make LINE Stickers with Text | TextImg Guide':'LINEスタンプの作り方 ― 文字スタンプを自作する | TextImg ガイド';
+}
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-slot { max-width: 100%; }
+.admax-slot-top { min-height: 50px; }
+@media (min-width: 768px) { .admax-slot-top { min-height: 90px; } }
+.admax-slot div[id^="admax-banner-"] { margin: 0 auto; max-width: 100%; overflow: hidden; }
+.admax-slot div[id^="admax-banner-"] img, .admax-slot div[id^="admax-banner-"] iframe { max-width: 100%; }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var kids = slot.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT') { continue; }
+      if (el.classList && el.classList.contains('admax-fallback')) { continue; }
+      if (el.offsetHeight > 0) { return true; }
+      if (el.querySelector && el.querySelector('iframe,img,ins,object,embed,video')) { return true; }
+    }
+    return false;
+  }
+  function syncSlot(slot) {
+    var fb = slot.querySelector('.admax-fallback');
+    if (fb && hasAd(slot) && fb.style.display !== 'none') { fb.style.display = 'none'; }
+  }
+  function init() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      (function (slot) {
+        if (!slot.querySelector('.admax-fallback')) { return; }
+        new MutationObserver(function () { syncSlot(slot); }).observe(slot, { childList: true, subtree: true, attributes: true });
+        syncSlot(slot);
+      })(slots[i]);
+    }
+    var elapsed = 0;
+    var timer = setInterval(function () {
+      elapsed += 3000;
+      var slots = document.querySelectorAll('.admax-slot');
+      for (var i = 0; i < slots.length; i++) {
+        var fb = slots[i].querySelector('.admax-fallback');
+        if (!fb) { continue; }
+        if (hasAd(slots[i])) {
+          if (fb.style.display !== 'none') { fb.style.display = 'none'; }
+        } else if (elapsed >= 21000) {
+          if (fb.style.display !== 'block') { fb.style.display = 'block'; }
+        }
+      }
+      if (elapsed >= 180000) { clearInterval(timer); }
+    }, 3000);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body></html>
