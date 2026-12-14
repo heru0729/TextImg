@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年賀状の作り方 | TextImg ガイド</title>
+<meta name="description" content="TextImgで年賀状デザインを作る方法を解説します。はがきサイズのピクセル換算（300dpiで1181×1748px）、写真と挨拶文のレイアウト、印刷の注意点まで。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://textimg.net/guides/nengajo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TextImg">
+<meta property="og:title" content="年賀状の作り方 | TextImg">
+<meta property="og:description" content="TextImgで年賀状を作る手順を解説します。はがきサイズの設定と、写真・挨拶文・干支モチーフの配置がポイントです。">
+<meta property="og:url" content="https://textimg.net/guides/nengajo/">
+<meta property="og:image" content="https://textimg.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="年賀状の作り方 | TextImg">
+<meta name="twitter:description" content="TextImgで年賀状を作る手順を解説します。はがきサイズの設定と、写真・挨拶文・干支モチーフの配置がポイントです。">
+<meta name="twitter:image" content="https://textimg.net/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#222;--border:#2e2e2e;--text:#e8e8e8;--muted:#aaa;--accent:#d4ff00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 'Noto Sans JP',sans-serif}
+a{color:var(--accent)}
+.site-header{border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:22px 'Dela Gothic One',sans-serif;color:var(--accent);text-decoration:none;letter-spacing:.04em}
+.header-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.header-links a{color:var(--muted);text-decoration:none}
+.header-links a:hover{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:44px 22px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 14px}
+h2{font-size:23px;margin:42px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;margin:22px 0 7px}
+p,li{color:var(--muted)}
+.lead{font-size:17px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{display:block;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h2{font-size:17px;border:0;padding:0;margin:0 0 7px;color:var(--text)}
+.card p{font-size:13px;margin:0}
+.meta{font-size:12px;color:var(--accent);margin-bottom:8px}
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:9px}
+.step:before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;font-weight:800}
+.step h3{margin:0 0 4px}
+.step p{margin:0}
+.note{padding:14px 16px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.toc a{padding:5px 12px;border:1px solid var(--border);border-radius:20px;text-decoration:none;font-size:13px}
+.cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="admax-slot admax-slot-top" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/e481ca88b2e36098fbf366cf4ca59107"></script>
+<!-- admax -->
+</div>
+<div class="lang-ja"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>年賀状の作り方</h1><p class="lead">TextImgで、写真入りの年賀状デザインを作る手順を解説します。家族写真に挨拶文を添えた定番スタイルから、干支モチーフを大きく入れたデザインまで、ブラウザだけで作れます。</p><h2>年賀状のサイズを決める</h2><p>はがきは100×148mmです。印刷に耐える解像度（300dpi）では<strong>1181×1748px</strong>になります。TextImgのキャンバスをこの大きさに設定してから作り始めましょう。LINEやSNSで送るだけなら、1080×1598px程度でも十分きれいに見えます。</p><p>宛名面は郵便局のはがきそのものを使う想定で、このガイドでは裏面（デザイン面）だけを作ります。自宅プリンターで印刷する場合は、はがき対応の用紙設定を忘れずに。</p><h2>作成手順</h2><div class="steps"><div class="step"><div><h3>写真を配置する</h3><p>家族写真やペットの写真を画像レイヤーとして読み込み、全面に敷くか、余白を残して中央に置きます。全面写真の場合は、下部に半透明の帯を敷くと文字が読みやすくなります。</p></div></div><div class="step"><div><h3>挨拶文を入れる</h3><p>「あけましておめでとうございます」などの挨拶をテキストレイヤーで大きく入れます。声で文字入れを使えば、話した挨拶をそのまま文字にすることもできます。</p></div></div><div class="step"><div><h3>干支や季節のモチーフを添える</h3><p>来年の干支や松竹梅などのモチーフをスタンプや図形レイヤーで添えると一気にお正月らしくなります。色は赤・金・白の組み合わせが定番です。</p></div></div><div class="step"><div><h3>近況の一言を加える</h3><p>「今年もよろしくお願いします」に加えて、近況を一文添えると温かみが出ます。文字は小さめに、行間を空けて読みやすく。</p></div></div><div class="step"><div><h3>PNGで書き出して印刷する</h3><p>ExportタブでPNGを書き出し、自宅プリンターではがきに印刷するか、印刷店へ入稿します。プロジェクトを保存しておけば、写真だけ差し替えて来年も使い回せます。</p></div></div></div><h2>年賀状らしく仕上げるコツ</h2><ul><li>挨拶文は縦書き風に1文字ずつ改行すると和風になります。字間を広げると上品な印象に。</li><li>写真は明るめに。印刷すると画面より少し暗く出ることが多いです。</li><li>余白を残すと高級感が出ます。全面写真＋下部帯のレイアウトは失敗しにくい定番です。</li><li>住所や名前は小さく端に。個人情報を入れる場合は送付先を考えて。</li><li>ロゴ風の文字にしたい場合は<a href="/guides/logo-text/">ロゴ文字のガイド</a>、写真の切り抜きにはクロマキーが使えます。</li></ul><p class="note">印刷所に入稿する場合は塗り足しを求められることがあります。背景を端まで入れるデザインでは入稿仕様を確認してください。投函時期は年末の混雑を避けて早めがおすすめです。</p><p><a class="cta" href="/">TextImgで作成する →</a></p></main>
+<footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a> · <a href="https://blayce.f5.si/ja/tools/">無料ツール集Blayce</a></footer></div><div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Make a New Year Card (Nengajo)</h1><p class="lead">Create a photo New Year card (nengajo) in TextImg, from the classic family-photo-with-greeting style to bold zodiac-motif designs, all in your browser.</p><h2>Choose the card size</h2><p>A Japanese postcard is 100×148mm, which is <strong>1181×1748px</strong> at print resolution (300dpi). Set your TextImg canvas to that size before starting. If you are only sending it by LINE or social media, around 1080×1598px still looks clean.</p><p>This guide covers the design side only; the address side is the postcard itself. When printing at home, remember the postcard paper setting.</p><h2>Steps</h2><div class="steps"><div class="step"><div><h3>Place your photo</h3><p>Load a family or pet photo as an image layer, either full-bleed or centered with margins. For a full-bleed photo, a semi-transparent band at the bottom keeps text readable.</p></div></div><div class="step"><div><h3>Add the greeting</h3><p>Put your New Year greeting in a large text layer. Voice input can turn a spoken greeting into text on the canvas.</p></div></div><div class="step"><div><h3>Add zodiac or seasonal motifs</h3><p>Stamps and shape layers with the coming zodiac animal or pine-bamboo-plum motifs instantly make it feel like New Year. Red, gold, and white is the classic palette.</p></div></div><div class="step"><div><h3>Add a personal line</h3><p>A short update next to the greeting adds warmth. Keep it smaller, with generous line spacing.</p></div></div><div class="step"><div><h3>Export PNG and print</h3><p>Export a PNG from the Export tab and print on postcards at home, or send it to a print shop. Save the project to reuse it next year with a new photo.</p></div></div></div><h2>Tips for a polished nengajo</h2><ul><li>Line breaks between characters imitate vertical writing for a Japanese feel; wider letter spacing looks refined.</li><li>Keep photos bright — print usually comes out a little darker than the screen.</li><li>Margins add elegance. Full-bleed photo plus a bottom band is a reliable classic layout.</li><li>Keep names and addresses small in a corner, and think about who receives personal details.</li><li>For logo-style lettering see the <a href="/guides/logo-text/">logo text guide</a>; chroma key can cut out photos.</li></ul><p class="note">Print shops may ask for bleed area, so check their specs if your design runs to the edge. Post early to avoid the year-end rush.</p><p><a class="cta" href="/">Create with TextImg →</a></p></main>
+<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a> · <a href="https://blayce.f5.si/tools/">Free tools at Blayce</a></footer></div><div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
+<script>
+function toggleLanguage(){
+ const english=document.body.classList.toggle('is-en');
+ document.documentElement.lang=english?'en':'ja';
+ document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+ document.title=english?'How to Make a New Year Card (Nengajo) | TextImg Guide':'年賀状の作り方 | TextImg ガイド';
+}
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-slot { max-width: 100%; }
+.admax-slot-top { min-height: 50px; }
+@media (min-width: 768px) { .admax-slot-top { min-height: 90px; } }
+.admax-slot div[id^="admax-banner-"] { margin: 0 auto; max-width: 100%; overflow: hidden; }
+.admax-slot div[id^="admax-banner-"] img, .admax-slot div[id^="admax-banner-"] iframe { max-width: 100%; }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var kids = slot.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT') { continue; }
+      if (el.classList && el.classList.contains('admax-fallback')) { continue; }
+      if (el.offsetHeight > 0) { return true; }
+      if (el.querySelector && el.querySelector('iframe,img,ins,object,embed,video')) { return true; }
+    }
+    return false;
+  }
+  function syncSlot(slot) {
+    var fb = slot.querySelector('.admax-fallback');
+    if (fb && hasAd(slot) && fb.style.display !== 'none') { fb.style.display = 'none'; }
+  }
+  function init() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      (function (slot) {
+        if (!slot.querySelector('.admax-fallback')) { return; }
+        new MutationObserver(function () { syncSlot(slot); }).observe(slot, { childList: true, subtree: true, attributes: true });
+        syncSlot(slot);
+      })(slots[i]);
+    }
+    var elapsed = 0;
+    var timer = setInterval(function () {
+      elapsed += 3000;
+      var slots = document.querySelectorAll('.admax-slot');
+      for (var i = 0; i < slots.length; i++) {
+        var fb = slots[i].querySelector('.admax-fallback');
+        if (!fb) { continue; }
+        if (hasAd(slots[i])) {
+          if (fb.style.display !== 'none') { fb.style.display = 'none'; }
+        } else if (elapsed >= 21000) {
+          if (fb.style.display !== 'block') { fb.style.display = 'block'; }
+        }
+      }
+      if (elapsed >= 180000) { clearInterval(timer); }
+    }, 3000);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body></html>

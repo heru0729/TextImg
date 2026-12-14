@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スマホ壁紙の作り方 | TextImg ガイド</title>
+<meta name="description" content="TextImgでスマホ壁紙を作る方法を解説します。機種に合わせた解像度、時計やアイコンに被らない文字配置、ロック画面向けの工夫まで。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://textimg.net/guides/smartphone-wallpaper/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TextImg">
+<meta property="og:title" content="スマホ壁紙の作り方 | TextImg">
+<meta property="og:description" content="TextImgでスマホ壁紙を作る手順を解説します。解像度の目安と、時計・アイコンに被らないレイアウトがポイントです。">
+<meta property="og:url" content="https://textimg.net/guides/smartphone-wallpaper/">
+<meta property="og:image" content="https://textimg.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="スマホ壁紙の作り方 | TextImg">
+<meta name="twitter:description" content="TextImgでスマホ壁紙を作る手順を解説します。解像度の目安と、時計・アイコンに被らないレイアウトがポイントです。">
+<meta name="twitter:image" content="https://textimg.net/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#222;--border:#2e2e2e;--text:#e8e8e8;--muted:#aaa;--accent:#d4ff00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 'Noto Sans JP',sans-serif}
+a{color:var(--accent)}
+.site-header{border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:22px 'Dela Gothic One',sans-serif;color:var(--accent);text-decoration:none;letter-spacing:.04em}
+.header-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.header-links a{color:var(--muted);text-decoration:none}
+.header-links a:hover{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:44px 22px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 14px}
+h2{font-size:23px;margin:42px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;margin:22px 0 7px}
+p,li{color:var(--muted)}
+.lead{font-size:17px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{display:block;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h2{font-size:17px;border:0;padding:0;margin:0 0 7px;color:var(--text)}
+.card p{font-size:13px;margin:0}
+.meta{font-size:12px;color:var(--accent);margin-bottom:8px}
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:9px}
+.step:before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;font-weight:800}
+.step h3{margin:0 0 4px}
+.step p{margin:0}
+.note{padding:14px 16px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.toc a{padding:5px 12px;border:1px solid var(--border);border-radius:20px;text-decoration:none;font-size:13px}
+.cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="admax-slot admax-slot-top" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/e481ca88b2e36098fbf366cf4ca59107"></script>
+<!-- admax -->
+</div>
+<div class="lang-ja"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>スマホ壁紙の作り方</h1><p class="lead">TextImgで、写真や推しの画像に文字を入れたスマホ壁紙を作る手順を解説します。時計やアイコンに被らない配置を知っておくと、毎日見る画面がぐっと良くなります。</p><h2>壁紙のサイズを決める</h2><p>最近のスマホは縦長で、<strong>1170×2532px</strong>（iPhone系）や<strong>1080×2400px</strong>（Android系）が目安です。正確な解像度は機種の仕様を確認してください。少し大きめに作っておくと、機種変更しても使い回せます。</p><p>ロック画面では上部に時計と日付、ホーム画面ではアイコンが並びます。主役は中央〜下部に置くのが安全です。</p><h2>作成手順</h2><div class="steps"><div class="step"><div><h3>写真や背景を配置する</h3><p>好きな写真を画像レイヤーで全面に敷くか、グラデーションの背景色を作ります。写真は主役が中央〜下部に来るよう位置を調整します。</p></div></div><div class="step"><div><h3>文字を入れる</h3><p>推しの名前、好きな言葉、日付などをテキストレイヤーで入れます。声で文字入れで話した言葉を入れることもできます。</p></div></div><div class="step"><div><h3>縁取りや影で読みやすくする</h3><p>写真の上では縁取り（アウトライン）や影が効きます。グラデーション文字で推しカラーに寄せるのもおすすめ（<a href="/guides/text-effects/">文字エフェクトのガイド</a>）。</p></div></div><div class="step"><div><h3>時計・アイコンの位置を確認する</h3><p>上部1/4は時計用に空け、ホーム画面用ならアイコンの並ぶ場所に主役が来ないか想像して配置します。</p></div></div><div class="step"><div><h3>PNGで書き出して設定する</h3><p>ExportタブでPNGを書き出し、スマホに送って壁紙に設定します。プロジェクト保存で季節ごとに色替えも簡単です。</p></div></div></div><h2>壁紙として使いやすいコツ</h2><ul><li>暗めの壁紙はアイコンと文字が見やすく、目にも優しいです。</li><li>ロック画面とホーム画面で別デザインにすると、開くたびに変化が楽しめます。</li><li>日付や目標を入れると、毎日目に入るリマインダーになります。</li><li>推し画像を使う場合は、配布条件や二次利用の範囲を確認しましょう。</li><li>アイコン画像は<a href="/guides/profile-icon/">アイコンのガイド</a>、SNS投稿は<a href="/guides/instagram-post/">Instagram投稿のガイド</a>もどうぞ。</li></ul><p class="note">壁紙は機種やOSのバージョンで表示範囲が少し変わります。端に大事な要素を置かず、少し余裕を持たせた配置にしましょう。</p><p><a class="cta" href="/">TextImgで作成する →</a></p></main>
+<footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a> · <a href="https://blayce.f5.si/ja/tools/">無料ツール集Blayce</a></footer></div><div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Make a Smartphone Wallpaper</h1><p class="lead">Create a smartphone wallpaper in TextImg with photos and text. Knowing where the clock and icons sit makes your everyday screen look great.</p><h2>Choose the wallpaper size</h2><p>Modern phones are tall: around <strong>1170×2532px</strong> (iPhone) or <strong>1080×2400px</strong> (Android). Check your device specs for the exact resolution. Making it slightly larger helps when you change phones.</p><p>The lock screen puts the clock and date at the top, and the home screen covers it with icons, so keep the subject in the center to lower area.</p><h2>Steps</h2><div class="steps"><div class="step"><div><h3>Place a photo or background</h3><p>Cover the canvas with a favorite photo as an image layer, or build a gradient background. Position the subject in the center to lower area.</p></div></div><div class="step"><div><h3>Add text</h3><p>A name, a favorite quote, or a date in a text layer. Voice input can add spoken words.</p></div></div><div class="step"><div><h3>Outline or shadow for readability</h3><p>Outlines and shadows work well over photos; gradient text can match a favorite color (see the <a href="/guides/text-effects/">text effects guide</a>).</p></div></div><div class="step"><div><h3>Check clock and icon zones</h3><p>Leave the top quarter free for the clock, and imagine the icon grid for home-screen use.</p></div></div><div class="step"><div><h3>Export PNG and set it</h3><p>Export a PNG from the Export tab, send it to your phone, and set it as wallpaper. Save the project for seasonal color swaps.</p></div></div></div><h2>Tips for everyday use</h2><ul><li>Darker wallpapers keep icons and text readable and are easy on the eyes.</li><li>Different lock and home screen designs add variety every time you unlock.</li><li>A date or goal on the wallpaper works as a daily reminder.</li><li>Check usage terms when using artwork of favorite characters or artists.</li><li>See also the <a href="/guides/profile-icon/">profile icon guide</a> and <a href="/guides/instagram-post/">Instagram post guide</a>.</li></ul><p class="note">The visible area varies slightly by device and OS version, so keep important elements away from the edges.</p><p><a class="cta" href="/">Create with TextImg →</a></p></main>
+<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a> · <a href="https://blayce.f5.si/tools/">Free tools at Blayce</a></footer></div><div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
+<script>
+function toggleLanguage(){
+ const english=document.body.classList.toggle('is-en');
+ document.documentElement.lang=english?'en':'ja';
+ document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+ document.title=english?'How to Make a Smartphone Wallpaper | TextImg Guide':'スマホ壁紙の作り方 | TextImg ガイド';
+}
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-slot { max-width: 100%; }
+.admax-slot-top { min-height: 50px; }
+@media (min-width: 768px) { .admax-slot-top { min-height: 90px; } }
+.admax-slot div[id^="admax-banner-"] { margin: 0 auto; max-width: 100%; overflow: hidden; }
+.admax-slot div[id^="admax-banner-"] img, .admax-slot div[id^="admax-banner-"] iframe { max-width: 100%; }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var kids = slot.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT') { continue; }
+      if (el.classList && el.classList.contains('admax-fallback')) { continue; }
+      if (el.offsetHeight > 0) { return true; }
+      if (el.querySelector && el.querySelector('iframe,img,ins,object,embed,video')) { return true; }
+    }
+    return false;
+  }
+  function syncSlot(slot) {
+    var fb = slot.querySelector('.admax-fallback');
+    if (fb && hasAd(slot) && fb.style.display !== 'none') { fb.style.display = 'none'; }
+  }
+  function init() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      (function (slot) {
+        if (!slot.querySelector('.admax-fallback')) { return; }
+        new MutationObserver(function () { syncSlot(slot); }).observe(slot, { childList: true, subtree: true, attributes: true });
+        syncSlot(slot);
+      })(slots[i]);
+    }
+    var elapsed = 0;
+    var timer = setInterval(function () {
+      elapsed += 3000;
+      var slots = document.querySelectorAll('.admax-slot');
+      for (var i = 0; i < slots.length; i++) {
+        var fb = slots[i].querySelector('.admax-fallback');
+        if (!fb) { continue; }
+        if (hasAd(slots[i])) {
+          if (fb.style.display !== 'none') { fb.style.display = 'none'; }
+        } else if (elapsed >= 21000) {
+          if (fb.style.display !== 'block') { fb.style.display = 'block'; }
+        }
+      }
+      if (elapsed >= 180000) { clearInterval(timer); }
+    }, 3000);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body></html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>店舗POP・値札の作り方 | TextImg ガイド</title>
+<meta name="description" content="TextImgで店舗POPや値札を作る方法を解説します。価格を大きく見せるレイアウト、税込表示の注意点、印刷サイズの目安まで。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://textimg.net/guides/shop-pop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TextImg">
+<meta property="og:title" content="店舗POP・値札の作り方 | TextImg">
+<meta property="og:description" content="TextImgで店舗POP・値札を作る手順を解説します。価格と商品名の見せ方、目立つ色使いがポイントです。">
+<meta property="og:url" content="https://textimg.net/guides/shop-pop/">
+<meta property="og:image" content="https://textimg.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="店舗POP・値札の作り方 | TextImg">
+<meta name="twitter:description" content="TextImgで店舗POP・値札を作る手順を解説します。価格と商品名の見せ方、目立つ色使いがポイントです。">
+<meta name="twitter:image" content="https://textimg.net/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#222;--border:#2e2e2e;--text:#e8e8e8;--muted:#aaa;--accent:#d4ff00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 'Noto Sans JP',sans-serif}
+a{color:var(--accent)}
+.site-header{border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:22px 'Dela Gothic One',sans-serif;color:var(--accent);text-decoration:none;letter-spacing:.04em}
+.header-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.header-links a{color:var(--muted);text-decoration:none}
+.header-links a:hover{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:44px 22px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 14px}
+h2{font-size:23px;margin:42px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;margin:22px 0 7px}
+p,li{color:var(--muted)}
+.lead{font-size:17px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{display:block;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h2{font-size:17px;border:0;padding:0;margin:0 0 7px;color:var(--text)}
+.card p{font-size:13px;margin:0}
+.meta{font-size:12px;color:var(--accent);margin-bottom:8px}
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:9px}
+.step:before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;font-weight:800}
+.step h3{margin:0 0 4px}
+.step p{margin:0}
+.note{padding:14px 16px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.toc a{padding:5px 12px;border:1px solid var(--border);border-radius:20px;text-decoration:none;font-size:13px}
+.cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="admax-slot admax-slot-top" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/e481ca88b2e36098fbf366cf4ca59107"></script>
+<!-- admax -->
+</div>
+<div class="lang-ja"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>店舗POP・値札の作り方</h1><p class="lead">TextImgで、お店のPOPや値札を作る手順を解説します。おすすめ商品やセール価格を、通路からでも目に入る大きさで見せるのがコツです。</p><h2>POPのサイズを決める</h2><p>棚のPOPはA6（105×148mm）やA5（148×210mm）、店頭の大きな告知はA4が定番です。300dpi換算ではA6が1240×1748px、A5が1748×2480px、A4が2480×3508pxになります。</p><p>値札を小さく並べる場合は、A4に複数面付けして印刷後に切り分ける方法が効率的です。その場合は切り取り線の目安を薄く入れておきましょう。</p><h2>作成手順</h2><div class="steps"><div class="step"><div><h3>背景色で目立たせる</h3><p>黄色や赤など、棚の中で目立つ背景色を敷きます。セールは赤、通常価格は白地など、色のルールを決めると店内が統一されます。</p></div></div><div class="step"><div><h3>商品名を入れる</h3><p>商品名をテキストレイヤーで大きく入れます。商品写真がある場合は画像レイヤーで添えると一目で伝わります。</p></div></div><div class="step"><div><h3>価格を一番大きくする</h3><p>価格はPOPの主役です。数字を画面幅いっぱいに近く大きくし、「円」や「税込」は小さく添えます。声で文字入れで商品名を入れることもできます。</p></div></div><div class="step"><div><h3>おすすめポイントを一言添える</h3><p>「店長おすすめ」「期間限定」などの一言を帯状のレイヤーに載せると目を引きます。縁取り文字でさらに強調できます。</p></div></div><div class="step"><div><h3>PNGで書き出して印刷する</h3><p>ExportタブでPNGを書き出し、印刷して切り分けます。プロジェクト保存で価格だけ差し替えて使い回せます。</p></div></div></div><h2>売れるPOPのコツ</h2><ul><li>価格表示は税込価格を明記するのが原則です。税抜併記の場合も税込が目立つように。</li><li>文字は少なく。商品名・価格・一言の3点に絞ると読まれます。</li><li>数字のフォントは太く大きく。細い文字は離れると消えます。</li><li>期間限定は終了日を入れると信頼感が出ます。</li><li>大きな告知は<a href="/guides/poster/">ポスターのガイド</a>、メニュー表は<a href="/guides/menu-design/">メニューのガイド</a>もどうぞ。</li></ul><p class="note">景品表示法により、実際より安く見せる二重価格表示などには注意が必要です。割引の根拠（通常価格の販売実績など）を確認してから表示しましょう。</p><p><a class="cta" href="/">TextImgで作成する →</a></p></main>
+<footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a> · <a href="https://blayce.f5.si/ja/tools/">無料ツール集Blayce</a></footer></div><div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Make Shop POP Signs and Price Tags</h1><p class="lead">Create shop POP signs and price tags in TextImg, showing featured items and sale prices big enough to catch eyes from the aisle.</p><h2>Choose the sign size</h2><p>Shelf POP signs are usually A6 (105×148mm) or A5 (148×210mm); bigger storefront notices use A4. At 300dpi that is 1240×1748px, 1748×2480px, and 2480×3508px respectively.</p><p>For many small price tags, lay several out on one A4 sheet and cut them apart, with faint cut guides.</p><h2>Steps</h2><div class="steps"><div class="step"><div><h3>Start with a bold background</h3><p>Yellow or red stands out on a shelf. A color rule — red for sales, white for regular prices — keeps the store consistent.</p></div></div><div class="step"><div><h3>Add the product name</h3><p>Put the name in a large text layer. A product photo as an image layer communicates instantly.</p></div></div><div class="step"><div><h3>Make the price the biggest thing</h3><p>The price is the star: numbers nearly as wide as the sign, with currency and tax notes smaller. Voice input can add product names by speaking.</p></div></div><div class="step"><div><h3>Add a one-line hook</h3><p>"Staff pick" or "Limited time" on a band layer draws the eye; outlined text emphasizes it further.</p></div></div><div class="step"><div><h3>Export PNG and print</h3><p>Export a PNG from the Export tab, print, and cut apart. Save the project to swap prices later.</p></div></div></div><h2>Tips for POP that sells</h2><ul><li>Show tax-inclusive prices clearly; if you also show pre-tax, make the inclusive price dominant.</li><li>Fewer words: name, price, and one hook is what gets read.</li><li>Bold, large numerals — thin text disappears at a distance.</li><li>Limited-time offers feel trustworthy with an end date.</li><li>For big notices see the <a href="/guides/poster/">poster guide</a>; for menus, the <a href="/guides/menu-design/">menu guide</a>.</li></ul><p class="note">Price-display rules vary by country; check local regulations on discount and dual-price displays before posting.</p><p><a class="cta" href="/">Create with TextImg →</a></p></main>
+<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a> · <a href="https://blayce.f5.si/tools/">Free tools at Blayce</a></footer></div><div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
+<script>
+function toggleLanguage(){
+ const english=document.body.classList.toggle('is-en');
+ document.documentElement.lang=english?'en':'ja';
+ document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+ document.title=english?'How to Make Shop POP Signs and Price Tags | TextImg Guide':'店舗POP・値札の作り方 | TextImg ガイド';
+}
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-slot { max-width: 100%; }
+.admax-slot-top { min-height: 50px; }
+@media (min-width: 768px) { .admax-slot-top { min-height: 90px; } }
+.admax-slot div[id^="admax-banner-"] { margin: 0 auto; max-width: 100%; overflow: hidden; }
+.admax-slot div[id^="admax-banner-"] img, .admax-slot div[id^="admax-banner-"] iframe { max-width: 100%; }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var kids = slot.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT') { continue; }
+      if (el.classList && el.classList.contains('admax-fallback')) { continue; }
+      if (el.offsetHeight > 0) { return true; }
+      if (el.querySelector && el.querySelector('iframe,img,ins,object,embed,video')) { return true; }
+    }
+    return false;
+  }
+  function syncSlot(slot) {
+    var fb = slot.querySelector('.admax-fallback');
+    if (fb && hasAd(slot) && fb.style.display !== 'none') { fb.style.display = 'none'; }
+  }
+  function init() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      (function (slot) {
+        if (!slot.querySelector('.admax-fallback')) { return; }
+        new MutationObserver(function () { syncSlot(slot); }).observe(slot, { childList: true, subtree: true, attributes: true });
+        syncSlot(slot);
+      })(slots[i]);
+    }
+    var elapsed = 0;
+    var timer = setInterval(function () {
+      elapsed += 3000;
+      var slots = document.querySelectorAll('.admax-slot');
+      for (var i = 0; i < slots.length; i++) {
+        var fb = slots[i].querySelector('.admax-fallback');
+        if (!fb) { continue; }
+        if (hasAd(slots[i])) {
+          if (fb.style.display !== 'none') { fb.style.display = 'none'; }
+        } else if (elapsed >= 21000) {
+          if (fb.style.display !== 'block') { fb.style.display = 'block'; }
+        }
+      }
+      if (elapsed >= 180000) { clearInterval(timer); }
+    }, 3000);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body></html>
