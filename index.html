@@ -2203,6 +2203,8 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
     const l=selLayer();
     if(!l||l.type!=='5000'||!l.visible||l.locked)return;
     const c=cvC(e);
+    const w5=Number(l.width)||400,h5=Math.round(w5*.45);
+    if(c.x<(Number(l.x)||0)||c.x>(Number(l.x)||0)+w5||c.y<(Number(l.y)||0)||c.y>(Number(l.y)||0)+h5)return;
     e.preventDefault();e.stopImmediatePropagation();
     pushUndo();dragMode='5000';dtx=c.x-(Number(l.x)||0);dty=c.y-(Number(l.y)||0);
   },true);
@@ -2219,7 +2221,9 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
   pvArea.addEventListener('touchstart',e=>{
     if(e.touches.length!==1)return;
     const l=selLayer();
-    if(l?.type==='5000'&&l.visible&&!l.locked)touch5kDrag={id:l.id,x:e.touches[0].clientX,y:e.touches[0].clientY,layerX:Number(l.x)||0,layerY:Number(l.y)||0};
+    const c5=l?.type==='5000'?cvC(e.touches[0]):null;
+    const w5=Number(l?.width)||400,h5=Math.round(w5*.45);
+    if(l?.type==='5000'&&l.visible&&!l.locked&&c5.x>=(Number(l.x)||0)&&c5.x<=(Number(l.x)||0)+w5&&c5.y>=(Number(l.y)||0)&&c5.y<=(Number(l.y)||0)+h5)touch5kDrag={id:l.id,x:e.touches[0].clientX,y:e.touches[0].clientY,layerX:Number(l.x)||0,layerY:Number(l.y)||0};
     else touch5kDrag=null;
     window.__tiTouch5kDragging=!!touch5kDrag;
   },{passive:true});
@@ -2361,10 +2365,7 @@ setTimeout(()=>{const r=pvArea.getBoundingClientRect();zoom=clZ(Math.min((r.widt
   function exportPdf(){
     try{
       const data=canvas.toDataURL('image/png'),w=window.open('','_blank');if(!w){alert(tr('ポップアップを許可してください。','Please allow pop-ups to print or save as PDF.'));return;}
-      w.document.write('<!doctype html><html><head><title>TextImg</title><style>@page{size:auto;margin:10mm}html,body{margin:0;padding:0}img{display:block;max-width:100%;max-height:95vh;margin:auto;object-fit:contain}</style></head><body><img src="'+data+'" onload="setTimeout(()=>window.print(),250)">
-
-
-</body></html>');w.document.close();
+      w.document.write('<!doctype html><html><head><title>TextImg</title><style>@page{size:auto;margin:10mm}html,body{margin:0;padding:0}img{display:block;max-width:100%;max-height:95vh;margin:auto;object-fit:contain}</style></head><body><img src="'+data+'" onload="setTimeout(()=>window.print(),250)"></body></html>');w.document.close();
     }catch(err){alert(tr('PDF出力を開始できませんでした。','Could not start PDF export.'));}
   }
 
