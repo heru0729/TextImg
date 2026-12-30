@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>メルカリ出品画像に文字を入れる方法 | TextImg ガイド</title>
+<meta name="description" content="TextImgでメルカリなどの出品画像に文字を入れる方法を解説します。正方形サイズの目安、状態やサイズの伝え方、一覧で目立つ工夫と注意点まで。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://textimg.net/guides/mercari-image/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TextImg">
+<meta property="og:title" content="メルカリ出品画像に文字を入れる方法 | TextImg">
+<meta property="og:description" content="TextImgで出品画像に文字を入れる手順を解説します。正方形サイズと、状態・サイズの伝え方がポイントです。">
+<meta property="og:url" content="https://textimg.net/guides/mercari-image/">
+<meta property="og:image" content="https://textimg.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="メルカリ出品画像に文字を入れる方法 | TextImg">
+<meta name="twitter:description" content="TextImgで出品画像に文字を入れる手順を解説します。正方形サイズと、状態・サイズの伝え方がポイントです。">
+<meta name="twitter:image" content="https://textimg.net/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#222;--border:#2e2e2e;--text:#e8e8e8;--muted:#aaa;--accent:#d4ff00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 'Noto Sans JP',sans-serif}
+a{color:var(--accent)}
+.site-header{border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:22px 'Dela Gothic One',sans-serif;color:var(--accent);text-decoration:none;letter-spacing:.04em}
+.header-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.header-links a{color:var(--muted);text-decoration:none}
+.header-links a:hover{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:44px 22px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 14px}
+h2{font-size:23px;margin:42px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;margin:22px 0 7px}
+p,li{color:var(--muted)}
+.lead{font-size:17px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{display:block;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h2{font-size:17px;border:0;padding:0;margin:0 0 7px;color:var(--text)}
+.card p{font-size:13px;margin:0}
+.meta{font-size:12px;color:var(--accent);margin-bottom:8px}
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:9px}
+.step:before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;font-weight:800}
+.step h3{margin:0 0 4px}
+.step p{margin:0}
+.note{padding:14px 16px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.toc a{padding:5px 12px;border:1px solid var(--border);border-radius:20px;text-decoration:none;font-size:13px}
+.cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="admax-slot admax-slot-top" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/e481ca88b2e36098fbf366cf4ca59107"></script>
+<!-- admax -->
+</div>
+<div class="lang-ja"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>メルカリ出品画像に文字を入れる方法</h1><p class="lead">TextImgで、メルカリなどのフリマアプリの出品画像に、状態やサイズなどの文字を入れる手順を解説します。一覧で目に留まり、商品の魅力が伝わる1枚目に仕上げましょう。</p><h2>出品画像のサイズを決める</h2><p>フリマアプリの出品画像は正方形表示が基本で、<strong>1080×1080px</strong>程度が目安です。TextImgのキャンバスを正方形に設定してから作り始めましょう。</p><p>1枚目は一覧で小さく表示されます。文字は少なく大きく、商品そのものが主役になるバランスが大事です。</p><h2>作成手順</h2><div class="steps"><div class="step"><div><h3>商品写真を配置する</h3><p>明るい場所で撮った商品写真を画像レイヤーとして読み込み、全面に敷きます。背景がすっきりしていると商品が目立ちます。</p></div></div><div class="step"><div><h3>伝えたい情報を1つ選ぶ</h3><p>「新品未使用」「Mサイズ」「送料込み」など、一番伝えたい情報を1つ選び、テキストレイヤーで大きく入れます。情報を詰め込むと一覧では読めません。</p></div></div><div class="step"><div><h3>帯やバッジで目立たせる</h3><p>半透明の帯や丸いバッジの上に文字を置くと、写真の上でも読みやすくなります。色は写真と被らない目立つ色を1色。</p></div></div><div class="step"><div><h3>2枚目以降で詳細を伝える</h3><p>サイズ表や状態のアップは2枚目以降の画像で。同じデザインで揃えると、商品ページ全体に統一感が出ます。プロジェクトを保存して使い回しましょう。</p></div></div><div class="step"><div><h3>PNGで書き出して出品する</h3><p>ExportタブでPNGを書き出し、出品画面でアップロードします。声で文字入れを使えば、商品説明のメモを話して文字にすることもできます。</p></div></div></div><h2>売れる出品画像のコツ</h2><ul><li>1枚目は商品が大きく写った明るい写真に。文字は補助役です。</li><li>状態表記は正直に。「新品」と書くなら本当に未使用のものだけにしましょう。</li><li>ブランド名やロゴの扱いは各サービスのルールに従ってください。</li><li>価格を画像に入れる場合は、値下げしたときに画像も差し替える手間を考えて。</li><li>写真への文字入れ全般は<a href="/guides/add-text-to-image/">画像・写真に文字を入れる方法</a>、透かしを入れたい場合は<a href="/guides/watermark/">ウォーターマークのガイド</a>も参考になります。</li></ul><p class="note">出品画像のルールはサービスごとに異なります。文字入れ画像の可否や禁止表現は、利用するフリマアプリの規約・ガイドラインを確認してください。</p><p><a class="cta" href="/">TextImgで作成する →</a></p><!-- related-guides --><section aria-label="関連ガイド"><h2>関連ガイド</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><a href="/guides/add-text-to-image/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">画像・写真に文字を入れる方法 →</a><a href="/guides/watermark/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">画像にウォーターマーク（透かし文字）を入れる方法 →</a><a href="/guides/shop-pop/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">店舗POP・値札の作り方 →</a><a href="/guides/instagram-post/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">Instagram投稿画像の作り方 →</a></div></section><!-- /related-guides --></main>
+<footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a> · <a href="https://blayce.f5.si/ja/tools/">無料ツール集Blayce</a></footer></div><div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Add Text to Marketplace Listing Images</h1><p class="lead">Add condition, size, and other labels to flea-market listing images (such as Mercari) in TextImg, so your first photo catches the eye and explains the item at a glance.</p><h2>Choose the listing image size</h2><p>Listing images are usually shown square, with <strong>1080×1080px</strong> as a good size. Set your TextImg canvas to a square before starting.</p><p>The first image appears small in search results. Keep text short and large, with the item itself as the star.</p><h2>Steps</h2><div class="steps"><div class="step"><div><h3>Place the item photo</h3><p>Load a brightly lit item photo as an image layer, full-bleed. A clean background makes the item stand out.</p></div></div><div class="step"><div><h3>Pick one message</h3><p>Choose the single most important point — "brand new", "size M", "free shipping" — and put it in a large text layer. Cramming in more makes it unreadable in the grid.</p></div></div><div class="step"><div><h3>Use a band or badge</h3><p>Text on a semi-transparent band or round badge stays readable over photos. Use one accent color that does not clash with the photo.</p></div></div><div class="step"><div><h3>Use later images for details</h3><p>Size charts and condition close-ups belong in the second image onward. A consistent design across images makes the listing look put together. Save the project and reuse it.</p></div></div><div class="step"><div><h3>Export PNG and list</h3><p>Export a PNG from the Export tab and upload it in the listing screen. Voice input can turn spoken item notes into text on the canvas.</p></div></div></div><h2>Tips for listing images that sell</h2><ul><li>Make the first image a bright photo with the item large. Text plays a supporting role.</li><li>Describe condition honestly. Only write "brand new" for truly unused items.</li><li>Follow each service's rules for brand names and logos.</li><li>If you put the price in the image, remember you will need to remake it when you drop the price.</li><li>For adding text to photos in general see <a href="/guides/add-text-to-image/">how to add text to an image</a>; for watermarks, the <a href="/guides/watermark/">watermark guide</a>.</li></ul><p class="note">Listing image rules differ by service. Check your marketplace's terms and guidelines for text overlays and prohibited expressions.</p><p><a class="cta" href="/">Create with TextImg →</a></p><!-- related-guides --><section aria-label="Related guides"><h2>Related guides</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><a href="/guides/add-text-to-image/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">How to Add Text to an Image or Photo →</a><a href="/guides/watermark/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">How to Add a Watermark to an Image →</a><a href="/guides/shop-pop/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">How to Make Shop POP Signs and Price Tags →</a><a href="/guides/instagram-post/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">How to Make Instagram Post Images →</a></div></section><!-- /related-guides --></main>
+<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a> · <a href="https://blayce.f5.si/tools/">Free tools at Blayce</a></footer></div><div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
+<script>
+function toggleLanguage(){
+ const english=document.body.classList.toggle('is-en');
+ document.documentElement.lang=english?'en':'ja';
+ document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+ document.title=english?'How to Add Text to Marketplace Listing Images | TextImg Guide':'メルカリ出品画像に文字を入れる方法 | TextImg ガイド';
+}
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-slot { max-width: 100%; }
+.admax-slot-top { min-height: 50px; }
+@media (min-width: 768px) { .admax-slot-top { min-height: 90px; } }
+.admax-slot div[id^="admax-banner-"] { margin: 0 auto; max-width: 100%; overflow: hidden; }
+.admax-slot div[id^="admax-banner-"] img, .admax-slot div[id^="admax-banner-"] iframe { max-width: 100%; }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var kids = slot.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT') { continue; }
+      if (el.classList && el.classList.contains('admax-fallback')) { continue; }
+      if (el.offsetHeight > 0) { return true; }
+      if (el.querySelector && el.querySelector('iframe,img,ins,object,embed,video')) { return true; }
+    }
+    return false;
+  }
+  function syncSlot(slot) {
+    var fb = slot.querySelector('.admax-fallback');
+    if (fb && hasAd(slot) && fb.style.display !== 'none') { fb.style.display = 'none'; }
+  }
+  function init() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      (function (slot) {
+        if (!slot.querySelector('.admax-fallback')) { return; }
+        new MutationObserver(function () { syncSlot(slot); }).observe(slot, { childList: true, subtree: true, attributes: true });
+        syncSlot(slot);
+      })(slots[i]);
+    }
+    var elapsed = 0;
+    var timer = setInterval(function () {
+      elapsed += 3000;
+      var slots = document.querySelectorAll('.admax-slot');
+      for (var i = 0; i < slots.length; i++) {
+        var fb = slots[i].querySelector('.admax-fallback');
+        if (!fb) { continue; }
+        if (hasAd(slots[i])) {
+          if (fb.style.display !== 'none') { fb.style.display = 'none'; }
+        } else if (elapsed >= 21000) {
+          if (fb.style.display !== 'block') { fb.style.display = 'block'; }
+        }
+      }
+      if (elapsed >= 180000) { clearInterval(timer); }
+    }, 3000);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body></html>

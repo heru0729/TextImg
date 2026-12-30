@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>チラシの作り方 | TextImg ガイド</title>
+<meta name="description" content="TextImgでチラシを作る方法を解説します。A4サイズのピクセル換算（300dpiで2480×3508px）、見出し・写真・詳細情報のレイアウト、印刷と配布の注意点まで。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://textimg.net/guides/flyer/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TextImg">
+<meta property="og:title" content="チラシの作り方 | TextImg">
+<meta property="og:description" content="TextImgでチラシを作る手順を解説します。A4サイズの設定と、3秒で伝わる見出しの作り方がポイントです。">
+<meta property="og:url" content="https://textimg.net/guides/flyer/">
+<meta property="og:image" content="https://textimg.net/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="チラシの作り方 | TextImg">
+<meta name="twitter:description" content="TextImgでチラシを作る手順を解説します。A4サイズの設定と、3秒で伝わる見出しの作り方がポイントです。">
+<meta name="twitter:image" content="https://textimg.net/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#222;--border:#2e2e2e;--text:#e8e8e8;--muted:#aaa;--accent:#d4ff00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 'Noto Sans JP',sans-serif}
+a{color:var(--accent)}
+.site-header{border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:22px 'Dela Gothic One',sans-serif;color:var(--accent);text-decoration:none;letter-spacing:.04em}
+.header-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.header-links a{color:var(--muted);text-decoration:none}
+.header-links a:hover{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:44px 22px 72px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 14px}
+h2{font-size:23px;margin:42px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;margin:22px 0 7px}
+p,li{color:var(--muted)}
+.lead{font-size:17px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{display:block;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h2{font-size:17px;border:0;padding:0;margin:0 0 7px;color:var(--text)}
+.card p{font-size:13px;margin:0}
+.meta{font-size:12px;color:var(--accent);margin-bottom:8px}
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:9px}
+.step:before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;font-weight:800}
+.step h3{margin:0 0 4px}
+.step p{margin:0}
+.note{padding:14px 16px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.toc a{padding:5px 12px;border:1px solid var(--border);border-radius:20px;text-decoration:none;font-size:13px}
+.cta{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--accent);color:#111;text-decoration:none;border-radius:7px;font-weight:700}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){.site-header{align-items:flex-start;flex-direction:column}main{padding:30px 16px 56px}.lead{font-size:15px}}
+
+.lang-en{display:none}
+body.is-en .lang-ja{display:none}
+body.is-en .lang-en{display:block}
+.lang-toggle{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="admax-slot admax-slot-top" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/e481ca88b2e36098fbf366cf4ca59107"></script>
+<!-- admax -->
+</div>
+<div class="lang-ja"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">エディター</a><a href="/guides/">作り方ガイド</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">English</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>チラシの作り方</h1><p class="lead">TextImgで、お店の宣伝やイベント告知のチラシを作る手順を解説します。大きな見出し、写真、日時や場所などの詳細情報を、ブラウザだけでレイアウトできます。</p><h2>チラシのサイズを決める</h2><p>定番はA4（210×297mm）です。印刷に耐える解像度（300dpi）では<strong>2480×3508px</strong>になります。TextImgのキャンバスをこの大きさに設定してから作り始めましょう。SNSやLINEで画像として配るだけなら、1240×1754px程度でも十分きれいに見えます。</p><p>半分サイズのA5で配りたい場合は1748×2480px（300dpi）が目安です。配る場所や掲示場所に合わせて選びましょう。</p><h2>作成手順</h2><div class="steps"><div class="step"><div><h3>見出しを一番大きく入れる</h3><p>「半額セール」「ライブ開催」など、一番伝えたいことをテキストレイヤーで大きく入れます。遠くから・一瞬で読めることがチラシの命です。縁取りや影を付けると写真の上でも読みやすくなります。</p></div></div><div class="step"><div><h3>写真やイラストを配置する</h3><p>商品や会場の写真を画像レイヤーとして読み込み、見出しの下に大きく置きます。写真が主役のチラシでは、全面写真＋半透明の帯に文字、というレイアウトも定番です。</p></div></div><div class="step"><div><h3>日時・場所・価格を整理する</h3><p>日時、場所、料金、申込方法は箇条書き風に並べ、数字を大きくします。声で文字入れを使えば、読み上げた案内文をそのまま文字にすることもできます。</p></div></div><div class="step"><div><h3>連絡先とQRコード用の余白を置く</h3><p>電話番号やSNSアカウントを下部にまとめます。QRコードを貼る場合は、四角い余白を確保してから画像レイヤーで重ねましょう。</p></div></div><div class="step"><div><h3>PNGで書き出して印刷する</h3><p>ExportタブでPNGを書き出し、自宅プリンターやコンビニ印刷、印刷店への入稿に使います。プロジェクトを保存しておけば、日付だけ差し替えて次回も使い回せます。</p></div></div></div><h2>伝わるチラシにするコツ</h2><ul><li>情報は「見出し→写真→詳細→連絡先」の順に目が流れる配置に。詰め込みすぎると逆に読まれません。</li><li>色は2〜3色に絞るとまとまります。背景と文字のコントラストを強くしましょう。</li><li>余白を残すと高級感が出ます。端まで文字を詰めないのがコツです。</li><li>印刷すると画面より少し暗く出ることが多いので、写真と背景は明るめに。</li><li>ポスター風に大きく見せたい場合は<a href="/guides/poster/">ポスターのガイド</a>、店頭の小さな案内には<a href="/guides/shop-pop/">店舗POPのガイド</a>も参考になります。</li></ul><p class="note">印刷所に入稿する場合は塗り足しを求められることがあります。背景を端まで入れるデザインでは入稿仕様を確認してください。掲示や配布のルールは場所ごとに違うので、事前に確認しましょう。</p><p><a class="cta" href="/">TextImgで作成する →</a></p><!-- related-guides --><section aria-label="関連ガイド"><h2>関連ガイド</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><a href="/guides/poster/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">ポスターの作り方 →</a><a href="/guides/shop-pop/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">店舗POP・値札の作り方 →</a><a href="/guides/menu-design/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">メニュー表の作り方 →</a><a href="/guides/business-card/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">名刺の作り方 →</a></div></section><!-- /related-guides --></main>
+<footer>© TextImg · <a href="/guides/">作り方ガイド一覧</a> · <a href="/">エディター</a> · <a href="https://blayce.f5.si/ja/tools/">無料ツール集Blayce</a></footer></div><div class="lang-en"><header class="site-header"><a class="brand" href="/">TextImg</a><nav class="header-links"><a href="/">Editor</a><a href="/guides/">Guides</a><button class="lang-toggle" type="button" onclick="toggleLanguage()">日本語</button></nav></header>
+<main><div class="eyebrow">TEXTIMG GUIDE</div><h1>How to Make a Flyer</h1><p class="lead">Create a flyer for a shop promotion or event announcement in TextImg. A big headline, a photo, and the details — date, place, price — all laid out in your browser.</p><h2>Choose the flyer size</h2><p>The standard is A4 (210×297mm), which is <strong>2480×3508px</strong> at print resolution (300dpi). Set your TextImg canvas to that size before starting. If you are only sharing it as an image on social media or messaging apps, around 1240×1754px still looks clean.</p><p>For a half-size A5 handout, use 1748×2480px at 300dpi. Pick the size that fits where you will hand it out or post it.</p><h2>Steps</h2><div class="steps"><div class="step"><div><h3>Make the headline the biggest thing</h3><p>Put the one thing you most want to say — a sale, a live show — in a large text layer. A flyer lives or dies by being readable from a distance, at a glance. Outlines and shadows keep it readable over photos.</p></div></div><div class="step"><div><h3>Place a photo or illustration</h3><p>Load a product or venue photo as an image layer and place it large under the headline. A full-bleed photo with text on a semi-transparent band is another reliable layout.</p></div></div><div class="step"><div><h3>Organize date, place, and price</h3><p>List the date, venue, fee, and how to sign up, with the numbers large. Voice input can turn a spoken announcement into text on the canvas.</p></div></div><div class="step"><div><h3>Add contact details and QR space</h3><p>Gather phone numbers and social accounts at the bottom. If you add a QR code, reserve a square space first, then overlay it as an image layer.</p></div></div><div class="step"><div><h3>Export PNG and print</h3><p>Export a PNG from the Export tab for home printing, convenience-store printing, or a print shop. Save the project to reuse it next time with a new date.</p></div></div></div><h2>Tips for a flyer that lands</h2><ul><li>Arrange the eye flow as headline → photo → details → contact. Cramming in too much makes people read none of it.</li><li>Keep to two or three colors, with strong contrast between background and text.</li><li>Margins add polish. Do not run text right up to the edges.</li><li>Print usually comes out a little darker than the screen, so keep photos and backgrounds bright.</li><li>For a bigger, poster-style layout see the <a href="/guides/poster/">poster guide</a>; for small in-store signs, the <a href="/guides/shop-pop/">shop POP guide</a>.</li></ul><p class="note">Print shops may ask for bleed area, so check their specs if your design runs to the edge. Posting and handout rules vary by place, so check before you distribute.</p><p><a class="cta" href="/">Create with TextImg →</a></p><!-- related-guides --><section aria-label="Related guides"><h2>Related guides</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><a href="/guides/poster/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">How to Make a Poster →</a><a href="/guides/shop-pop/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">How to Make Shop POP Signs and Price Tags →</a><a href="/guides/menu-design/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">How to Make a Menu →</a><a href="/guides/business-card/" style="display:block;padding:14px 16px;background:var(--panel,#1a1a1a);border:1px solid var(--border,#2e2e2e);border-radius:9px;text-decoration:none;color:var(--text,#e8e8e8);font-weight:700;font-size:14px;line-height:1.5">How to Make a Business Card →</a></div></section><!-- /related-guides --></main>
+<footer>© TextImg · <a href="/guides/">Guides</a> · <a href="/">Editor</a> · <a href="https://blayce.f5.si/tools/">Free tools at Blayce</a></footer></div><div class="admax-slot" style="text-align:center;margin:24px auto;">
+<div class="admax-fallback" style="display:none;margin:0 auto;padding:18px 16px;border:1px dashed #bbb;border-radius:8px;color:#666;font-size:14px;line-height:1.7;"><span class="fb-en">An ad should have appeared here 🥺<br>TextImg runs on ad revenue. We would be grateful if you could turn off your ad blocker for this site.</span><span class="fb-ja">ここには広告が表示されるはずでした🥺<br>TextImgは広告収入で運営しています。よかったら広告ブロックをオフにしてもらえると嬉しいです。</span></div>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/222b950f62c0c6411858532ce205c032"></script>
+<!-- admax -->
+</div>
+<script>
+function toggleLanguage(){
+ const english=document.body.classList.toggle('is-en');
+ document.documentElement.lang=english?'en':'ja';
+ document.querySelectorAll('.lang-toggle').forEach(button=>button.textContent=english?'日本語':'English');
+ document.title=english?'How to Make a Flyer | TextImg Guide':'チラシの作り方 | TextImg ガイド';
+}
+</script><style>
+.admax-fallback { width: 728px; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 767px) { .admax-fallback { width: 320px; } }
+.admax-slot { max-width: 100%; }
+.admax-slot-top { min-height: 50px; }
+@media (min-width: 768px) { .admax-slot-top { min-height: 90px; } }
+.admax-slot div[id^="admax-banner-"] { margin: 0 auto; max-width: 100%; overflow: hidden; }
+.admax-slot div[id^="admax-banner-"] img, .admax-slot div[id^="admax-banner-"] iframe { max-width: 100%; }
+.admax-fallback .fb-ja { display: none; }
+html[lang="ja"] .admax-fallback .fb-ja { display: inline; }
+html[lang="ja"] .admax-fallback .fb-en { display: none; }
+</style>
+<script>
+(function () {
+  function hasAd(slot) {
+    var kids = slot.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT') { continue; }
+      if (el.classList && el.classList.contains('admax-fallback')) { continue; }
+      if (el.offsetHeight > 0) { return true; }
+      if (el.querySelector && el.querySelector('iframe,img,ins,object,embed,video')) { return true; }
+    }
+    return false;
+  }
+  function syncSlot(slot) {
+    var fb = slot.querySelector('.admax-fallback');
+    if (fb && hasAd(slot) && fb.style.display !== 'none') { fb.style.display = 'none'; }
+  }
+  function init() {
+    var slots = document.querySelectorAll('.admax-slot');
+    for (var i = 0; i < slots.length; i++) {
+      (function (slot) {
+        if (!slot.querySelector('.admax-fallback')) { return; }
+        new MutationObserver(function () { syncSlot(slot); }).observe(slot, { childList: true, subtree: true, attributes: true });
+        syncSlot(slot);
+      })(slots[i]);
+    }
+    var elapsed = 0;
+    var timer = setInterval(function () {
+      elapsed += 3000;
+      var slots = document.querySelectorAll('.admax-slot');
+      for (var i = 0; i < slots.length; i++) {
+        var fb = slots[i].querySelector('.admax-fallback');
+        if (!fb) { continue; }
+        if (hasAd(slots[i])) {
+          if (fb.style.display !== 'none') { fb.style.display = 'none'; }
+        } else if (elapsed >= 21000) {
+          if (fb.style.display !== 'block') { fb.style.display = 'block'; }
+        }
+      }
+      if (elapsed >= 180000) { clearInterval(timer); }
+    }, 3000);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body></html>
